@@ -106,6 +106,21 @@
     }
     .preset-name { font-weight: 700; font-size: 13px; color: #f3ecff; }
     .preset-id { font-family: monospace; font-size: 11px; color: var(--muted); }
+    .extra-row {
+      background: #0b0615;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .extra-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d8b4fe;
+      margin-bottom: 6px;
+      word-break: break-all;
+    }
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input[type="text"], input[type="password"], input[type="number"], select, textarea {
       width: 100%;
@@ -245,6 +260,9 @@
             <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
           </div>
         </div>
+        <button type="button" class="btn-warn btn-sm" style="margin-top:8px" onclick="pushPasswordsOnly()">
+          Push Passwords Only (Safe)
+        </button>
 
         <label>MOTD / Welcome Message</label>
         <textarea id="MessageOfTheDay" style="min-height:70px" placeholder="Optional welcome message"></textarea>
@@ -284,6 +302,12 @@
         <div style="margin-top:12px">
           <button class="btn-primary" onclick="pushAllSettings()">Save & Push Basic Settings</button>
         </div>
+      </div>
+
+      <div class="card">
+        <h2>All Live Settings (Auto-Synced)</h2>
+        <p class="hint">Every setting key returned by Nitrado is synced here automatically—including extra/hidden keys not listed above. Tap <b>Push</b> next to any single key to update only that one.</p>
+        <div id="autoSyncedSettings"><p class="hint">Tap Sync Live to load all setting keys from Nitrado.</p></div>
       </div>
     </section>
 
@@ -521,6 +545,7 @@
         cmd: "admincheat gfi MetalWall 100 1 0 | admincheat gfi MetalFloor 50 1 0 | admincheat gfi MetalCeiling 50 1 0 | admincheat gfi MetalDoorframe 10 1 0 | admincheat gfi MetalDoor 10 1 0 | admincheat gfi IndustrialForge 1 1 0"
       }
     ];
+    let latestConfigMap = {};
 
     function showToast(msg, type = "ok") {
       const t = document.getElementById("toast");
@@ -613,6 +638,75 @@
       syncAll();
     }
 
+    function renderAutoSyncedKeys(cfg) {
+      const container = document.getElementById("autoSyncedSettings");
+      const entries = Object.entries(cfg || {}).sort((a, b) => a[0].localeCompare(b[0]));
+      if (!entries.length) {
+        container.innerHTML = `<p class="hint">No config keys returned under settings.config for this server.</p>`;
+        return;
+      }
+      container.innerHTML = entries.map(([key, val], idx) => {
+        const safeVal = val === undefined || val === null ? "" : String(val);
+        const isMulti = safeVal.includes("\n") || safeVal.length > 90;
+        const inputHtml = isMulti
+          ? `<textarea id="auto_key_${idx}" style="min-height:66px">${safeVal.replace(/</g, "&lt;")}</textarea>`
+          : `<input type="text" id="auto_key_${idx}" value="${safeVal.replace(/"/g, "&quot;")}" />`;
+        return `
+          <div class="extra-row">
+            <div class="extra-key">${key}</div>
+            ${inputHtml}
+            <button type="button" class="btn-sm btn-primary" style="margin-top:6px" onclick="pushSingleKey('${encodeURIComponent(key)}', 'auto_key_${idx}')">
+              Push Only ${key}
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function pushSingleKey(encodedKey, elId) {
+      persistCreds();
+      const { id } = getCreds();
+      const key = decodeURIComponent(encodedKey);
+      const el = document.getElementById(elId);
+      if (!el) return;
+      setBadge("Saving...", "warn");
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/settings`, {
+          method: "POST",
+          body: JSON.stringify({ category: "config", key, value: String(el.value) })
+        });
+        latestConfigMap[key] = el.value;
+        setBadge("Live", "ok");
+        showToast(`Pushed ${key}`, "ok");
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || `Failed to push ${key}`, "bad");
+      }
+    }
+
+    async function pushPasswordsOnly() {
+      persistCreds();
+      const { id } = getCreds();
+      const srvPass = document.getElementById("ServerPassword").value;
+      const admPass = document.getElementById("ServerAdminPassword").value;
+      setBadge("Saving Pass...", "warn");
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/settings`, {
+          method: "POST",
+          body: JSON.stringify({ category: "config", key: "ServerPassword", value: String(srvPass) })
+        });
+        await nitradoFetch(`/services/${id}/gameservers/settings`, {
+          method: "POST",
+          body: JSON.stringify({ category: "config", key: "ServerAdminPassword", value: String(admPass) })
+        });
+        setBadge("Live", "ok");
+        showToast("Passwords updated without touching other settings!", "ok");
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || "Password update failed", "bad");
+      }
+    }
+
     async function syncAll() {
       persistCreds();
       const { id } = getCreds();
@@ -622,10 +716,10 @@
         const serverObj = (gs && gs.data && gs.data.gameserver) || {};
         const queryObj = serverObj.query || {};
         const settingsObj = serverObj.settings || {};
-        const cfg = settingsObj.config || {};
-        const gen = settingsObj.general || {};
+        const cfg = Object.assign({}, settingsObj.general || {}, settingsObj.config || {});
+        latestConfigMap = cfg;
 
-        const liveName = queryObj.server_name || gen.server_name || cfg.SessionName || "Senpai's Dev Menu";
+        const liveName = queryObj.server_name || cfg.server_name || cfg.SessionName || "Senpai's Dev Menu";
         const curPlayers = queryObj.player_current ?? serverObj.slots ?? "--";
         const maxPlayers = queryObj.player_max ?? serverObj.slots ?? "--";
         const mapName = queryObj.map || "--";
@@ -640,14 +734,21 @@
         document.getElementById("slotStatusBox").innerHTML =
           `<b>Live Slots:</b> ${curPlayers}/${maxPlayers} • <b>Map:</b> ${mapName}`;
 
+        if (cfg.ServerPassword !== undefined && cfg.ServerPassword !== null) {
+          document.getElementById("ServerPassword").value = String(cfg.ServerPassword);
+        }
+        if (cfg.ServerAdminPassword !== undefined && cfg.ServerAdminPassword !== null) {
+          document.getElementById("ServerAdminPassword").value = String(cfg.ServerAdminPassword);
+        }
+
         const setVal = (key) => {
           const el = document.getElementById(key);
           if (!el) return;
           const v = cfg[key];
-          if (v === undefined || v === null || v === "") return;
+          if (v === undefined || v === null) return;
           if (el.type === "checkbox") {
             el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
-          } else {
+          } else if (v !== "") {
             el.value = v;
           }
         };
@@ -671,6 +772,8 @@
           document.getElementById("MaxPlayers").value = maxPlayers;
         }
 
+        renderAutoSyncedKeys(cfg);
+
         document.getElementById("rawApiDump").value = JSON.stringify({
           status,
           query: queryObj,
@@ -679,7 +782,7 @@
 
         await loadPlayers();
         setBadge("Live", "ok");
-        showToast("Synced live with Nitrado!", "ok");
+        showToast("Synced all live settings with Nitrado!", "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || "Sync failed", "bad");
@@ -695,7 +798,7 @@
         if (!el) return undefined;
         return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
       };
-      const keys = [
+      const formKeys = [
         "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
         "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
         "DifficultyOffset", "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
@@ -706,8 +809,9 @@
         "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
         "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
       ];
+      const allKeys = Array.from(new Set([...formKeys, ...Object.keys(latestConfigMap || {})]));
       try {
-        for (const k of keys) {
+        for (const k of allKeys) {
           const v = getVal(k);
           if (v === undefined) continue;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
@@ -716,7 +820,7 @@
           });
         }
         setBadge("Saved", "ok");
-        showToast("Settings pushed to Nitrado!", "ok");
+        showToast("All settings pushed to Nitrado!", "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || "Push failed", "bad");
