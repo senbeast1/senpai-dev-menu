@@ -274,29 +274,24 @@
 
         <div class="row">
           <div>
-            <label>Max Players / Slots (MaxPlayers)</label>
-            <select id="MaxPlayers">
-              <option value="6">6 Slots</option>
-              <option value="10">10 Slots</option>
-              <option value="16">16 Slots</option>
-              <option value="20">20 Slots</option>
-              <option value="32">32 Slots</option>
-              <option value="50">50 Slots</option>
-              <option value="70">70 Slots</option>
+            <label>Server Region (ServerRegion)</label>
+            <select id="ServerRegion">
+              <option value="">Auto / Default</option>
+              <option value="NA">NA (North America)</option>
+              <option value="EU">EU (Europe)</option>
+              <option value="AS">AS (Asia)</option>
+              <option value="ANZ">ANZ (Australia / NZ)</option>
+              <option value="SA">SA (South America)</option>
             </select>
           </div>
           <div>
-            <label>Restart Countdown (Seconds)</label>
-            <select id="restart-countdown-seconds">
-              <option value="0">0s (Instant)</option>
-              <option value="6">6s</option>
-              <option value="15">15s</option>
-              <option value="30">30s</option>
-              <option value="60">60s</option>
-              <option value="120">120s</option>
-            </select>
+            <label>Max Players / Slots (MaxPlayers)</label>
+            <input type="number" step="1" id="MaxPlayers" placeholder="32" />
           </div>
         </div>
+
+        <label>Restart Countdown (Seconds)</label>
+        <input type="number" step="1" id="restart-countdown-seconds" placeholder="6" />
 
         <label>MOTD / Welcome Message (MessageOfTheDay)</label>
         <textarea id="MessageOfTheDay" style="min-height:64px" placeholder="Optional welcome message"></textarea>
@@ -304,51 +299,22 @@
         <div class="row">
           <div>
             <label>Day Cycle Speed Scale</label>
-            <select id="DayCycleSpeedScale">
-              <option value="0.25">0.25 (Longer Days)</option>
-              <option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option>
-              <option value="2.0">2.0</option>
-              <option value="3.0">3.0</option>
-              <option value="5.0">5.0</option>
-            </select>
+            <input type="number" step="any" id="DayCycleSpeedScale" placeholder="1.0" />
           </div>
           <div>
             <label>Night Time Speed Scale</label>
-            <select id="NightTimeSpeedScale">
-              <option value="0.25">0.25 (Long Nights)</option>
-              <option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option>
-              <option value="2.0">2.0 (Fast Nights)</option>
-              <option value="3.0">3.0</option>
-              <option value="5.0">5.0</option>
-            </select>
+            <input type="number" step="any" id="NightTimeSpeedScale" placeholder="1.0" />
           </div>
         </div>
 
         <div class="row">
           <div>
             <label>Day Time Speed Scale</label>
-            <select id="DayTimeSpeedScale">
-              <option value="0.25">0.25</option>
-              <option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option>
-              <option value="2.0">2.0</option>
-              <option value="3.0">3.0</option>
-              <option value="5.0">5.0</option>
-            </select>
+            <input type="number" step="any" id="DayTimeSpeedScale" placeholder="1.0" />
           </div>
           <div>
             <label>Difficulty Offset</label>
-            <select id="DifficultyOffset">
-              <option value="0.2">0.2</option>
-              <option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option>
-              <option value="2.0">2.0</option>
-              <option value="3.0">3.0</option>
-              <option value="4.0">4.0</option>
-              <option value="5.0">5.0</option>
-            </select>
+            <input type="number" step="any" id="DifficultyOffset" placeholder="1.0" />
           </div>
         </div>
 
@@ -431,9 +397,9 @@
 
       <div class="card">
         <h2><span>All Live Keys (Categorized)</span><span class="cat-tag" id="autoKeyCount">0 keys</span></h2>
-        <p class="hint">Keys are grouped by Nitrado category. Select options from dropdowns where available or tap <b>Push Key</b> to update just one key safely.</p>
+        <p class="hint">Keys are grouped by Nitrado category. Type any value you want or tap <b>Push Key</b> to update just one key safely.</p>
         <div class="pill-row" id="categoryPills"></div>
-        <input type="text" id="keyFilter" placeholder="Filter keys (e.g. Password, Secret, Multiplier, Survive)..." oninput="renderAutoSyncedKeys()" style="margin-bottom:10px" />
+        <input type="text" id="keyFilter" placeholder="Filter keys (e.g. Region, Password, Secret, Multiplier)..." oninput="renderAutoSyncedKeys()" style="margin-bottom:10px" />
         <div id="autoSyncedSettings"><p class="hint">Tap Sync Live to load all setting keys from Nitrado.</p></div>
       </div>
     </section>
@@ -445,81 +411,51 @@
         <div class="row">
           <div>
             <label>XP Multiplier</label>
-            <select id="XPMultiplier">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="25">25x</option><option value="50">50x</option><option value="100">100x</option>
-            </select>
+            <input type="number" step="any" id="XPMultiplier" placeholder="50" />
           </div>
           <div>
             <label>Harvest Amount</label>
-            <select id="HarvestAmountMultiplier">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="25">25x</option><option value="50">50x</option><option value="100">100x</option>
-            </select>
+            <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="50" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Taming Speed</label>
-            <select id="TamingSpeedMultiplier">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="25">25x</option><option value="50">50x</option><option value="100">100x</option>
-            </select>
+            <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="50" />
           </div>
           <div>
             <label>Harvest Health (Lag Fix)</label>
-            <select id="HarvestHealthMultiplier">
-              <option value="0.5">0.5</option><option value="1">1.0 (Default)</option>
-              <option value="2">2.0</option><option value="3">3.0</option>
-            </select>
+            <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
-            <label>Player Food Drain</label>
-            <select id="PlayerCharacterFoodDrainMultiplier">
-              <option value="0">0 (Off)</option><option value="0.25">0.25</option>
-              <option value="0.5">0.5</option><option value="1">1.0 (Default)</option>
-            </select>
+            <label>Player Food Drain (0 = Off)</label>
+            <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="0" />
           </div>
           <div>
-            <label>Player Water Drain</label>
-            <select id="PlayerCharacterWaterDrainMultiplier">
-              <option value="0">0 (Off)</option><option value="0.25">0.25</option>
-              <option value="0.5">0.5</option><option value="1">1.0 (Default)</option>
-            </select>
+            <label>Player Water Drain (0 = Off)</label>
+            <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Stamina Drain</label>
-            <select id="PlayerCharacterStaminaDrainMultiplier">
-              <option value="0">0 (Off)</option><option value="0.2">0.2</option>
-              <option value="0.5">0.5</option><option value="1">1.0 (Default)</option>
-            </select>
+            <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="0.2" />
           </div>
           <div>
             <label>Structure Resistance</label>
-            <select id="StructureResistanceMultiplier">
-              <option value="0.25">0.25 (Harder to Break)</option><option value="0.5">0.5</option>
-              <option value="1">1.0 (Default)</option><option value="2">2.0</option>
-            </select>
+            <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Poop Interval Multiplier</label>
-            <select id="PoopIntervalMultiplier">
-              <option value="0.25">0.25 (Faster)</option><option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option><option value="2.0">2.0</option>
-            </select>
+            <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Resource Respawn Period</label>
-            <select id="ResourcesRespawnPeriodMultiplier">
-              <option value="0.25">0.25 (Faster)</option><option value="0.5">0.5</option>
-              <option value="1.0">1.0 (Default)</option><option value="2.0">2.0</option>
-            </select>
+            <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="1.0" />
           </div>
         </div>
       </div>
@@ -529,65 +465,41 @@
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
-            <select id="BabyMatureSpeedMultiplier">
-              <option value="1">1x</option><option value="10">10x</option><option value="25">25x</option>
-              <option value="50">50x</option><option value="100">100x</option>
-            </select>
+            <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="50" />
           </div>
           <div>
             <label>Egg Hatch Speed</label>
-            <select id="EggHatchSpeedMultiplier">
-              <option value="1">1x</option><option value="10">10x</option><option value="25">25x</option>
-              <option value="50">50x</option><option value="100">100x</option>
-            </select>
+            <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="50" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Mating Interval</label>
-            <select id="MatingIntervalMultiplier">
-              <option value="0.01">0.01 (Instant-ish)</option><option value="0.05">0.05 (Fast)</option>
-              <option value="0.2">0.2</option><option value="1.0">1.0 (Default)</option>
-            </select>
+            <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="0.05" />
           </div>
           <div>
             <label>Baby Imprinting Speed</label>
-            <select id="BabyImprintingSpeedScale">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="20">20x</option><option value="50">50x</option>
-            </select>
+            <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="20" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Tamed Dino Weight Mult</label>
-            <select id="DinoWeightMult">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="25">25x</option><option value="50">50x</option>
-            </select>
+            <input type="number" step="any" id="DinoWeightMult" placeholder="10" />
           </div>
           <div>
             <label>Player Weight Mult</label>
-            <select id="PlayerWeightMult">
-              <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
-              <option value="25">25x</option><option value="50">50x</option>
-            </select>
+            <input type="number" step="any" id="PlayerWeightMult" placeholder="10" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Speed Mult</label>
-            <select id="PlayerSpeedMult">
-              <option value="1.0">1.0x</option><option value="1.25">1.25x</option>
-              <option value="1.5">1.5x</option><option value="2.0">2.0x</option>
-            </select>
+            <input type="number" step="any" id="PlayerSpeedMult" placeholder="1.5" />
           </div>
           <div>
             <label>Tek Supply Drop Weight</label>
-            <select id="TekSupplyDropWeightMultiplier">
-              <option value="0.5">0.5</option><option value="1.0">1.0 (Default)</option>
-              <option value="2.0">2.0</option><option value="5.0">5.0</option>
-            </select>
+            <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="1.0" />
           </div>
         </div>
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushRatesOnly()">Push Rates Only (Safe)</button>
@@ -598,7 +510,7 @@
     <section id="tab-cmds" class="tab">
       <div class="card">
         <h2><span>3. Quick Global Commands</span><span class="cat-tag">API + Auto-Copy</span></h2>
-        <p class="hint">Tries Nitrado's command endpoint first; if ARK Mobile blocks remote execution, it automatically copies <code>admincheat ...</code> to your clipboard for in-game use.</p>
+        <p class="hint">Tries Nitrado's command API first. If ARK Mobile blocks remote commands on Nitrado, the <code>admincheat ...</code> string is auto-copied so you can paste it in-game.</p>
         <div class="cmd-grid">
           <button class="btn-warn" onclick="runCmd('DestroyWildDinos')">Kill All Wild Dinos</button>
           <button class="btn-ok" onclick="runCmd('SaveWorld')">Save World Now</button>
@@ -624,7 +536,10 @@
 
         <label style="margin-top:14px">Run Any Custom Admin Command</label>
         <input type="text" id="customCmd" placeholder="e.g. DestroyStructures or SaveWorld" />
-        <button style="margin-top:8px" onclick="runCmd(document.getElementById('customCmd').value.trim())">Execute Command</button>
+        <div class="row" style="margin-top:8px">
+          <button onclick="runCmd(document.getElementById('customCmd').value.trim())">Execute via API</button>
+          <button class="btn-ok" onclick="copyText(toInGameCheat(document.getElementById('customCmd').value.trim()))">Copy admincheat</button>
+        </div>
       </div>
 
       <div class="card">
@@ -767,30 +682,7 @@
     const KEY_OPTIONS = {
       ServerRules: ["PvX_Clock", "PvX", "PvP", "PvE"],
       SurviveModeOverride: ["Casual", "Survivor", "Hardcore"],
-      MaxPlayers: ["6", "10", "16", "20", "32", "50", "70"],
-      "restart-countdown-seconds": ["0", "6", "15", "30", "60", "120"],
-      DayCycleSpeedScale: ["0.25", "0.5", "1.0", "2.0", "3.0", "5.0"],
-      NightTimeSpeedScale: ["0.25", "0.5", "1.0", "2.0", "3.0", "5.0"],
-      DayTimeSpeedScale: ["0.25", "0.5", "1.0", "2.0", "3.0", "5.0"],
-      DifficultyOffset: ["0.2", "0.5", "1.0", "2.0", "3.0", "4.0", "5.0"],
-      XPMultiplier: ["1", "5", "10", "25", "50", "100"],
-      HarvestAmountMultiplier: ["1", "5", "10", "25", "50", "100"],
-      TamingSpeedMultiplier: ["1", "5", "10", "25", "50", "100"],
-      HarvestHealthMultiplier: ["0.5", "1", "2", "3"],
-      PlayerCharacterFoodDrainMultiplier: ["0", "0.25", "0.5", "1"],
-      PlayerCharacterWaterDrainMultiplier: ["0", "0.25", "0.5", "1"],
-      PlayerCharacterStaminaDrainMultiplier: ["0", "0.2", "0.5", "1"],
-      StructureResistanceMultiplier: ["0.25", "0.5", "1", "2"],
-      PoopIntervalMultiplier: ["0.25", "0.5", "1.0", "2.0"],
-      ResourcesRespawnPeriodMultiplier: ["0.25", "0.5", "1.0", "2.0"],
-      BabyMatureSpeedMultiplier: ["1", "10", "25", "50", "100"],
-      EggHatchSpeedMultiplier: ["1", "10", "25", "50", "100"],
-      MatingIntervalMultiplier: ["0.01", "0.05", "0.2", "1.0"],
-      BabyImprintingSpeedScale: ["1", "5", "10", "20", "50"],
-      DinoWeightMult: ["1", "5", "10", "25", "50"],
-      PlayerWeightMult: ["1", "5", "10", "25", "50"],
-      PlayerSpeedMult: ["1.0", "1.25", "1.5", "2.0"],
-      TekSupplyDropWeightMultiplier: ["0.5", "1.0", "2.0", "5.0"]
+      ServerRegion: ["NA", "EU", "AS", "ANZ", "SA"]
     };
 
     const TOGGLE_KEYS = [
@@ -801,7 +693,7 @@
     ];
     const SESSION_KEYS = [
       "SessionName", "SessionDescription", "ServerRules", "SurviveModeOverride",
-      "MaxPlayers", "restart-countdown-seconds", "MessageOfTheDay",
+      "ServerRegion", "MaxPlayers", "restart-countdown-seconds", "MessageOfTheDay",
       "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
       "DifficultyOffset"
     ];
@@ -1133,11 +1025,7 @@
         });
 
         if (!merged.SessionName && liveName) document.getElementById("SessionName").value = liveName;
-        if (!merged.MaxPlayers && maxPlayers !== "--") {
-          const mpEl = document.getElementById("MaxPlayers");
-          ensureSelectOption(mpEl, String(maxPlayers));
-          mpEl.value = String(maxPlayers);
-        }
+        if (!merged.MaxPlayers && maxPlayers !== "--") document.getElementById("MaxPlayers").value = String(maxPlayers);
 
         autoEntriesCache = entries.sort((a, b) => a.category.localeCompare(b.category) || a.key.localeCompare(b.key));
         renderCategoryPills();
@@ -1358,6 +1246,7 @@
     }
 
     function copyText(txt) {
+      if (!txt) return showToast("Nothing to copy.", "bad");
       navigator.clipboard.writeText(txt).then(() => showToast("Copied!", "ok"));
     }
 
