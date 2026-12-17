@@ -41,18 +41,18 @@
       padding: 12px 14px;
     }
     .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--purple), #4c1d95);
       display: grid; place-items: center; font-weight: 800; font-size: 16px;
       box-shadow: 0 0 18px rgba(155, 92, 255, 0.35);
     }
-    .title { font-weight: 800; font-size: 15px; letter-spacing: 0.2px; }
-    .sub { font-size: 11px; color: var(--muted); }
+    .title { font-weight: 800; font-size: 14px; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .badge {
       font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
-      text-transform: uppercase; border: 1px solid var(--border); background: var(--card-2);
+      text-transform: uppercase; border: 1px solid var(--border); background: var(--card-2); flex-shrink: 0;
     }
     .badge.ok { color: #86efac; border-color: #166534; background: rgba(34,197,94,0.12); }
     .badge.bad { color: #fca5a5; border-color: #991b1b; background: rgba(239,68,68,0.12); }
@@ -78,6 +78,34 @@
       justify-content: space-between;
     }
     .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px 0; line-height: 1.4; }
+    .live-box {
+      background: #0b0615;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e9d5ff;
+      margin-bottom: 10px;
+    }
+    .preset-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+    .preset-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0b0615;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .preset-btn.active {
+      border-color: var(--purple);
+      background: rgba(155, 92, 255, 0.16);
+    }
+    .preset-name { font-weight: 700; font-size: 13px; color: #f3ecff; }
+    .preset-id { font-family: monospace; font-size: 11px; color: var(--muted); }
     label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
     input[type="text"], input[type="password"], input[type="number"], select, textarea {
       width: 100%;
@@ -89,7 +117,7 @@
       font-size: 14px;
       outline: none;
     }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; min-height: 140px; }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; min-height: 140px; }
     input:focus, select:focus, textarea:focus { border-color: var(--purple); }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
@@ -169,7 +197,7 @@
         <div class="logo">S</div>
         <div>
           <div class="title" id="hdrTitle">Senpai's Dev Menu</div>
-          <div class="sub" id="hdrSub">MYSTICAL REMASTERED • ID: 17009590</div>
+          <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/--</div>
         </div>
       </div>
       <div class="badge warn" id="statusBadge">Ready</div>
@@ -186,8 +214,10 @@
     <section id="tab-basic" class="tab active">
       <div class="card">
         <h2>1. Basic Server Settings</h2>
+        <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> to load live server name, slot count, map, and status from Nitrado.</div>
+
         <label>Server Name (SessionName)</label>
-        <input type="text" id="SessionName" placeholder="MYSTICAL REMASTERED" />
+        <input type="text" id="SessionName" placeholder="Enter server name" />
 
         <div class="row">
           <div>
@@ -200,8 +230,8 @@
             </select>
           </div>
           <div>
-            <label>Max Players</label>
-            <input type="number" id="MaxPlayers" placeholder="12" />
+            <label>Max Players / Slots</label>
+            <input type="number" id="MaxPlayers" placeholder="32" />
           </div>
         </div>
 
@@ -217,7 +247,7 @@
         </div>
 
         <label>MOTD / Welcome Message</label>
-        <textarea id="MessageOfTheDay" style="min-height:70px" placeholder="Welcome to MYSTICAL REMASTERED!"></textarea>
+        <textarea id="MessageOfTheDay" style="min-height:70px" placeholder="Optional welcome message"></textarea>
 
         <div class="row">
           <div>
@@ -335,8 +365,7 @@
             <input type="number" step="0.1" id="PlayerSpeedMult" value="1.5" />
           </div>
         </div>
-        <p class="hint" style="margin-top:10px">Note: Stat multipliers write into <b>Game.ini</b> / <b>GameUserSettings.ini</b> when you tap Push All.</p>
-        <button class="btn-primary" onclick="pushAllSettings()">Save & Push Stats to Nitrado</button>
+        <button class="btn-primary" style="margin-top:12px" onclick="pushAllSettings()">Save & Push Stats to Nitrado</button>
       </div>
     </section>
 
@@ -344,7 +373,7 @@
     <section id="tab-cmds" class="tab">
       <div class="card">
         <h2>3. Quick Global Commands</h2>
-        <p class="hint">Sends live admin commands directly through Nitrado API (no in-game admin needed).</p>
+        <p class="hint">Sends live admin commands directly through Nitrado API.</p>
         <div class="cmd-grid">
           <button class="btn-warn" onclick="runCmd('DestroyWildDinos')">Kill All Wild Dinos</button>
           <button class="btn-ok" onclick="runCmd('SaveWorld')">Save World Now</button>
@@ -385,10 +414,26 @@
     <!-- 4. SYNC & TOKEN -->
     <section id="tab-sync" class="tab">
       <div class="card">
-        <h2>4. Nitrado Token & Proxy</h2>
-        <p class="hint">Saved permanently in Safari <b>localStorage</b> on this device. Never hardcoded or uploaded anywhere.</p>
+        <h2>4. Saved Servers & Token</h2>
+        <p class="hint">Tap a server to select its ID, then tap <b>Save & Sync Live</b>.</p>
+
+        <div class="preset-grid" id="presetServers">
+          <button type="button" class="preset-btn" data-id="20186557" onclick="selectServer('20186557')">
+            <span class="preset-name">Macs World</span>
+            <span class="preset-id">ID: 20186557</span>
+          </button>
+          <button type="button" class="preset-btn" data-id="18845066" onclick="selectServer('18845066')">
+            <span class="preset-name">SEN</span>
+            <span class="preset-id">ID: 18845066</span>
+          </button>
+          <button type="button" class="preset-btn" data-id="17009590" onclick="selectServer('17009590')">
+            <span class="preset-name">MYSTICAL FULL PVP MODDED LEGIT ARK</span>
+            <span class="preset-id">ID: 17009590</span>
+          </button>
+        </div>
+
         <label>Server ID</label>
-        <input type="text" id="serverId" value="17009590" />
+        <input type="text" id="serverId" value="17009590" oninput="highlightPreset(this.value.trim())" />
 
         <label>Nitrado Long-Life API Token</label>
         <div style="display:flex; gap:8px">
@@ -406,12 +451,9 @@
       </div>
 
       <div class="card">
-        <h2>Raw INI Sync (Direct Edit)</h2>
-        <label>GameUserSettings.ini</label>
-        <textarea id="rawGUS" placeholder="Tap Sync Live to load GameUserSettings.ini..."></textarea>
-        <label>Game.ini</label>
-        <textarea id="rawGame" placeholder="Tap Sync Live to load Game.ini..."></textarea>
-        <button class="btn-warn" style="margin-top:10px" onclick="pushRawIni()">Push Raw INI Files</button>
+        <h2>Raw Nitrado Data (Actual API Output)</h2>
+        <p class="hint">Shows the exact settings, query slots, and server fields Nitrado returns for your server ID.</p>
+        <textarea id="rawApiDump" readonly placeholder="Tap Sync Live to see the exact JSON Nitrado returns..."></textarea>
       </div>
     </section>
 
@@ -419,8 +461,7 @@
     <section id="tab-kits" class="tab">
       <div class="card">
         <h2>5. Working Kits (Copy & Paste In-Game)</h2>
-        <p class="hint">Nitrado's API does not edit player inventories remotely. These pipe-chained admin commands are ready for instant one-tap copy when you're in-game.</p>
-
+        <p class="hint">Tap <b>Copy Command</b> to copy in-game admin commands.</p>
         <div id="kitsList"></div>
 
         <h2 style="margin-top:16px">Add Custom Kit</h2>
@@ -436,11 +477,11 @@
     <section id="tab-players" class="tab">
       <div class="card">
         <h2>
-          <span>6. Online Players</span>
-          <button class="btn-sm" style="width:auto" onclick="loadPlayers()">↻ Refresh</button>
+          <span>6. Online Players & Slots</span>
+          <button class="btn-sm" style="width:auto" onclick="syncAll()">↻ Refresh</button>
         </h2>
-        <p class="hint">Shows live players reported by Nitrado. Tap <b>Copy ID</b>, <b>Ban</b>, or <b>Whitelist</b>.</p>
-        <div id="playersList"><p class="hint">Tap Sync Live or Refresh to load online players.</p></div>
+        <div class="live-box" id="slotStatusBox">Slot count: --/-- • ARK Mobile often reports slot count without listing individual names.</div>
+        <div id="playersList"><p class="hint">Tap Sync Live or Refresh to check online players.</p></div>
       </div>
 
       <div class="card">
@@ -508,6 +549,20 @@
       inp.type = inp.type === "password" ? "text" : "password";
     }
 
+    function highlightPreset(id) {
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.id === id);
+      });
+    }
+
+    function selectServer(id) {
+      document.getElementById("serverId").value = id;
+      highlightPreset(id);
+      localStorage.setItem("senpai_server_id", id);
+      document.getElementById("hdrSub").textContent = `ID: ${id} • Slots: --/--`;
+      showToast(`Selected server ID ${id}`, "ok");
+    }
+
     function getCreds() {
       const id = (document.getElementById("serverId").value || "17009590").trim();
       const token = document.getElementById("apiToken").value.trim();
@@ -520,7 +575,6 @@
       localStorage.setItem("senpai_server_id", id);
       localStorage.setItem("senpai_token", token);
       localStorage.setItem("senpai_proxy", proxy);
-      document.getElementById("hdrSub").textContent = `MYSTICAL REMASTERED • ID: ${id}`;
     }
 
     function loadCreds() {
@@ -530,7 +584,8 @@
       document.getElementById("serverId").value = id;
       document.getElementById("apiToken").value = token;
       document.getElementById("proxyUrl").value = proxy;
-      document.getElementById("hdrSub").textContent = `MYSTICAL REMASTERED • ID: ${id}`;
+      document.getElementById("hdrSub").textContent = `ID: ${id} • Slots: --/--`;
+      highlightPreset(id);
     }
 
     async function nitradoFetch(path, options = {}) {
@@ -564,19 +619,39 @@
       setBadge("Syncing...", "warn");
       try {
         const gs = await nitradoFetch(`/services/${id}/gameservers`);
-        const cfg = (gs && gs.data && gs.data.gameserver && gs.data.gameserver.settings && gs.data.gameserver.settings.config) || {};
-        const setVal = (key, fallback = "") => {
+        const serverObj = (gs && gs.data && gs.data.gameserver) || {};
+        const queryObj = serverObj.query || {};
+        const settingsObj = serverObj.settings || {};
+        const cfg = settingsObj.config || {};
+        const gen = settingsObj.general || {};
+
+        const liveName = queryObj.server_name || gen.server_name || cfg.SessionName || "Senpai's Dev Menu";
+        const curPlayers = queryObj.player_current ?? serverObj.slots ?? "--";
+        const maxPlayers = queryObj.player_max ?? serverObj.slots ?? "--";
+        const mapName = queryObj.map || "--";
+        const status = serverObj.status || "unknown";
+
+        document.getElementById("hdrTitle").textContent = liveName;
+        document.getElementById("hdrSub").textContent = `ID: ${id} • Slots: ${curPlayers}/${maxPlayers}`;
+        document.getElementById("liveSummaryBox").innerHTML =
+          `<b>Server:</b> ${liveName}<br>` +
+          `<b>Status:</b> ${status} • <b>Slots:</b> ${curPlayers}/${maxPlayers}<br>` +
+          `<b>Map:</b> ${mapName} • <b>IP:</b> ${serverObj.ip || "--"}:${serverObj.port || "--"}`;
+        document.getElementById("slotStatusBox").innerHTML =
+          `<b>Live Slots:</b> ${curPlayers}/${maxPlayers} • <b>Map:</b> ${mapName}`;
+
+        const setVal = (key) => {
           const el = document.getElementById(key);
           if (!el) return;
           const v = cfg[key];
+          if (v === undefined || v === null || v === "") return;
           if (el.type === "checkbox") {
             el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
-          } else if (v !== undefined && v !== null) {
+          } else {
             el.value = v;
-          } else if (fallback !== "") {
-            el.value = fallback;
           }
         };
+
         [
           "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
           "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
@@ -587,40 +662,28 @@
           "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
           "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
           "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
-        ].forEach(k => setVal(k));
+        ].forEach(setVal);
 
-        if (gs.data.gameserver.settings && gs.data.gameserver.settings.general) {
-          const sn = gs.data.gameserver.settings.general.server_name;
-          if (sn) document.getElementById("SessionName").value = sn;
+        if (!cfg.SessionName && liveName) {
+          document.getElementById("SessionName").value = liveName;
         }
-        document.getElementById("hdrTitle").textContent = document.getElementById("SessionName").value || "Senpai's Dev Menu";
+        if (!cfg.MaxPlayers && maxPlayers !== "--") {
+          document.getElementById("MaxPlayers").value = maxPlayers;
+        }
+
+        document.getElementById("rawApiDump").value = JSON.stringify({
+          status,
+          query: queryObj,
+          settings: settingsObj
+        }, null, 2);
 
         await loadPlayers();
-        await loadRawIni();
         setBadge("Live", "ok");
         showToast("Synced live with Nitrado!", "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || "Sync failed", "bad");
       }
-    }
-
-    async function loadRawIni() {
-      const { id } = getCreds();
-      try {
-        const gus = await nitradoFetch(`/services/${id}/gameservers/file_server/download?file=/games/${id}/noftp/arkmobile/ShooterGame/Saved/Config/LinuxServer/GameUserSettings.ini`);
-        if (gus && gus.data && gus.data.token && gus.data.token.url) {
-          const txt = await fetch(getCreds().proxy + encodeURIComponent(gus.data.token.url)).then(r => r.text());
-          document.getElementById("rawGUS").value = txt;
-        }
-      } catch {}
-      try {
-        const g = await nitradoFetch(`/services/${id}/gameservers/file_server/download?file=/games/${id}/noftp/arkmobile/ShooterGame/Saved/Config/LinuxServer/Game.ini`);
-        if (g && g.data && g.data.token && g.data.token.url) {
-          const txt = await fetch(getCreds().proxy + encodeURIComponent(g.data.token.url)).then(r => r.text());
-          document.getElementById("rawGame").value = txt;
-        }
-      } catch {}
     }
 
     async function pushAllSettings() {
@@ -653,15 +716,11 @@
           });
         }
         setBadge("Saved", "ok");
-        showToast("All settings pushed to Nitrado!", "ok");
+        showToast("Settings pushed to Nitrado!", "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || "Push failed", "bad");
       }
-    }
-
-    async function pushRawIni() {
-      showToast("Edit & push individual values via Push All, or upload INI directly in Nitrado File Browser.", "ok");
     }
 
     async function runCmd(cmd) {
@@ -701,7 +760,7 @@
         const res = await nitradoFetch(`/services/${id}/gameservers/games/players`);
         const list = (res && res.data && res.data.players) || [];
         if (!list.length) {
-          box.innerHTML = `<p class="hint">No players currently online.</p>`;
+          box.innerHTML = `<p class="hint">Individual player names are not returned by Nitrado's player list endpoint for ARK Mobile, even when slots are active.</p>`;
           return;
         }
         box.innerHTML = list.map(p => {
@@ -714,8 +773,8 @@
                 <div class="player-id">${pid}</div>
               </div>
               <div style="display:flex; gap:4px">
-                <button class="btn-sm" style="width:auto" onclick="copyText('${pid.replace(/'/g,"")}')">Copy</button>
-                <button class="btn-bad btn-sm" style="width:auto" onclick="playerListAction('ban','${pid.replace(/'/g,"")}')">Ban</button>
+                <button class="btn-sm" style="width:auto" onclick="copyText('${pid.replace(/'/g, "")}')">Copy</button>
+                <button class="btn-bad btn-sm" style="width:auto" onclick="playerListAction('ban','${pid.replace(/'/g, "")}')">Ban</button>
               </div>
             </div>
           `;
