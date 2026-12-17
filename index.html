@@ -113,4 +113,683 @@
     .btn-ok { background: rgba(34,197,94,0.16); border-color: #166534; color: #86efac; }
     .btn-warn { background: rgba(245,158,11,0.16); border-color: #92400e; color: #fde68a; }
     .btn-bad { background: rgba(239,68,68,0.16); border-color: #991b1b; color: #fca5a5; }
-    .btn-sm {
+    .btn-sm { padding: 7px 10px; font-size: 12px; }
+    .toggle-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 0; border-bottom: 1px solid rgba(46,27,85,0.55); font-size: 13px;
+    }
+    .toggle-item:last-child { border-bottom: none; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--purple); }
+    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .player-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px; border-radius: 10px; background: #0c0716; border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .player-meta { min-width: 0; }
+    .player-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-id { font-size: 11px; color: var(--muted); font-family: monospace; }
+    nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      background: rgba(11, 6, 20, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+    }
+    nav button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 2px; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    nav button.active { color: #d8b4fe; }
+    #toast {
+      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 50;
+      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      display: none; border: 1px solid var(--border); background: #1e1238;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+    }
+    #toast.show { display: block; }
+    #toast.ok { border-color: #166534; background: #0c2617; color: #86efac; }
+    #toast.bad { border-color: #991b1b; background: #2c1010; color: #fca5a5; }
+    .kit-box {
+      background: #0b0615; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-bottom: 10px;
+    }
+    .kit-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #e9d5ff; }
+    .kit-cmd { font-family: monospace; font-size: 11px; color: #c4b5fd; word-break: break-all; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+
+  <header>
+    <div class="hdr-top">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="title" id="hdrTitle">Senpai's Dev Menu</div>
+          <div class="sub" id="hdrSub">MYSTICAL REMASTERED • ID: 17009590</div>
+        </div>
+      </div>
+      <div class="badge warn" id="statusBadge">Ready</div>
+    </div>
+    <div class="hdr-actions">
+      <button class="btn-primary btn-sm" onclick="syncAll()">↻ Sync Live</button>
+      <button class="btn-ok btn-sm" onclick="pushAllSettings()">↑ Push All</button>
+      <button class="btn-sm" onclick="switchTab('sync')">⚙ Token</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. BASIC SETTINGS -->
+    <section id="tab-basic" class="tab active">
+      <div class="card">
+        <h2>1. Basic Server Settings</h2>
+        <label>Server Name (SessionName)</label>
+        <input type="text" id="SessionName" placeholder="MYSTICAL REMASTERED" />
+
+        <div class="row">
+          <div>
+            <label>Server Mode</label>
+            <select id="ServerMode">
+              <option value="PvX_Clock">PVXC (Clock)</option>
+              <option value="PvX">PVX</option>
+              <option value="PvP">PVP</option>
+              <option value="PvE">PVE</option>
+            </select>
+          </div>
+          <div>
+            <label>Max Players</label>
+            <input type="number" id="MaxPlayers" placeholder="12" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Server Password</label>
+            <input type="text" id="ServerPassword" placeholder="Optional" />
+          </div>
+          <div>
+            <label>Admin Password</label>
+            <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
+          </div>
+        </div>
+
+        <label>MOTD / Welcome Message</label>
+        <textarea id="MessageOfTheDay" style="min-height:70px" placeholder="Welcome to MYSTICAL REMASTERED!"></textarea>
+
+        <div class="row">
+          <div>
+            <label>Day Cycle Speed Scale</label>
+            <input type="number" step="0.01" id="DayCycleSpeedScale" value="1.0" />
+          </div>
+          <div>
+            <label>Night Time Speed Scale</label>
+            <input type="number" step="0.01" id="NightTimeSpeedScale" value="1.0" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Day Time Speed Scale</label>
+            <input type="number" step="0.01" id="DayTimeSpeedScale" value="1.0" />
+          </div>
+          <div>
+            <label>Difficulty Offset</label>
+            <input type="number" step="0.1" id="DifficultyOffset" value="1.0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Server Rules & Toggles</h2>
+        <div class="toggle-item"><span>Enable Friendly Fire</span><input type="checkbox" id="bDisableFriendlyFire" /></div>
+        <div class="toggle-item"><span>Allow Crosshair</span><input type="checkbox" id="ServerCrosshair" /></div>
+        <div class="toggle-item"><span>Show Map Player Location</span><input type="checkbox" id="ShowMapPlayerLocation" /></div>
+        <div class="toggle-item"><span>Allow Third Person</span><input type="checkbox" id="AllowThirdPersonPlayer" /></div>
+        <div class="toggle-item"><span>Global Voice Chat</span><input type="checkbox" id="GlobalVoiceChat" /></div>
+        <div class="toggle-item"><span>Floating Damage Text</span><input type="checkbox" id="ShowFloatingDamageText" /></div>
+        <div class="toggle-item"><span>Admin Logging</span><input type="checkbox" id="AdminLogging" /></div>
+        <div style="margin-top:12px">
+          <button class="btn-primary" onclick="pushAllSettings()">Save & Push Basic Settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PLAYER & DINO STATS -->
+    <section id="tab-stats" class="tab">
+      <div class="card">
+        <h2>2. Server Rates (GameUserSettings)</h2>
+        <div class="row">
+          <div>
+            <label>XP Multiplier</label>
+            <input type="number" step="0.5" id="XPMultiplier" value="50" />
+          </div>
+          <div>
+            <label>Harvest Amount</label>
+            <input type="number" step="0.5" id="HarvestAmountMultiplier" value="50" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Taming Speed</label>
+            <input type="number" step="0.5" id="TamingSpeedMultiplier" value="50" />
+          </div>
+          <div>
+            <label>Harvest Health (Lag Fix)</label>
+            <input type="number" step="0.1" id="HarvestHealthMultiplier" value="1" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Food Drain (0 = Off)</label>
+            <input type="number" step="0.1" id="PlayerCharacterFoodDrainMultiplier" value="0" />
+          </div>
+          <div>
+            <label>Player Water Drain (0 = Off)</label>
+            <input type="number" step="0.1" id="PlayerCharacterWaterDrainMultiplier" value="0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Stamina Drain</label>
+            <input type="number" step="0.1" id="PlayerCharacterStaminaDrainMultiplier" value="0.2" />
+          </div>
+          <div>
+            <label>Structure Resistance</label>
+            <input type="number" step="0.1" id="StructureResistanceMultiplier" value="1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Breeding & Dino Rates</h2>
+        <div class="row">
+          <div>
+            <label>Baby Mature Speed</label>
+            <input type="number" step="1" id="BabyMatureSpeedMultiplier" value="50" />
+          </div>
+          <div>
+            <label>Egg Hatch Speed</label>
+            <input type="number" step="1" id="EggHatchSpeedMultiplier" value="50" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Mating Interval (Lower = Faster)</label>
+            <input type="number" step="0.01" id="MatingIntervalMultiplier" value="0.05" />
+          </div>
+          <div>
+            <label>Tamed Dino Weight Mult</label>
+            <input type="number" step="1" id="DinoWeightMult" value="10" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Weight Mult</label>
+            <input type="number" step="1" id="PlayerWeightMult" value="10" />
+          </div>
+          <div>
+            <label>Player Speed Mult</label>
+            <input type="number" step="0.1" id="PlayerSpeedMult" value="1.5" />
+          </div>
+        </div>
+        <p class="hint" style="margin-top:10px">Note: Stat multipliers write into <b>Game.ini</b> / <b>GameUserSettings.ini</b> when you tap Push All.</p>
+        <button class="btn-primary" onclick="pushAllSettings()">Save & Push Stats to Nitrado</button>
+      </div>
+    </section>
+
+    <!-- 3. COMMANDS -->
+    <section id="tab-cmds" class="tab">
+      <div class="card">
+        <h2>3. Quick Global Commands</h2>
+        <p class="hint">Sends live admin commands directly through Nitrado API (no in-game admin needed).</p>
+        <div class="cmd-grid">
+          <button class="btn-warn" onclick="runCmd('DestroyWildDinos')">Kill All Wild Dinos</button>
+          <button class="btn-ok" onclick="runCmd('SaveWorld')">Save World Now</button>
+          <button onclick="runCmd('DestroyAll BearTrap_C')">Clear Small Bear Traps</button>
+          <button onclick="runCmd('DestroyAll BearTrap_Large_C')">Clear Large Bear Traps</button>
+          <button onclick="runCmd('SetTimeOfDay 12:00:00')">Force Daytime (12:00)</button>
+          <button onclick="runCmd('SetTimeOfDay 00:00:00')">Force Midnight (00:00)</button>
+          <button onclick="runCmd('SetTimeOfDay 06:30:00')">Force Sunrise (06:30)</button>
+          <button onclick="runCmd('SetTimeOfDay 18:30:00')">Force Sunset (18:30)</button>
+          <button onclick="runCmd('Slomo 1')">Speed Normal (1x)</button>
+          <button onclick="runCmd('Slomo 2')">Speed Fast (2x)</button>
+          <button onclick="runCmd('DestroyWildStructures')">Clear Wild Structures</button>
+          <button onclick="runCmd('ForcePoop')">Force Dino Poop</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Broadcast & Custom Command</h2>
+        <label>Server Broadcast Message (ServerChat)</label>
+        <input type="text" id="chatMsg" placeholder="Example: Server restart in 5 minutes!" />
+        <button class="btn-primary" style="margin-top:8px" onclick="sendBroadcast()">Send Server Broadcast</button>
+
+        <label style="margin-top:14px">Run Any Custom Admin Command</label>
+        <input type="text" id="customCmd" placeholder="e.g. DestroyAllRafts or SaveWorld" />
+        <button style="margin-top:8px" onclick="runCmd(document.getElementById('customCmd').value.trim())">Execute Command</button>
+      </div>
+
+      <div class="card">
+        <h2>Server Power Controls</h2>
+        <div class="row3">
+          <button class="btn-ok" onclick="powerAction('start')">Start</button>
+          <button class="btn-warn" onclick="powerAction('restart')">Restart</button>
+          <button class="btn-bad" onclick="powerAction('stop')">Stop</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SYNC & TOKEN -->
+    <section id="tab-sync" class="tab">
+      <div class="card">
+        <h2>4. Nitrado Token & Proxy</h2>
+        <p class="hint">Saved permanently in Safari <b>localStorage</b> on this device. Never hardcoded or uploaded anywhere.</p>
+        <label>Server ID</label>
+        <input type="text" id="serverId" value="17009590" />
+
+        <label>Nitrado Long-Life API Token</label>
+        <div style="display:flex; gap:8px">
+          <input type="password" id="apiToken" placeholder="Paste Nitrado token here" />
+          <button style="width:82px" onclick="toggleTokenVis()">Show</button>
+        </div>
+
+        <label>Cloudflare Worker CORS Proxy URL</label>
+        <input type="text" id="proxyUrl" value="https://senpaiproxy.ayaanasif2788.workers.dev/?url=" />
+
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" onclick="saveCredsAndSync()">Save & Sync Live</button>
+          <button class="btn-ok" onclick="pushAllSettings()">Push All to Nitrado</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Raw INI Sync (Direct Edit)</h2>
+        <label>GameUserSettings.ini</label>
+        <textarea id="rawGUS" placeholder="Tap Sync Live to load GameUserSettings.ini..."></textarea>
+        <label>Game.ini</label>
+        <textarea id="rawGame" placeholder="Tap Sync Live to load Game.ini..."></textarea>
+        <button class="btn-warn" style="margin-top:10px" onclick="pushRawIni()">Push Raw INI Files</button>
+      </div>
+    </section>
+
+    <!-- 5. KITS -->
+    <section id="tab-kits" class="tab">
+      <div class="card">
+        <h2>5. Working Kits (Copy & Paste In-Game)</h2>
+        <p class="hint">Nitrado's API does not edit player inventories remotely. These pipe-chained admin commands are ready for instant one-tap copy when you're in-game.</p>
+
+        <div id="kitsList"></div>
+
+        <h2 style="margin-top:16px">Add Custom Kit</h2>
+        <label>Kit Name</label>
+        <input type="text" id="newKitName" placeholder="e.g. Boss Raid Kit" />
+        <label>Kit Command String</label>
+        <textarea id="newKitCmd" style="min-height:80px" placeholder="admincheat gfi ... | admincheat gfi ..."></textarea>
+        <button class="btn-primary" style="margin-top:8px" onclick="addCustomKit()">Save Custom Kit</button>
+      </div>
+    </section>
+
+    <!-- 6. PLAYERS -->
+    <section id="tab-players" class="tab">
+      <div class="card">
+        <h2>
+          <span>6. Online Players</span>
+          <button class="btn-sm" style="width:auto" onclick="loadPlayers()">↻ Refresh</button>
+        </h2>
+        <p class="hint">Shows live players reported by Nitrado. Tap <b>Copy ID</b>, <b>Ban</b>, or <b>Whitelist</b>.</p>
+        <div id="playersList"><p class="hint">Tap Sync Live or Refresh to load online players.</p></div>
+      </div>
+
+      <div class="card">
+        <h2>Manual Player Action (By ID)</h2>
+        <input type="text" id="manualPlayerId" placeholder="Paste Player ID / Name" />
+        <div class="row3" style="margin-top:8px">
+          <button class="btn-bad btn-sm" onclick="playerListAction('ban', document.getElementById('manualPlayerId').value)">Ban</button>
+          <button class="btn-ok btn-sm" onclick="playerListAction('unban', document.getElementById('manualPlayerId').value)">Unban</button>
+          <button class="btn-primary btn-sm" onclick="playerListAction('whitelist', document.getElementById('manualPlayerId').value)">Whitelist</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="active" data-tab="basic" onclick="switchTab('basic')"><span>⚙️</span>Basic</button>
+    <button data-tab="stats" onclick="switchTab('stats')"><span>📊</span>Stats</button>
+    <button data-tab="cmds" onclick="switchTab('cmds')"><span>⚡</span>Cmds</button>
+    <button data-tab="sync" onclick="switchTab('sync')"><span>🔑</span>Sync</button>
+    <button data-tab="kits" onclick="switchTab('kits')"><span>🎁</span>Kits</button>
+    <button data-tab="players" onclick="switchTab('players')"><span>👥</span>Players</button>
+  </nav>
+
+  <script>
+    const DEFAULT_PROXY = "https://senpaiproxy.ayaanasif2788.workers.dev/?url=";
+    const DEFAULT_KITS = [
+      {
+        name: "5x Artifact Tek Kit",
+        cmd: "admincheat gfi TekHelmet 1 1 0 | admincheat gfi TekShirt 1 1 0 | admincheat gfi TekPants 1 1 0 | admincheat gfi TekGloves 1 1 0 | admincheat gfi TekBoots 1 1 0 | admincheat gfi Element 500 1 0"
+      },
+      {
+        name: "Starter PvP Kit",
+        cmd: "admincheat gfi FlakHelmet 1 50 0 | admincheat gfi FlakShirt 1 50 0 | admincheat gfi FlakPants 1 50 0 | admincheat gfi FlakGloves 1 50 0 | admincheat gfi FlakBoots 1 50 0 | admincheat gfi Longneck 1 100 0 | admincheat gfi SimpleRifleBullet 200 1 0 | admincheat gfi MedBrew 30 1 0"
+      },
+      {
+        name: "Builder & Farming Kit",
+        cmd: "admincheat gfi MetalWall 100 1 0 | admincheat gfi MetalFloor 50 1 0 | admincheat gfi MetalCeiling 50 1 0 | admincheat gfi MetalDoorframe 10 1 0 | admincheat gfi MetalDoor 10 1 0 | admincheat gfi IndustrialForge 1 1 0"
+      }
+    ];
+
+    function showToast(msg, type = "ok") {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "show " + type;
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.className = ""; }, 3500);
+    }
+
+    function setBadge(text, cls) {
+      const b = document.getElementById("statusBadge");
+      b.textContent = text;
+      b.className = "badge " + cls;
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + name).classList.add("active");
+      document.querySelector(`nav button[data-tab="${name}"]`).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function toggleTokenVis() {
+      const inp = document.getElementById("apiToken");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function getCreds() {
+      const id = (document.getElementById("serverId").value || "17009590").trim();
+      const token = document.getElementById("apiToken").value.trim();
+      const proxy = (document.getElementById("proxyUrl").value || DEFAULT_PROXY).trim();
+      return { id, token, proxy };
+    }
+
+    function persistCreds() {
+      const { id, token, proxy } = getCreds();
+      localStorage.setItem("senpai_server_id", id);
+      localStorage.setItem("senpai_token", token);
+      localStorage.setItem("senpai_proxy", proxy);
+      document.getElementById("hdrSub").textContent = `MYSTICAL REMASTERED • ID: ${id}`;
+    }
+
+    function loadCreds() {
+      const id = localStorage.getItem("senpai_server_id") || "17009590";
+      const token = localStorage.getItem("senpai_token") || "";
+      const proxy = localStorage.getItem("senpai_proxy") || DEFAULT_PROXY;
+      document.getElementById("serverId").value = id;
+      document.getElementById("apiToken").value = token;
+      document.getElementById("proxyUrl").value = proxy;
+      document.getElementById("hdrSub").textContent = `MYSTICAL REMASTERED • ID: ${id}`;
+    }
+
+    async function nitradoFetch(path, options = {}) {
+      const { token, proxy } = getCreds();
+      if (!token) throw new Error("Add your Nitrado API token in Sync tab first.");
+      const target = `https://api.nitrado.net${path}`;
+      const url = proxy ? `${proxy}${encodeURIComponent(target)}` : target;
+      const headers = Object.assign({
+        "Authorization": `Bearer ${token}`,
+        "Content-Type": "application/json"
+      }, options.headers || {});
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const text = await res.text();
+      let json = null;
+      try { json = JSON.parse(text); } catch {}
+      if (!res.ok) {
+        const msg = (json && json.message) || text || `HTTP ${res.status}`;
+        throw new Error(msg);
+      }
+      return json || text;
+    }
+
+    function saveCredsAndSync() {
+      persistCreds();
+      syncAll();
+    }
+
+    async function syncAll() {
+      persistCreds();
+      const { id } = getCreds();
+      setBadge("Syncing...", "warn");
+      try {
+        const gs = await nitradoFetch(`/services/${id}/gameservers`);
+        const cfg = (gs && gs.data && gs.data.gameserver && gs.data.gameserver.settings && gs.data.gameserver.settings.config) || {};
+        const setVal = (key, fallback = "") => {
+          const el = document.getElementById(key);
+          if (!el) return;
+          const v = cfg[key];
+          if (el.type === "checkbox") {
+            el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
+          } else if (v !== undefined && v !== null) {
+            el.value = v;
+          } else if (fallback !== "") {
+            el.value = fallback;
+          }
+        };
+        [
+          "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
+          "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
+          "DifficultyOffset", "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
+          "AllowThirdPersonPlayer", "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
+          "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
+          "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
+          "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
+          "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
+          "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
+        ].forEach(k => setVal(k));
+
+        if (gs.data.gameserver.settings && gs.data.gameserver.settings.general) {
+          const sn = gs.data.gameserver.settings.general.server_name;
+          if (sn) document.getElementById("SessionName").value = sn;
+        }
+        document.getElementById("hdrTitle").textContent = document.getElementById("SessionName").value || "Senpai's Dev Menu";
+
+        await loadPlayers();
+        await loadRawIni();
+        setBadge("Live", "ok");
+        showToast("Synced live with Nitrado!", "ok");
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || "Sync failed", "bad");
+      }
+    }
+
+    async function loadRawIni() {
+      const { id } = getCreds();
+      try {
+        const gus = await nitradoFetch(`/services/${id}/gameservers/file_server/download?file=/games/${id}/noftp/arkmobile/ShooterGame/Saved/Config/LinuxServer/GameUserSettings.ini`);
+        if (gus && gus.data && gus.data.token && gus.data.token.url) {
+          const txt = await fetch(getCreds().proxy + encodeURIComponent(gus.data.token.url)).then(r => r.text());
+          document.getElementById("rawGUS").value = txt;
+        }
+      } catch {}
+      try {
+        const g = await nitradoFetch(`/services/${id}/gameservers/file_server/download?file=/games/${id}/noftp/arkmobile/ShooterGame/Saved/Config/LinuxServer/Game.ini`);
+        if (g && g.data && g.data.token && g.data.token.url) {
+          const txt = await fetch(getCreds().proxy + encodeURIComponent(g.data.token.url)).then(r => r.text());
+          document.getElementById("rawGame").value = txt;
+        }
+      } catch {}
+    }
+
+    async function pushAllSettings() {
+      persistCreds();
+      const { id } = getCreds();
+      setBadge("Saving...", "warn");
+      const getVal = key => {
+        const el = document.getElementById(key);
+        if (!el) return undefined;
+        return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+      };
+      const keys = [
+        "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
+        "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
+        "DifficultyOffset", "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
+        "AllowThirdPersonPlayer", "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
+        "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
+        "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
+        "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
+        "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
+        "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
+      ];
+      try {
+        for (const k of keys) {
+          const v = getVal(k);
+          if (v === undefined) continue;
+          await nitradoFetch(`/services/${id}/gameservers/settings`, {
+            method: "POST",
+            body: JSON.stringify({ category: "config", key: k, value: String(v) })
+          });
+        }
+        setBadge("Saved", "ok");
+        showToast("All settings pushed to Nitrado!", "ok");
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || "Push failed", "bad");
+      }
+    }
+
+    async function pushRawIni() {
+      showToast("Edit & push individual values via Push All, or upload INI directly in Nitrado File Browser.", "ok");
+    }
+
+    async function runCmd(cmd) {
+      if (!cmd) return showToast("Enter a command first.", "bad");
+      const { id } = getCreds();
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/games/command`, {
+          method: "POST",
+          body: JSON.stringify({ command: cmd })
+        });
+        showToast(`Sent: ${cmd}`, "ok");
+      } catch (e) {
+        showToast(e.message || "Command failed", "bad");
+      }
+    }
+
+    function sendBroadcast() {
+      const m = document.getElementById("chatMsg").value.trim();
+      if (!m) return;
+      runCmd(`ServerChat ${m}`);
+    }
+
+    async function powerAction(act) {
+      const { id } = getCreds();
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/${act}`, { method: "POST" });
+        showToast(`Server ${act} sent!`, "ok");
+      } catch (e) {
+        showToast(e.message || `Failed to ${act}`, "bad");
+      }
+    }
+
+    async function loadPlayers() {
+      const { id } = getCreds();
+      const box = document.getElementById("playersList");
+      try {
+        const res = await nitradoFetch(`/services/${id}/gameservers/games/players`);
+        const list = (res && res.data && res.data.players) || [];
+        if (!list.length) {
+          box.innerHTML = `<p class="hint">No players currently online.</p>`;
+          return;
+        }
+        box.innerHTML = list.map(p => {
+          const pid = p.id || p.name || "";
+          const pname = p.name || p.id || "Unknown";
+          return `
+            <div class="player-item">
+              <div class="player-meta">
+                <div class="player-name">${pname}</div>
+                <div class="player-id">${pid}</div>
+              </div>
+              <div style="display:flex; gap:4px">
+                <button class="btn-sm" style="width:auto" onclick="copyText('${pid.replace(/'/g,"")}')">Copy</button>
+                <button class="btn-bad btn-sm" style="width:auto" onclick="playerListAction('ban','${pid.replace(/'/g,"")}')">Ban</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      } catch (e) {
+        box.innerHTML = `<p class="hint">${e.message}</p>`;
+      }
+    }
+
+    async function playerListAction(type, identifier) {
+      identifier = (identifier || "").trim();
+      if (!identifier) return showToast("Missing player ID", "bad");
+      const { id } = getCreds();
+      const endpoint = type === "ban" ? "banlist" : type === "unban" ? "banlist" : "whitelist";
+      const method = type === "unban" ? "DELETE" : "POST";
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/games/${endpoint}`, {
+          method,
+          body: JSON.stringify({ identifier })
+        });
+        showToast(`${type.toUpperCase()} sent for ${identifier}`, "ok");
+      } catch (e) {
+        showToast(e.message || "Action failed", "bad");
+      }
+    }
+
+    function copyText(txt) {
+      navigator.clipboard.writeText(txt).then(() => showToast("Copied!", "ok"));
+    }
+
+    function getKits() {
+      try {
+        return JSON.parse(localStorage.getItem("senpai_kits")) || DEFAULT_KITS;
+      } catch {
+        return DEFAULT_KITS;
+      }
+    }
+
+    function renderKits() {
+      const kits = getKits();
+      document.getElementById("kitsList").innerHTML = kits.map((k, i) => `
+        <div class="kit-box">
+          <div class="kit-title">${k.name}</div>
+          <div class="kit-cmd">${k.cmd}</div>
+          <div style="display:flex; gap:6px">
+            <button class="btn-primary btn-sm" onclick="copyText(getKits()[${i}].cmd)">Copy Command</button>
+            ${i >= DEFAULT_KITS.length ? `<button class="btn-bad btn-sm" style="width:80px" onclick="deleteKit(${i})">Delete</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addCustomKit() {
+      const name = document.getElementById("newKitName").value.trim();
+      const cmd = document.getElementById("newKitCmd").value.trim();
+      if (!name || !cmd) return showToast("Enter kit name & command", "bad");
+      const kits = getKits();
+      kits.push({ name, cmd });
+      localStorage.setItem("senpai_kits", JSON.stringify(kits));
+      document.getElementById("newKitName").value = "";
+      document.getElementById("newKitCmd").value = "";
+      renderKits();
+      showToast("Custom kit saved!", "ok");
+    }
+
+    function deleteKit(i) {
+      const kits = getKits();
+      kits.splice(i, 1);
+      localStorage.setItem("senpai_kits", JSON.stringify(kits));
+      renderKits();
+    }
+
+    loadCreds();
+    renderKits();
+  </script>
+</body>
+</html>
