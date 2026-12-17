@@ -27,10 +27,7 @@
       --radius-sm: 11px;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -49,125 +46,40 @@
       position: sticky;
       top: 0;
       z-index: 25;
-      background: rgba(9, 5, 17, 0.88);
+      background: rgba(9, 5, 17, 0.9);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
 
-    .hdr-inner {
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .hdr-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
+    .hdr-inner { max-width: 740px; margin: 0 auto; }
+    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
       background: linear-gradient(135deg, #b07aff, var(--purple-2));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 17px;
-      color: #fff;
+      display: grid; place-items: center; font-weight: 900; font-size: 17px; color: #fff;
       box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
-
-    .brand-text {
-      min-width: 0;
-    }
-
-    .title {
-      font-weight: 800;
-      font-size: 14.5px;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 1px;
-    }
-
+    .brand-text { min-width: 0; }
+    .title { font-weight: 800; font-size: 14.5px; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
     .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border: 1px solid var(--border);
-      background: var(--card-elev);
-      flex-shrink: 0;
+      font-size: 10px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      border: 1px solid var(--border); background: var(--card-elev); flex-shrink: 0;
     }
+    .badge.ok { color: #86efac; border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.14); }
+    .badge.bad { color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.14); }
+    .badge.warn { color: #fde68a; border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.14); }
+    .hdr-actions { display: grid; grid-template-columns: 1.25fr 1.15fr 0.85fr; gap: 8px; margin-top: 10px; }
 
-    .badge.ok {
-      color: #86efac;
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.14);
-    }
-
-    .badge.bad {
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.45);
-      background: rgba(239, 68, 68, 0.14);
-    }
-
-    .badge.warn {
-      color: #fde68a;
-      border-color: rgba(245, 158, 11, 0.45);
-      background: rgba(245, 158, 11, 0.14);
-    }
-
-    .hdr-actions {
-      display: grid;
-      grid-template-columns: 1.25fr 1.15fr 0.85fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    main {
-      padding: 14px;
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .tab {
-      display: none;
-    }
-
-    .tab.active {
-      display: block;
-      animation: fadeIn 0.16s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(3px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    main { padding: 14px; max-width: 740px; margin: 0 auto; }
+    .tab { display: none; }
+    .tab.active { display: block; animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
       background: linear-gradient(180deg, rgba(28, 16, 53, 0.86), rgba(16, 9, 31, 0.96));
@@ -177,352 +89,134 @@
       margin-bottom: 13px;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
     }
-
     .card h2 {
       margin: 0 0 10px 0;
-      font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #f3e8ff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; color: #f3e8ff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-
     .cat-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(155, 92, 255, 0.14);
-      border: 1px solid var(--border);
-      color: #d8b4fe;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: nowrap;
+      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(155, 92, 255, 0.14); border: 1px solid var(--border);
+      color: #d8b4fe; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap;
     }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 0 0 11px 0;
-      line-height: 1.45;
-    }
-
+    .hint { font-size: 12px; color: var(--muted); margin: 0 0 11px 0; line-height: 1.45; }
     .live-box {
-      background: rgba(8, 4, 16, 0.85);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: #ede9fe;
-      margin-bottom: 12px;
+      background: rgba(8, 4, 16, 0.85); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 12px; font-size: 12.5px;
+      line-height: 1.55; color: #ede9fe; margin-bottom: 12px;
     }
 
-    .preset-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
+    .pill-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+    }
+    .pill {
+      width: auto; padding: 6px 10px; font-size: 11px; border-radius: 999px;
+      background: rgba(9, 5, 18, 0.9); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.active {
+      background: rgba(155, 92, 255, 0.22); border-color: var(--border-strong); color: #f3e8ff;
     }
 
+    .cat-group-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #c4b5fd; margin: 14px 0 8px 2px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .preset-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
     .preset-btn {
-      text-align: left;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      background: rgba(9, 5, 18, 0.9);
-      border: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      text-align: left; padding: 11px 13px; border-radius: var(--radius-sm);
+      background: rgba(9, 5, 18, 0.9); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-
     .preset-btn.active {
-      border-color: var(--border-strong);
-      background: rgba(155, 92, 255, 0.18);
+      border-color: var(--border-strong); background: rgba(155, 92, 255, 0.18);
       box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.25);
     }
-
-    .preset-name {
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    .preset-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #c4b5fd;
-      flex-shrink: 0;
-    }
+    .preset-name { font-weight: 700; font-size: 13px; color: var(--text); }
+    .preset-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #c4b5fd; flex-shrink: 0; }
 
     .extra-row {
-      background: rgba(9, 5, 18, 0.88);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px;
-      margin-bottom: 9px;
+      background: rgba(9, 5, 18, 0.88); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px; margin-bottom: 9px;
     }
+    .extra-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+    .extra-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: #e9d5ff; word-break: break-all; }
 
-    .extra-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 7px;
+    label { display: block; font-size: 11.5px; color: var(--muted); margin: 10px 0 5px; font-weight: 700; letter-spacing: 0.01em; }
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%; background: rgba(8, 4, 16, 0.92); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10.5px 12px; font-size: 14px; outline: none;
     }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; min-height: 140px; }
+    input:focus, select:focus, textarea:focus { border-color: var(--purple); }
 
-    .extra-key {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      color: #e9d5ff;
-      word-break: break-all;
-    }
-
-    label {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 10px 0 5px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      background: rgba(8, 4, 16, 0.92);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10.5px 12px;
-      font-size: 14px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    textarea {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      min-height: 140px;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      border-color: var(--purple);
-    }
-
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .row3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
     button {
-      width: 100%;
-      border: 1px solid var(--border);
-      background: var(--card-elev);
-      color: var(--text);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+      width: 100%; border: 1px solid var(--border); background: var(--card-elev); color: var(--text);
+      border-radius: var(--radius-sm); padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
+    button:active { transform: scale(0.98); }
     .btn-primary {
       background: linear-gradient(135deg, var(--purple), var(--purple-2));
-      border-color: rgba(192, 132, 252, 0.55);
-      color: #fff;
+      border-color: rgba(192, 132, 252, 0.55); color: #fff;
       box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
     }
-
-    .btn-ok {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: rgba(34, 197, 94, 0.42);
-      color: #86efac;
-    }
-
-    .btn-warn {
-      background: rgba(245, 158, 11, 0.15);
-      border-color: rgba(245, 158, 11, 0.42);
-      color: #fde68a;
-    }
-
-    .btn-bad {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-    }
-
-    .btn-sm {
-      padding: 8px 10px;
-      font-size: 12px;
-    }
+    .btn-ok { background: rgba(34, 197, 94, 0.15); border-color: rgba(34, 197, 94, 0.42); color: #86efac; }
+    .btn-warn { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.42); color: #fde68a; }
+    .btn-bad { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+    .btn-sm { padding: 8px 10px; font-size: 12px; }
 
     .toggle-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 2px;
-      border-bottom: 1px solid rgba(155, 92, 255, 0.14);
-      font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 2px; border-bottom: 1px solid rgba(155, 92, 255, 0.14); font-size: 13px; gap: 10px;
     }
+    .toggle-item:last-child { border-bottom: none; }
+    .toggle-meta { display: flex; flex-direction: column; min-width: 0; }
+    .toggle-sub { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--purple); flex-shrink: 0; }
 
-    .toggle-item:last-child {
-      border-bottom: none;
-    }
-
-    input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--purple);
-      flex-shrink: 0;
-    }
-
-    .cmd-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
+    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .player-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(9, 5, 18, 0.88);
-      border: 1px solid var(--border);
-      margin-bottom: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: var(--radius-sm); background: rgba(9, 5, 18, 0.88);
+      border: 1px solid var(--border); margin-bottom: 8px;
     }
-
-    .player-meta {
-      min-width: 0;
-    }
-
-    .player-name {
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .player-id {
-      font-size: 11px;
-      color: var(--muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
+    .player-meta { min-width: 0; }
+    .player-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player-id { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
     nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      background: rgba(9, 5, 17, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border);
-      padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      background: rgba(9, 5, 17, 0.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border); padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
     }
-
     nav button {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 2px;
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 2px; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-
-    nav button.active {
-      color: #e9d5ff;
-    }
+    nav button.active { color: #e9d5ff; }
 
     #toast {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      max-width: 700px;
-      margin: 0 auto;
-      z-index: 50;
-      padding: 12px 14px;
-      border-radius: 13px;
-      font-size: 13px;
-      font-weight: 700;
-      display: none;
-      border: 1px solid var(--border-strong);
-      background: #1d1038;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      position: fixed; top: 14px; left: 14px; right: 14px; max-width: 700px; margin: 0 auto; z-index: 50;
+      padding: 12px 14px; border-radius: 13px; font-size: 13px; font-weight: 700; display: none;
+      border: 1px solid var(--border-strong); background: #1d1038; box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
     }
-
-    #toast.show {
-      display: block;
-    }
-
-    #toast.ok {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: #0c2617;
-      color: #86efac;
-    }
-
-    #toast.bad {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: #2b0f12;
-      color: #fca5a5;
-    }
+    #toast.show { display: block; }
+    #toast.ok { border-color: rgba(34, 197, 94, 0.5); background: #0c2617; color: #86efac; }
+    #toast.bad { border-color: rgba(239, 68, 68, 0.55); background: #2b0f12; color: #fca5a5; }
 
     .kit-box {
-      background: rgba(9, 5, 18, 0.88);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-      margin-bottom: 10px;
+      background: rgba(9, 5, 18, 0.88); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 12px; margin-bottom: 10px;
     }
-
-    .kit-title {
-      font-weight: 700;
-      font-size: 13px;
-      margin-bottom: 4px;
-      color: #f3e8ff;
-    }
-
-    .kit-cmd {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      color: #c4b5fd;
-      word-break: break-all;
-      margin-bottom: 8px;
-    }
+    .kit-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #f3e8ff; }
+    .kit-cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #c4b5fd; word-break: break-all; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -552,7 +246,7 @@
     <!-- 1. BASIC, SECURITY & SESSION -->
     <section id="tab-basic" class="tab active">
       <div class="card">
-        <h2><span>1. Live Server & Session</span><span class="cat-tag">GameUserSettings / config</span></h2>
+        <h2><span>1. Live Server & Session</span><span class="cat-tag">GameUserSettings</span></h2>
         <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> to load live server name, slot count, map, and status from Nitrado.</div>
 
         <label>Server Name (SessionName)</label>
@@ -563,8 +257,8 @@
 
         <div class="row">
           <div>
-            <label>Server Mode / Rules</label>
-            <select id="ServerMode">
+            <label>Server Mode / Rules (ServerRules)</label>
+            <select id="ServerRules">
               <option value="PvX_Clock">PVXC (Clock)</option>
               <option value="PvX">PVX</option>
               <option value="PvP">PVP</option>
@@ -572,7 +266,7 @@
             </select>
           </div>
           <div>
-            <label>Max Players / Slots</label>
+            <label>Max Players / Slots (MaxPlayers)</label>
             <input type="number" id="MaxPlayers" placeholder="32" />
           </div>
         </div>
@@ -601,6 +295,10 @@
             <input type="number" step="0.1" id="DifficultyOffset" value="1.0" />
           </div>
         </div>
+
+        <button type="button" class="btn-warn btn-sm" style="margin-top:11px" onclick="pushSessionOnly()">
+          Push Session & Time Only (Safe)
+        </button>
       </div>
 
       <div class="card">
@@ -625,23 +323,49 @@
 
       <div class="card">
         <h2><span>Server Rules & Toggles</span><span class="cat-tag">GameUserSettings / config</span></h2>
-        <div class="toggle-item"><span>Enable Friendly Fire</span><input type="checkbox" id="bDisableFriendlyFire" /></div>
-        <div class="toggle-item"><span>Allow Crosshair</span><input type="checkbox" id="ServerCrosshair" /></div>
-        <div class="toggle-item"><span>Show Map Player Location</span><input type="checkbox" id="ShowMapPlayerLocation" /></div>
-        <div class="toggle-item"><span>Allow Third Person</span><input type="checkbox" id="AllowThirdPersonPlayer" /></div>
-        <div class="toggle-item"><span>Global Voice Chat</span><input type="checkbox" id="GlobalVoiceChat" /></div>
-        <div class="toggle-item"><span>Floating Damage Text</span><input type="checkbox" id="ShowFloatingDamageText" /></div>
-        <div class="toggle-item"><span>Admin Logging</span><input type="checkbox" id="AdminLogging" /></div>
-        <div class="toggle-item"><span>PvP Structure Decay</span><input type="checkbox" id="PvPStructureDecay" /></div>
+        <p class="hint">Each toggle shows whether Nitrado returned that key for the selected server.</p>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Disable Friendly Fire</span><span class="toggle-sub" id="st_bDisableFriendlyFire">bDisableFriendlyFire</span></div>
+          <input type="checkbox" id="bDisableFriendlyFire" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Allow Crosshair</span><span class="toggle-sub" id="st_ServerCrosshair">ServerCrosshair</span></div>
+          <input type="checkbox" id="ServerCrosshair" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Show Map Player Location</span><span class="toggle-sub" id="st_ShowMapPlayerLocation">ShowMapPlayerLocation</span></div>
+          <input type="checkbox" id="ShowMapPlayerLocation" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Allow Third Person</span><span class="toggle-sub" id="st_AllowThirdPersonPlayer">AllowThirdPersonPlayer</span></div>
+          <input type="checkbox" id="AllowThirdPersonPlayer" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Global Voice Chat</span><span class="toggle-sub" id="st_GlobalVoiceChat">GlobalVoiceChat</span></div>
+          <input type="checkbox" id="GlobalVoiceChat" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Floating Damage Text</span><span class="toggle-sub" id="st_ShowFloatingDamageText">ShowFloatingDamageText</span></div>
+          <input type="checkbox" id="ShowFloatingDamageText" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>Admin Logging</span><span class="toggle-sub" id="st_AdminLogging">AdminLogging</span></div>
+          <input type="checkbox" id="AdminLogging" />
+        </div>
+        <div class="toggle-item">
+          <div class="toggle-meta"><span>PvP Structure Decay</span><span class="toggle-sub" id="st_PvPStructureDecay">PvPStructureDecay</span></div>
+          <input type="checkbox" id="PvPStructureDecay" />
+        </div>
         <div style="margin-top:12px">
-          <button class="btn-primary" onclick="pushAllSettings()">Save & Push Basic Settings</button>
+          <button type="button" class="btn-warn btn-sm" onclick="pushTogglesOnly()">Push Toggles Only (Safe)</button>
         </div>
       </div>
 
       <div class="card">
-        <h2><span>All Live Keys (Auto-Synced)</span><span class="cat-tag" id="autoKeyCount">0 keys</span></h2>
-        <p class="hint">Every setting key returned by Nitrado across all categories is synced here automatically. Tap <b>Push Key</b> on any item to update only that setting.</p>
-        <input type="text" id="keyFilter" placeholder="Filter keys (e.g. Password, Secret, Multiplier, Rift)..." oninput="filterAutoKeys(this.value)" style="margin-bottom:10px" />
+        <h2><span>All Live Keys (Categorized)</span><span class="cat-tag" id="autoKeyCount">0 keys</span></h2>
+        <p class="hint">Keys are grouped by Nitrado category. Tap a pill to filter by category, or tap <b>Push Key</b> to update just one key safely.</p>
+        <div class="pill-row" id="categoryPills"></div>
+        <input type="text" id="keyFilter" placeholder="Filter keys (e.g. Password, Secret, Multiplier, Baby)..." oninput="renderAutoSyncedKeys()" style="margin-bottom:10px" />
         <div id="autoSyncedSettings"><p class="hint">Tap Sync Live to load all setting keys from Nitrado.</p></div>
       </div>
     </section>
@@ -703,7 +427,7 @@
       </div>
 
       <div class="card">
-        <h2><span>Breeding & Dino Rates</span><span class="cat-tag">GameUserSettings</span></h2>
+        <h2><span>Breeding & Dino Rates</span><span class="cat-tag">GameUserSettings / Gameini</span></h2>
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
@@ -734,28 +458,28 @@
             <input type="number" step="0.1" id="PlayerSpeedMult" value="1.5" />
           </div>
         </div>
-        <button class="btn-primary" style="margin-top:12px" onclick="pushAllSettings()">Save & Push Stats to Nitrado</button>
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushRatesOnly()">Push Rates Only (Safe)</button>
       </div>
     </section>
 
     <!-- 3. COMMANDS & SERVICE TOOLS -->
     <section id="tab-cmds" class="tab">
       <div class="card">
-        <h2><span>3. Quick Global Commands</span><span class="cat-tag">Admin RCON / API</span></h2>
-        <p class="hint">Sends live admin commands directly through Nitrado API. Destructive actions prompt for confirmation first.</p>
+        <h2><span>3. Quick Global Commands</span><span class="cat-tag">app_server/command</span></h2>
+        <p class="hint">Sends live admin commands through Nitrado's app-server console endpoint. Destructive actions prompt for confirmation first.</p>
         <div class="cmd-grid">
           <button class="btn-warn" onclick="runCmd('DestroyWildDinos')">Kill All Wild Dinos</button>
           <button class="btn-ok" onclick="runCmd('SaveWorld')">Save World Now</button>
-          <button onclick="runCmd('DestroyAll BearTrap_C')">Clear Small Bear Traps</button>
-          <button onclick="runCmd('DestroyAll BearTrap_Large_C')">Clear Large Bear Traps</button>
-          <button onclick="runCmd('SetTimeOfDay 12:00:00')">Force Daytime (12:00)</button>
-          <button onclick="runCmd('SetTimeOfDay 00:00:00')">Force Midnight (00:00)</button>
-          <button onclick="runCmd('SetTimeOfDay 06:30:00')">Force Sunrise (06:30)</button>
-          <button onclick="runCmd('SetTimeOfDay 18:30:00')">Force Sunset (18:30)</button>
-          <button onclick="runCmd('Slomo 1')">Speed Normal (1x)</button>
-          <button onclick="runCmd('Slomo 2')">Speed Fast (2x)</button>
-          <button onclick="runCmd('DestroyWildStructures')">Clear Wild Structures</button>
-          <button onclick="runCmd('ForcePoop')">Force Dino Poop</button>
+          <button class="btn-sm" onclick="runCmd('DestroyAll BearTrap_C')">Clear Small Bear Traps</button>
+          <button class="btn-sm" onclick="runCmd('DestroyAll BearTrap_Large_C')">Clear Large Bear Traps</button>
+          <button class="btn-sm" onclick="runCmd('SetTimeOfDay 12:00:00')">Force Daytime (12:00)</button>
+          <button class="btn-sm" onclick="runCmd('SetTimeOfDay 00:00:00')">Force Midnight (00:00)</button>
+          <button class="btn-sm" onclick="runCmd('SetTimeOfDay 06:30:00')">Force Sunrise (06:30)</button>
+          <button class="btn-sm" onclick="runCmd('SetTimeOfDay 18:30:00')">Force Sunset (18:30)</button>
+          <button class="btn-sm" onclick="runCmd('Slomo 1')">Speed Normal (1x)</button>
+          <button class="btn-sm" onclick="runCmd('Slomo 2')">Speed Fast (2x)</button>
+          <button class="btn-sm" onclick="runCmd('DestroyWildStructures')">Clear Wild Structures</button>
+          <button class="btn-sm" onclick="runCmd('ForcePoop')">Force Dino Poop</button>
           <button class="btn-bad" style="grid-column: 1 / -1" onclick="wipeAllStructures()">⚡ Wipe All Structures (World Wipe)</button>
         </div>
       </div>
@@ -767,7 +491,7 @@
         <button class="btn-primary" style="margin-top:8px" onclick="sendBroadcast()">Send Server Broadcast</button>
 
         <label style="margin-top:14px">Run Any Custom Admin Command</label>
-        <input type="text" id="customCmd" placeholder="e.g. DestroyAllRafts or SaveWorld" />
+        <input type="text" id="customCmd" placeholder="e.g. DestroyStructures or SaveWorld" />
         <button style="margin-top:8px" onclick="runCmd(document.getElementById('customCmd').value.trim())">Execute Command</button>
       </div>
 
@@ -908,16 +632,37 @@
       }
     ];
 
+    const TOGGLE_KEYS = [
+      "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
+      "AllowThirdPersonPlayer", "GlobalVoiceChat", "ShowFloatingDamageText",
+      "AdminLogging", "PvPStructureDecay"
+    ];
+    const SESSION_KEYS = [
+      "SessionName", "SessionDescription", "ServerRules", "MaxPlayers",
+      "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale",
+      "DayTimeSpeedScale", "DifficultyOffset"
+    ];
+    const RATE_KEYS = [
+      "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
+      "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
+      "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
+      "StructureResistanceMultiplier", "PoopIntervalMultiplier",
+      "ResourcesRespawnPeriodMultiplier", "BabyMatureSpeedMultiplier",
+      "EggHatchSpeedMultiplier", "MatingIntervalMultiplier",
+      "DinoWeightMult", "PlayerWeightMult", "PlayerSpeedMult"
+    ];
+
     let latestConfigMap = {};
     let keyCategoryMap = {};
     let autoEntriesCache = [];
+    let activeCategoryFilter = "ALL";
 
     function showToast(msg, type = "ok") {
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.className = "show " + type;
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => { t.className = ""; }, 3500);
+      window._tt = setTimeout(() => { t.className = ""; }, 3800);
     }
 
     function setBadge(text, cls) {
@@ -1003,43 +748,85 @@
       syncAll();
     }
 
-    function renderAutoSyncedKeys(entries, filterText = "") {
+    function setCategoryFilter(cat) {
+      activeCategoryFilter = cat;
+      renderCategoryPills();
+      renderAutoSyncedKeys();
+    }
+
+    function renderCategoryPills() {
+      const cats = Array.from(new Set(autoEntriesCache.map(item => item.category))).sort();
+      const box = document.getElementById("categoryPills");
+      if (!cats.length) { box.innerHTML = ""; return; }
+      const pills = ["ALL", ...cats];
+      box.innerHTML = pills.map(c =>
+        `<button type="button" class="pill ${activeCategoryFilter === c ? "active" : ""}" onclick="setCategoryFilter('${c.replace(/'/g, "")}')">${c}</button>`
+      ).join("");
+    }
+
+    function buildKeyInput(item) {
+      const safeVal = item.value === undefined || item.value === null ? "" : String(item.value);
+      const lower = safeVal.toLowerCase();
+      if (lower === "true" || lower === "false") {
+        return `<select id="${item.elId}">
+          <option value="true" ${lower === "true" ? "selected" : ""}>true</option>
+          <option value="false" ${lower === "false" ? "selected" : ""}>false</option>
+        </select>`;
+      }
+      if (item.key === "ServerRules") {
+        return `<select id="${item.elId}">
+          <option value="PvX_Clock" ${safeVal === "PvX_Clock" ? "selected" : ""}>PvX_Clock</option>
+          <option value="PvX" ${safeVal === "PvX" ? "selected" : ""}>PvX</option>
+          <option value="PvP" ${safeVal === "PvP" ? "selected" : ""}>PvP</option>
+          <option value="PvE" ${safeVal === "PvE" ? "selected" : ""}>PvE</option>
+        </select>`;
+      }
+      const isMulti = safeVal.includes("\n") || safeVal.length > 90;
+      if (isMulti) {
+        return `<textarea id="${item.elId}" style="min-height:66px">${safeVal.replace(/</g, "&lt;")}</textarea>`;
+      }
+      return `<input type="text" id="${item.elId}" value="${safeVal.replace(/"/g, "&quot;")}" />`;
+    }
+
+    function renderAutoSyncedKeys() {
       const container = document.getElementById("autoSyncedSettings");
-      const q = (filterText || "").trim().toLowerCase();
-      const filtered = q
-        ? entries.filter(item => item.key.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))
-        : entries;
+      const q = (document.getElementById("keyFilter").value || "").trim().toLowerCase();
+      const filtered = autoEntriesCache.filter(item => {
+        const catOk = activeCategoryFilter === "ALL" || item.category === activeCategoryFilter;
+        const txtOk = !q || item.key.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+        return catOk && txtOk;
+      });
 
-      document.getElementById("autoKeyCount").textContent = `${filtered.length} / ${entries.length} keys`;
-
+      document.getElementById("autoKeyCount").textContent = `${filtered.length} / ${autoEntriesCache.length} keys`;
       if (!filtered.length) {
         container.innerHTML = `<p class="hint">No matching setting keys found.</p>`;
         return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        const safeVal = item.value === undefined || item.value === null ? "" : String(item.value);
-        const isMulti = safeVal.includes("\n") || safeVal.length > 90;
-        const inputHtml = isMulti
-          ? `<textarea id="${item.elId}" style="min-height:66px">${safeVal.replace(/</g, "&lt;")}</textarea>`
-          : `<input type="text" id="${item.elId}" value="${safeVal.replace(/"/g, "&quot;")}" />`;
-        return `
+      const grouped = {};
+      filtered.forEach(item => {
+        if (!grouped[item.category]) grouped[item.category] = [];
+        grouped[item.category].push(item);
+      });
+
+      container.innerHTML = Object.keys(grouped).sort().map(cat => `
+        <div class="cat-group-title">
+          <span>${cat}</span>
+          <span class="cat-tag">${grouped[cat].length} keys</span>
+        </div>
+        ${grouped[cat].map(item => `
           <div class="extra-row">
             <div class="extra-top">
               <span class="extra-key">${item.key}</span>
               <span class="cat-tag">${item.category}</span>
             </div>
-            ${inputHtml}
+            ${buildKeyInput(item)}
             <button type="button" class="btn-sm btn-primary" style="margin-top:7px" onclick="pushSingleKey('${encodeURIComponent(item.key)}', '${item.elId}', '${encodeURIComponent(item.category)}')">
               Push Key (${item.key})
             </button>
           </div>
-        `;
-      }).join("");
-    }
-
-    function filterAutoKeys(val) {
-      renderAutoSyncedKeys(autoEntriesCache, val);
+        `).join("")}
+      `).join("");
     }
 
     async function pushSingleKey(encodedKey, elId, encodedCategory) {
@@ -1056,6 +843,8 @@
           body: JSON.stringify({ category, key, value: String(el.value) })
         });
         latestConfigMap[key] = el.value;
+        const cached = autoEntriesCache.find(i => i.key === key && i.category === category);
+        if (cached) cached.value = el.value;
         setBadge("Live", "ok");
         showToast(`Pushed ${key} (${category})`, "ok");
       } catch (e) {
@@ -1064,45 +853,34 @@
       }
     }
 
-    async function pushSecurityOnly() {
+    async function pushKeyList(keys, label, defaultCat = "GameUserSettings") {
       persistCreds();
       const { id } = getCreds();
-      const srvPass = document.getElementById("ServerPassword").value;
-      const admPass = document.getElementById("ServerAdminPassword").value;
-      const transferSecret = document.getElementById("ServerTransferSecret").value;
-      setBadge("Saving Sec...", "warn");
+      setBadge("Saving...", "warn");
       try {
-        const updates = [
-          {
-            category: keyCategoryMap["ServerPassword"] || "GameUserSettings",
-            key: "ServerPassword",
-            value: String(srvPass)
-          },
-          {
-            category: keyCategoryMap["ServerAdminPassword"] || "GameUserSettings",
-            key: "ServerAdminPassword",
-            value: String(admPass)
-          },
-          {
-            category: keyCategoryMap["ServerTransferSecret"] || "GameUserSettings",
-            key: "ServerTransferSecret",
-            value: String(transferSecret)
-          }
-        ];
-        for (const u of updates) {
+        for (const k of keys) {
+          const el = document.getElementById(k);
+          if (!el) continue;
+          const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+          const category = keyCategoryMap[k] || defaultCat;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
-            body: JSON.stringify(u)
+            body: JSON.stringify({ category, key: k, value: String(v) })
           });
-          latestConfigMap[u.key] = u.value;
+          latestConfigMap[k] = v;
         }
         setBadge("Live", "ok");
-        showToast("Security settings pushed without touching other keys!", "ok");
+        showToast(`${label} pushed without touching other keys!`, "ok");
       } catch (e) {
         setBadge("Error", "bad");
-        showToast(e.message || "Security update failed", "bad");
+        showToast(e.message || `${label} update failed`, "bad");
       }
     }
+
+    function pushSessionOnly() { pushKeyList(SESSION_KEYS, "Session & time settings", "GameUserSettings"); }
+    function pushSecurityOnly() { pushKeyList(["ServerPassword", "ServerAdminPassword", "ServerTransferSecret"], "Security settings", "GameUserSettings"); }
+    function pushTogglesOnly() { pushKeyList(TOGGLE_KEYS, "Toggles", "GameUserSettings"); }
+    function pushRatesOnly() { pushKeyList(RATE_KEYS, "Rates", "GameUserSettings"); }
 
     async function syncAll() {
       persistCreds();
@@ -1116,27 +894,23 @@
 
         const merged = {};
         const catMap = {};
-        const categoryOrder = ["general", "config", "GameUserSettings", "gameusersettings"];
+        const entries = [];
+        const categoryOrder = ["general", "config", "GameUserSettings", "gameusersettings", "Gameini", "gameini"];
+
+        const collectCategory = (catName, group) => {
+          if (!group || typeof group !== "object" || Array.isArray(group)) return;
+          Object.entries(group).forEach(([k, v]) => {
+            merged[k] = v;
+            catMap[k] = catName;
+            entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
+          });
+        };
 
         categoryOrder.forEach(catName => {
-          const group = settingsObj[catName];
-          if (group && typeof group === "object" && !Array.isArray(group)) {
-            Object.entries(group).forEach(([k, v]) => {
-              merged[k] = v;
-              catMap[k] = catName;
-            });
-          }
+          if (settingsObj[catName]) collectCategory(catName, settingsObj[catName]);
         });
-
         Object.entries(settingsObj).forEach(([catName, group]) => {
-          if (!categoryOrder.includes(catName) && group && typeof group === "object" && !Array.isArray(group)) {
-            Object.entries(group).forEach(([k, v]) => {
-              if (!Object.prototype.hasOwnProperty.call(merged, k)) {
-                merged[k] = v;
-                catMap[k] = catName;
-              }
-            });
-          }
+          if (!categoryOrder.includes(catName)) collectCategory(catName, group);
         });
 
         latestConfigMap = merged;
@@ -1157,52 +931,34 @@
         document.getElementById("slotStatusBox").innerHTML =
           `<b>Live Slots:</b> ${curPlayers}/${maxPlayers} • <b>Map:</b> ${mapName}`;
 
-        const setVal = (key, fallbackVal) => {
+        const setVal = (key) => {
           const el = document.getElementById(key);
           if (!el) return;
-          const v = merged[key] !== undefined ? merged[key] : fallbackVal;
+          const v = merged[key];
           if (v === undefined || v === null) return;
           if (el.type === "checkbox") {
             el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
-          } else if (v !== "") {
-            el.value = v;
+          } else {
+            el.value = String(v);
           }
         };
 
-        [
-          "SessionName", "SessionDescription", "ServerMode", "MaxPlayers",
-          "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
-          "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale",
-          "DayTimeSpeedScale", "DifficultyOffset", "bDisableFriendlyFire",
-          "ServerCrosshair", "ShowMapPlayerLocation", "AllowThirdPersonPlayer",
-          "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
-          "PvPStructureDecay", "XPMultiplier", "HarvestAmountMultiplier",
-          "TamingSpeedMultiplier", "HarvestHealthMultiplier",
-          "PlayerCharacterFoodDrainMultiplier", "PlayerCharacterWaterDrainMultiplier",
-          "PlayerCharacterStaminaDrainMultiplier", "StructureResistanceMultiplier",
-          "PoopIntervalMultiplier", "ResourcesRespawnPeriodMultiplier",
-          "BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier",
-          "MatingIntervalMultiplier", "DinoWeightMult", "PlayerWeightMult",
-          "PlayerSpeedMult"
-        ].forEach(k => setVal(k));
+        [...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret", ...TOGGLE_KEYS, ...RATE_KEYS].forEach(setVal);
 
-        if (!merged.SessionName && liveName) {
-          document.getElementById("SessionName").value = liveName;
-        }
-        if (!merged.MaxPlayers && maxPlayers !== "--") {
-          document.getElementById("MaxPlayers").value = maxPlayers;
-        }
+        TOGGLE_KEYS.forEach(k => {
+          const badgeEl = document.getElementById("st_" + k);
+          if (!badgeEl) return;
+          badgeEl.textContent = Object.prototype.hasOwnProperty.call(merged, k)
+            ? `${k} • ${catMap[k]}`
+            : `${k} • not in API`;
+        });
 
-        autoEntriesCache = Object.entries(merged)
-          .sort((a, b) => a[0].localeCompare(b[0]))
-          .map(([key, value], idx) => ({
-            key,
-            value,
-            category: catMap[key] || "config",
-            elId: `auto_key_${idx}`
-          }));
+        if (!merged.SessionName && liveName) document.getElementById("SessionName").value = liveName;
+        if (!merged.MaxPlayers && maxPlayers !== "--") document.getElementById("MaxPlayers").value = maxPlayers;
 
-        renderAutoSyncedKeys(autoEntriesCache, document.getElementById("keyFilter").value);
+        autoEntriesCache = entries.sort((a, b) => a.category.localeCompare(b.category) || a.key.localeCompare(b.key));
+        renderCategoryPills();
+        renderAutoSyncedKeys();
 
         document.getElementById("rawApiDump").value = JSON.stringify({
           status,
@@ -1220,6 +976,7 @@
     }
 
     async function pushAllSettings() {
+      if (!confirm("Push ALL form and auto-synced settings to Nitrado?")) return;
       persistCreds();
       const { id } = getCreds();
       setBadge("Saving...", "warn");
@@ -1228,22 +985,7 @@
         if (!el) return undefined;
         return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
       };
-      const formKeys = [
-        "SessionName", "SessionDescription", "ServerMode", "MaxPlayers",
-        "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
-        "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale",
-        "DayTimeSpeedScale", "DifficultyOffset", "bDisableFriendlyFire",
-        "ServerCrosshair", "ShowMapPlayerLocation", "AllowThirdPersonPlayer",
-        "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
-        "PvPStructureDecay", "XPMultiplier", "HarvestAmountMultiplier",
-        "TamingSpeedMultiplier", "HarvestHealthMultiplier",
-        "PlayerCharacterFoodDrainMultiplier", "PlayerCharacterWaterDrainMultiplier",
-        "PlayerCharacterStaminaDrainMultiplier", "StructureResistanceMultiplier",
-        "PoopIntervalMultiplier", "ResourcesRespawnPeriodMultiplier",
-        "BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier",
-        "MatingIntervalMultiplier", "DinoWeightMult", "PlayerWeightMult",
-        "PlayerSpeedMult"
-      ];
+      const formKeys = [...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret", ...TOGGLE_KEYS, ...RATE_KEYS];
       const allKeys = Array.from(new Set([...formKeys, ...Object.keys(latestConfigMap || {})]));
       try {
         for (const k of allKeys) {
@@ -1272,7 +1014,7 @@
       if (!cmd) return showToast("Enter a command first.", "bad");
       const { id } = getCreds();
       try {
-        await nitradoFetch(`/services/${id}/gameservers/games/command`, {
+        await nitradoFetch(`/services/${id}/gameservers/app_server/command`, {
           method: "POST",
           body: JSON.stringify({ command: cmd })
         });
@@ -1284,7 +1026,7 @@
 
     async function wipeAllStructures() {
       if (!confirm("WIPE ALL STRUCTURES? This can permanently delete structures across the server.")) return;
-      await runCmd("DestroyAll Structures");
+      await runCmd("DestroyStructures");
     }
 
     function sendBroadcast() {
@@ -1327,9 +1069,7 @@
       const { id } = getCreds();
       if (!confirm(`Restore backup "${backupName}" on server ${id}?`)) return;
       try {
-        await nitradoFetch(`/services/${id}/gameservers/backups/${encodeURIComponent(backupName)}/restore`, {
-          method: "POST"
-        });
+        await nitradoFetch(`/services/${id}/gameservers/backups/${encodeURIComponent(backupName)}/restore`, { method: "POST" });
         showToast(`Restore started for ${backupName}`, "ok");
       } catch (e) {
         showToast(e.message || "Backup restore failed", "bad");
@@ -1418,11 +1158,8 @@
     }
 
     function getKits() {
-      try {
-        return JSON.parse(localStorage.getItem("senpai_kits")) || DEFAULT_KITS;
-      } catch {
-        return DEFAULT_KITS;
-      }
+      try { return JSON.parse(localStorage.getItem("senpai_kits")) || DEFAULT_KITS; }
+      catch { return DEFAULT_KITS; }
     }
 
     function renderKits() {
