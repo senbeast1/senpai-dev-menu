@@ -286,13 +286,13 @@
             </select>
           </div>
           <div>
-            <label>Max Players (MaxPlayers - Display Only)</label>
-            <input type="number" step="1" id="MaxPlayers" placeholder="Not returned" />
+            <label>Max Players (Display Only)</label>
+            <input type="number" step="1" id="MaxPlayers" placeholder="6" />
           </div>
         </div>
 
         <label>Restart Countdown (Seconds)</label>
-        <input type="number" step="1" id="restart-countdown-seconds" placeholder="Not returned" />
+        <input type="number" step="1" id="restart-countdown-seconds" placeholder="6" />
 
         <label>MOTD / Welcome Message (MessageOfTheDay)</label>
         <textarea id="MessageOfTheDay" style="min-height:64px" placeholder="Optional welcome message"></textarea>
@@ -300,22 +300,22 @@
         <div class="row">
           <div>
             <label>Day Cycle Speed Scale</label>
-            <input type="number" step="any" id="DayCycleSpeedScale" placeholder="Not returned" />
+            <input type="number" step="any" id="DayCycleSpeedScale" placeholder="1.0" />
           </div>
           <div>
             <label>Night Time Speed Scale</label>
-            <input type="number" step="any" id="NightTimeSpeedScale" placeholder="Not returned" />
+            <input type="number" step="any" id="NightTimeSpeedScale" placeholder="1.0" />
           </div>
         </div>
 
         <div class="row">
           <div>
             <label>Day Time Speed Scale</label>
-            <input type="number" step="any" id="DayTimeSpeedScale" placeholder="Not returned" />
+            <input type="number" step="any" id="DayTimeSpeedScale" placeholder="1.0" />
           </div>
           <div>
             <label>Difficulty Offset</label>
-            <input type="number" step="any" id="DifficultyOffset" placeholder="Not returned" />
+            <input type="number" step="any" id="DifficultyOffset" placeholder="1.0" />
           </div>
         </div>
 
@@ -409,65 +409,55 @@
     <section id="tab-stats" class="tab">
       <div class="card">
         <h2><span>2A. Service / Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
-        <p class="hint">Synced directly from Nitrado on <b>Sync Live</b>. Blank fields mean Nitrado did not return that key.</p>
+        <p class="hint">Global server rates separated cleanly from individual Player and Dino stat multipliers.</p>
         <div class="row">
           <div>
             <label>XP Multiplier</label>
-            <input type="number" step="any" id="XPMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_XPMultiplier">XPMultiplier</div>
+            <input type="number" step="any" id="XPMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Harvest Amount</label>
-            <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_HarvestAmountMultiplier">HarvestAmountMultiplier</div>
+            <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Taming Speed</label>
-            <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_TamingSpeedMultiplier">TamingSpeedMultiplier</div>
+            <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Harvest Health (Lag Fix)</label>
-            <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_HarvestHealthMultiplier">HarvestHealthMultiplier</div>
+            <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
-            <label>Player Food Drain</label>
-            <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_PlayerCharacterFoodDrainMultiplier">PlayerCharacterFoodDrainMultiplier</div>
+            <label>Player Food Drain (0 = Off)</label>
+            <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="0" />
           </div>
           <div>
-            <label>Player Water Drain</label>
-            <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_PlayerCharacterWaterDrainMultiplier">PlayerCharacterWaterDrainMultiplier</div>
+            <label>Player Water Drain (0 = Off)</label>
+            <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Stamina Drain</label>
-            <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_PlayerCharacterStaminaDrainMultiplier">PlayerCharacterStaminaDrainMultiplier</div>
+            <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="0.2" />
           </div>
           <div>
             <label>Structure Resistance</label>
-            <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_StructureResistanceMultiplier">StructureResistanceMultiplier</div>
+            <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Poop Interval Multiplier</label>
-            <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_PoopIntervalMultiplier">PoopIntervalMultiplier</div>
+            <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Resource Respawn Period</label>
-            <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="Not synced" />
-            <div class="stat-key-sub" id="sk_ResourcesRespawnPeriodMultiplier">ResourcesRespawnPeriodMultiplier</div>
+            <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="1.0" />
           </div>
         </div>
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushServiceRatesOnly()">Push Service Rates Only (Safe)</button>
@@ -475,126 +465,126 @@
 
       <div class="card">
         <h2><span>2B. Player Stat Multipliers</span><span class="cat-tag">PerLevelStatsMultiplier_Player</span></h2>
-        <p class="hint">Synced from <code>PerLevelStatsMultiplier_Player[0..11]</code> (plus any direct key returned by Nitrado).</p>
+        <p class="hint">Per-level stat multipliers specifically for Players.</p>
         <div class="row">
           <div>
             <label>Player Health [0]</label>
-            <input type="number" step="any" id="stat_p_0" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_0" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_0">Player[0]</div>
           </div>
           <div>
             <label>Player Stamina [1]</label>
-            <input type="number" step="any" id="stat_p_1" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_1" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_1">Player[1]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Torpidity [2]</label>
-            <input type="number" step="any" id="stat_p_2" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_2" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_2">Player[2]</div>
           </div>
           <div>
             <label>Player Oxygen [3]</label>
-            <input type="number" step="any" id="stat_p_3" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_3" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_3">Player[3]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Food [4]</label>
-            <input type="number" step="any" id="stat_p_4" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_4" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_4">Player[4]</div>
           </div>
           <div>
             <label>Player Water [5]</label>
-            <input type="number" step="any" id="stat_p_5" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_5" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_5">Player[5]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Weight [7]</label>
-            <input type="number" step="any" id="stat_p_7" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_7" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_7">Player[7]</div>
           </div>
           <div>
             <label>Player Melee Damage [8]</label>
-            <input type="number" step="any" id="stat_p_8" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_8" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_8">Player[8]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Movement Speed [9]</label>
-            <input type="number" step="any" id="stat_p_9" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_9" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_9">Player[9]</div>
           </div>
           <div>
             <label>Player Fortitude [10]</label>
-            <input type="number" step="any" id="stat_p_10" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_p_10" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_p_10">Player[10]</div>
           </div>
         </div>
         <label>Player Crafting Skill [11]</label>
-        <input type="number" step="any" id="stat_p_11" placeholder="Not synced" />
+        <input type="number" step="any" id="stat_p_11" placeholder="1.0" />
         <div class="stat-key-sub" id="sk_stat_p_11">Player[11]</div>
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushPlayerStatsOnly()">Push Player Stats Only (Safe)</button>
       </div>
 
       <div class="card">
         <h2><span>2C. Tamed Dino Stat Multipliers</span><span class="cat-tag">PerLevelStatsMultiplier_DinoTamed</span></h2>
-        <p class="hint">Synced from <code>PerLevelStatsMultiplier_DinoTamed[0..9]</code> (plus any direct key returned by Nitrado).</p>
+        <p class="hint">Per-level stat multipliers specifically for Tamed Dinos.</p>
         <div class="row">
           <div>
             <label>Dino Health [0]</label>
-            <input type="number" step="any" id="stat_d_0" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_0" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_0">DinoTamed[0]</div>
           </div>
           <div>
             <label>Dino Stamina [1]</label>
-            <input type="number" step="any" id="stat_d_1" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_1" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_1">DinoTamed[1]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Dino Torpidity [2]</label>
-            <input type="number" step="any" id="stat_d_2" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_2" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_2">DinoTamed[2]</div>
           </div>
           <div>
             <label>Dino Oxygen [3]</label>
-            <input type="number" step="any" id="stat_d_3" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_3" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_3">DinoTamed[3]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Dino Food [4]</label>
-            <input type="number" step="any" id="stat_d_4" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_4" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_4">DinoTamed[4]</div>
           </div>
           <div>
             <label>Dino Water [5]</label>
-            <input type="number" step="any" id="stat_d_5" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_5" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_5">DinoTamed[5]</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Dino Weight [7]</label>
-            <input type="number" step="any" id="stat_d_7" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_7" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_7">DinoTamed[7]</div>
           </div>
           <div>
             <label>Dino Melee Damage [8]</label>
-            <input type="number" step="any" id="stat_d_8" placeholder="Not synced" />
+            <input type="number" step="any" id="stat_d_8" placeholder="1.0" />
             <div class="stat-key-sub" id="sk_stat_d_8">DinoTamed[8]</div>
           </div>
         </div>
         <label>Dino Movement Speed [9]</label>
-        <input type="number" step="any" id="stat_d_9" placeholder="Not synced" />
+        <input type="number" step="any" id="stat_d_9" placeholder="1.0" />
         <div class="stat-key-sub" id="sk_stat_d_9">DinoTamed[9]</div>
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushDinoStatsOnly()">Push Dino Stats Only (Safe)</button>
       </div>
@@ -604,25 +594,25 @@
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
-            <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="Not synced" />
+            <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Egg Hatch Speed</label>
-            <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="Not synced" />
+            <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="1.0" />
           </div>
         </div>
         <div class="row">
           <div>
             <label>Mating Interval</label>
-            <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="Not synced" />
+            <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="1.0" />
           </div>
           <div>
             <label>Baby Imprinting Speed</label>
-            <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="Not synced" />
+            <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="1.0" />
           </div>
         </div>
         <label>Tek Supply Drop Weight</label>
-        <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="Not synced" />
+        <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="1.0" />
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushBreedingOnly()">Push Breeding Rates Only (Safe)</button>
       </div>
     </section>
@@ -832,29 +822,29 @@
     ];
 
     const PLAYER_STAT_DEFS = [
-      { elId: "stat_p_0", idx: 0, label: "Health", aliases: ["PlayerHealthMult", "PerLevelStatsMultiplier_Player[0]"] },
-      { elId: "stat_p_1", idx: 1, label: "Stamina", aliases: ["PlayerStaminaMult", "PerLevelStatsMultiplier_Player[1]"] },
-      { elId: "stat_p_2", idx: 2, label: "Torpidity", aliases: ["PlayerTorpidityMult", "PerLevelStatsMultiplier_Player[2]"] },
-      { elId: "stat_p_3", idx: 3, label: "Oxygen", aliases: ["PlayerOxygenMult", "PerLevelStatsMultiplier_Player[3]"] },
-      { elId: "stat_p_4", idx: 4, label: "Food", aliases: ["PlayerFoodMult", "PerLevelStatsMultiplier_Player[4]"] },
-      { elId: "stat_p_5", idx: 5, label: "Water", aliases: ["PlayerWaterMult", "PerLevelStatsMultiplier_Player[5]"] },
-      { elId: "stat_p_7", idx: 7, label: "Weight", aliases: ["PlayerWeightMult", "PerLevelStatsMultiplier_Player[7]"] },
-      { elId: "stat_p_8", idx: 8, label: "Melee Damage", aliases: ["PlayerDamageMult", "PerLevelStatsMultiplier_Player[8]"] },
-      { elId: "stat_p_9", idx: 9, label: "Movement Speed", aliases: ["PlayerSpeedMult", "PerLevelStatsMultiplier_Player[9]"] },
-      { elId: "stat_p_10", idx: 10, label: "Fortitude", aliases: ["PlayerFortitudeMult", "PerLevelStatsMultiplier_Player[10]"] },
-      { elId: "stat_p_11", idx: 11, label: "Crafting Skill", aliases: ["PlayerCraftingMult", "PerLevelStatsMultiplier_Player[11]"] }
+      { elId: "stat_p_0", idx: 0, aliases: ["PlayerHealthMult", "PerLevelStatsMultiplier_Player[0]"] },
+      { elId: "stat_p_1", idx: 1, aliases: ["PlayerStaminaMult", "PerLevelStatsMultiplier_Player[1]"] },
+      { elId: "stat_p_2", idx: 2, aliases: ["PlayerTorpidityMult", "PerLevelStatsMultiplier_Player[2]"] },
+      { elId: "stat_p_3", idx: 3, aliases: ["PlayerOxygenMult", "PerLevelStatsMultiplier_Player[3]"] },
+      { elId: "stat_p_4", idx: 4, aliases: ["PlayerFoodMult", "PerLevelStatsMultiplier_Player[4]"] },
+      { elId: "stat_p_5", idx: 5, aliases: ["PlayerWaterMult", "PerLevelStatsMultiplier_Player[5]"] },
+      { elId: "stat_p_7", idx: 7, aliases: ["PlayerWeightMult", "PerLevelStatsMultiplier_Player[7]"] },
+      { elId: "stat_p_8", idx: 8, aliases: ["PlayerDamageMult", "PerLevelStatsMultiplier_Player[8]"] },
+      { elId: "stat_p_9", idx: 9, aliases: ["PlayerSpeedMult", "PerLevelStatsMultiplier_Player[9]"] },
+      { elId: "stat_p_10", idx: 10, aliases: ["PlayerFortitudeMult", "PerLevelStatsMultiplier_Player[10]"] },
+      { elId: "stat_p_11", idx: 11, aliases: ["PlayerCraftingMult", "PerLevelStatsMultiplier_Player[11]"] }
     ];
 
     const DINO_STAT_DEFS = [
-      { elId: "stat_d_0", idx: 0, label: "Health", aliases: ["DinoHealthMult", "PerLevelStatsMultiplier_DinoTamed[0]"] },
-      { elId: "stat_d_1", idx: 1, label: "Stamina", aliases: ["DinoStaminaMult", "PerLevelStatsMultiplier_DinoTamed[1]"] },
-      { elId: "stat_d_2", idx: 2, label: "Torpidity", aliases: ["DinoTorpidityMult", "PerLevelStatsMultiplier_DinoTamed[2]"] },
-      { elId: "stat_d_3", idx: 3, label: "Oxygen", aliases: ["DinoOxygenMult", "PerLevelStatsMultiplier_DinoTamed[3]"] },
-      { elId: "stat_d_4", idx: 4, label: "Food", aliases: ["DinoFoodMult", "PerLevelStatsMultiplier_DinoTamed[4]"] },
-      { elId: "stat_d_5", idx: 5, label: "Water", aliases: ["DinoWaterMult", "PerLevelStatsMultiplier_DinoTamed[5]"] },
-      { elId: "stat_d_7", idx: 7, label: "Weight", aliases: ["DinoWeightMult", "PerLevelStatsMultiplier_DinoTamed[7]"] },
-      { elId: "stat_d_8", idx: 8, label: "Melee Damage", aliases: ["DinoDamageMult", "PerLevelStatsMultiplier_DinoTamed[8]"] },
-      { elId: "stat_d_9", idx: 9, label: "Movement Speed", aliases: ["DinoSpeedMult", "PerLevelStatsMultiplier_DinoTamed[9]"] }
+      { elId: "stat_d_0", idx: 0, aliases: ["DinoHealthMult", "PerLevelStatsMultiplier_DinoTamed[0]"] },
+      { elId: "stat_d_1", idx: 1, aliases: ["DinoStaminaMult", "PerLevelStatsMultiplier_DinoTamed[1]"] },
+      { elId: "stat_d_2", idx: 2, aliases: ["DinoTorpidityMult", "PerLevelStatsMultiplier_DinoTamed[2]"] },
+      { elId: "stat_d_3", idx: 3, aliases: ["DinoOxygenMult", "PerLevelStatsMultiplier_DinoTamed[3]"] },
+      { elId: "stat_d_4", idx: 4, aliases: ["DinoFoodMult", "PerLevelStatsMultiplier_DinoTamed[4]"] },
+      { elId: "stat_d_5", idx: 5, aliases: ["DinoWaterMult", "PerLevelStatsMultiplier_DinoTamed[5]"] },
+      { elId: "stat_d_7", idx: 7, aliases: ["DinoWeightMult", "PerLevelStatsMultiplier_DinoTamed[7]"] },
+      { elId: "stat_d_8", idx: 8, aliases: ["DinoDamageMult", "PerLevelStatsMultiplier_DinoTamed[8]"] },
+      { elId: "stat_d_9", idx: 9, aliases: ["DinoSpeedMult", "PerLevelStatsMultiplier_DinoTamed[9]"] }
     ];
 
     let latestConfigMap = {};
@@ -1111,9 +1101,8 @@
         if (matchedKey !== null) {
           el.value = String(matchedVal);
           if (subEl) subEl.textContent = `${matchedKey} (${catMap[matchedKey] || "synced"})`;
-        } else {
-          el.value = "";
-          if (subEl) subEl.textContent = `${canonical} • not in API`;
+        } else if (subEl) {
+          subEl.textContent = `${canonical} • not in API`;
         }
       });
     }
@@ -1166,42 +1155,6 @@
       }
     }
 
-    function flattenIntoMap(obj, catName, merged, catMap, entries) {
-      if (!obj || typeof obj !== "object") return;
-      if (Array.isArray(obj)) {
-        obj.forEach((v, idx) => {
-          if (v !== null && typeof v === "object") {
-            flattenIntoMap(v, catName, merged, catMap, entries);
-          } else if (v !== undefined && v !== null) {
-            const k = `[${idx}]`;
-            if (!Object.prototype.hasOwnProperty.call(merged, k)) merged[k] = v;
-          }
-        });
-        return;
-      }
-
-      Object.entries(obj).forEach(([k, v]) => {
-        if (v !== null && typeof v === "object" && !Array.isArray(v)) {
-          flattenIntoMap(v, catName, merged, catMap, entries);
-        } else if (Array.isArray(v)) {
-          v.forEach((item, idx) => {
-            if (item !== null && typeof item === "object") {
-              flattenIntoMap(item, catName, merged, catMap, entries);
-            } else {
-              const indexedKey = `${k}[${idx}]`;
-              merged[indexedKey] = item;
-              catMap[indexedKey] = catName;
-              entries.push({ key: indexedKey, value: item, category: catName, elId: `auto_key_${entries.length}` });
-            }
-          });
-        } else {
-          merged[k] = v;
-          catMap[k] = catName;
-          entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
-        }
-      });
-    }
-
     async function syncAll() {
       persistCreds();
       const { id } = getCreds();
@@ -1217,11 +1170,20 @@
         const entries = [];
         const categoryOrder = ["general", "config", "GameUserSettings", "gameusersettings", "Gameini", "gameini"];
 
+        const collectCategory = (catName, group) => {
+          if (!group || typeof group !== "object" || Array.isArray(group)) return;
+          Object.entries(group).forEach(([k, v]) => {
+            merged[k] = v;
+            catMap[k] = catName;
+            entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
+          });
+        };
+
         categoryOrder.forEach(catName => {
-          if (settingsObj[catName]) flattenIntoMap(settingsObj[catName], catName, merged, catMap, entries);
+          if (settingsObj[catName]) collectCategory(catName, settingsObj[catName]);
         });
         Object.entries(settingsObj).forEach(([catName, group]) => {
-          if (!categoryOrder.includes(catName)) flattenIntoMap(group, catName, merged, catMap, entries);
+          if (!categoryOrder.includes(catName)) collectCategory(catName, group);
         });
 
         latestConfigMap = merged;
@@ -1246,10 +1208,7 @@
           const el = document.getElementById(key);
           if (!el) return;
           const v = merged[key];
-          if (v === undefined || v === null) {
-            if (el.type !== "checkbox" && el.tagName !== "SELECT") el.value = "";
-            return;
-          }
+          if (v === undefined || v === null) return;
           if (el.type === "checkbox") {
             el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
           } else {
