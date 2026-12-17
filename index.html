@@ -6,237 +6,564 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Senpai's Dev" />
-  <meta name="theme-color" content="#0b0614" />
+  <meta name="theme-color" content="#07040d" />
   <title>Senpai's Dev Menu</title>
   <style>
     :root {
       --bg: #07040d;
-      --card: #130b24;
-      --card-2: #1b1033;
-      --border: #2e1b55;
+      --surface: #0e081a;
+      --card: #140b26;
+      --card-elev: #1c1035;
+      --border: rgba(155, 92, 255, 0.22);
+      --border-strong: rgba(168, 85, 247, 0.45);
       --purple: #9b5cff;
-      --purple-2: #7c3aed;
-      --text: #f3ecff;
-      --muted: #a695c4;
+      --purple-2: #6d28d9;
+      --text: #f5f0ff;
+      --muted: #a797c7;
       --ok: #22c55e;
       --warn: #f59e0b;
       --bad: #ef4444;
+      --radius: 16px;
+      --radius-sm: 11px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      padding: 0 0 84px 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1b0f35 0%, var(--bg) 55%);
+      padding: 0 0 92px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(124, 58, 237, 0.28), transparent 55%),
+        radial-gradient(circle at 90% 15%, rgba(155, 92, 255, 0.12), transparent 40%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.45;
     }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 6, 20, 0.92);
-      backdrop-filter: blur(12px);
+      z-index: 25;
+      background: rgba(9, 5, 17, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
       padding: 12px 14px;
     }
-    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .logo {
-      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(135deg, var(--purple), #4c1d95);
-      display: grid; place-items: center; font-weight: 800; font-size: 16px;
-      box-shadow: 0 0 18px rgba(155, 92, 255, 0.35);
+
+    .hdr-inner {
+      max-width: 740px;
+      margin: 0 auto;
     }
-    .title { font-weight: 800; font-size: 14px; letter-spacing: 0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .badge {
-      font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px;
-      text-transform: uppercase; border: 1px solid var(--border); background: var(--card-2); flex-shrink: 0;
-    }
-    .badge.ok { color: #86efac; border-color: #166534; background: rgba(34,197,94,0.12); }
-    .badge.bad { color: #fca5a5; border-color: #991b1b; background: rgba(239,68,68,0.12); }
-    .badge.warn { color: #fde68a; border-color: #92400e; background: rgba(245,158,11,0.12); }
-    .hdr-actions { display: flex; gap: 8px; margin-top: 10px; }
-    main { padding: 14px; max-width: 720px; margin: 0 auto; }
-    .tab { display: none; }
-    .tab.active { display: block; }
-    .card {
-      background: linear-gradient(180deg, rgba(27,16,51,0.92), rgba(19,11,36,0.96));
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-    }
-    .card h2 {
-      margin: 0 0 10px 0;
-      font-size: 15px;
-      color: #e9d5ff;
+
+    .hdr-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
     }
-    .hint { font-size: 12px; color: var(--muted); margin: 0 0 10px 0; line-height: 1.4; }
-    .live-box {
-      background: #0b0615;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #b07aff, var(--purple-2));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 17px;
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #e9d5ff;
-      margin-bottom: 10px;
+      background: var(--card-elev);
+      flex-shrink: 0;
     }
-    .preset-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
+
+    .badge.ok {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    .badge.bad {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .badge.warn {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.14);
+    }
+
+    .hdr-actions {
+      display: grid;
+      grid-template-columns: 1.25fr 1.15fr 0.85fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    main {
+      padding: 14px;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .tab {
+      display: none;
+    }
+
+    .tab.active {
+      display: block;
+      animation: fadeIn 0.16s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(28, 16, 53, 0.86), rgba(16, 9, 31, 0.96));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 13px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .card h2 {
+      margin: 0 0 10px 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #f3e8ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(155, 92, 255, 0.14);
+      border: 1px solid var(--border);
+      color: #d8b4fe;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 11px 0;
+      line-height: 1.45;
+    }
+
+    .live-box {
+      background: rgba(8, 4, 16, 0.85);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #ede9fe;
+      margin-bottom: 12px;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .preset-btn {
       text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #0b0615;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 5, 18, 0.9);
       border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .preset-btn.active {
+      border-color: var(--border-strong);
+      background: rgba(155, 92, 255, 0.18);
+      box-shadow: inset 0 0 0 1px rgba(168, 85, 247, 0.25);
+    }
+
+    .preset-name {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .preset-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    .extra-row {
+      background: rgba(9, 5, 18, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px;
+      margin-bottom: 9px;
+    }
+
+    .extra-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      margin-bottom: 7px;
     }
-    .preset-btn.active {
-      border-color: var(--purple);
-      background: rgba(155, 92, 255, 0.16);
-    }
-    .preset-name { font-weight: 700; font-size: 13px; color: #f3ecff; }
-    .preset-id { font-family: monospace; font-size: 11px; color: var(--muted); }
-    .extra-row {
-      background: #0b0615;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 8px;
-    }
+
     .extra-key {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       font-weight: 700;
-      color: #d8b4fe;
-      margin-bottom: 6px;
+      color: #e9d5ff;
       word-break: break-all;
     }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 600; }
-    input[type="text"], input[type="password"], input[type="number"], select, textarea {
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 10px 0 5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select,
+    textarea {
       width: 100%;
-      background: #0b0615;
+      background: rgba(8, 4, 16, 0.92);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      padding: 10.5px 12px;
       font-size: 14px;
       outline: none;
+      transition: border-color 0.15s ease;
     }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; min-height: 140px; }
-    input:focus, select:focus, textarea:focus { border-color: var(--purple); }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      min-height: 140px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--purple);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .row3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
     button {
       width: 100%;
       border: 1px solid var(--border);
-      background: var(--card-2);
+      background: var(--card-elev);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       padding: 11px 12px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
     }
-    button:active { transform: scale(0.98); }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, var(--purple), var(--purple-2));
-      border-color: #a855f7;
+      border-color: rgba(192, 132, 252, 0.55);
       color: #fff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
     }
-    .btn-ok { background: rgba(34,197,94,0.16); border-color: #166534; color: #86efac; }
-    .btn-warn { background: rgba(245,158,11,0.16); border-color: #92400e; color: #fde68a; }
-    .btn-bad { background: rgba(239,68,68,0.16); border-color: #991b1b; color: #fca5a5; }
-    .btn-sm { padding: 7px 10px; font-size: 12px; }
+
+    .btn-ok {
+      background: rgba(34, 197, 94, 0.15);
+      border-color: rgba(34, 197, 94, 0.42);
+      color: #86efac;
+    }
+
+    .btn-warn {
+      background: rgba(245, 158, 11, 0.15);
+      border-color: rgba(245, 158, 11, 0.42);
+      color: #fde68a;
+    }
+
+    .btn-bad {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
     .toggle-item {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 0; border-bottom: 1px solid rgba(46,27,85,0.55); font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 2px;
+      border-bottom: 1px solid rgba(155, 92, 255, 0.14);
+      font-size: 13px;
     }
-    .toggle-item:last-child { border-bottom: none; }
-    input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--purple); }
-    .cmd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .toggle-item:last-child {
+      border-bottom: none;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--purple);
+      flex-shrink: 0;
+    }
+
+    .cmd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .player-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px; border-radius: 10px; background: #0c0716; border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(9, 5, 18, 0.88);
+      border: 1px solid var(--border);
       margin-bottom: 8px;
     }
-    .player-meta { min-width: 0; }
-    .player-name { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .player-id { font-size: 11px; color: var(--muted); font-family: monospace; }
+
+    .player-meta {
+      min-width: 0;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-id {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      display: grid; grid-template-columns: repeat(6, 1fr);
-      background: rgba(11, 6, 20, 0.96);
-      backdrop-filter: blur(12px);
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: rgba(9, 5, 17, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
     }
+
     nav button {
-      border: none; background: transparent; color: var(--muted);
-      padding: 6px 2px; font-size: 10px; font-weight: 700;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 2px;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
-    nav button.active { color: #d8b4fe; }
+
+    nav button.active {
+      color: #e9d5ff;
+    }
+
     #toast {
-      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 50;
-      padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 700;
-      display: none; border: 1px solid var(--border); background: #1e1238;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.5);
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 700px;
+      margin: 0 auto;
+      z-index: 50;
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 700;
+      display: none;
+      border: 1px solid var(--border-strong);
+      background: #1d1038;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
     }
-    #toast.show { display: block; }
-    #toast.ok { border-color: #166534; background: #0c2617; color: #86efac; }
-    #toast.bad { border-color: #991b1b; background: #2c1010; color: #fca5a5; }
+
+    #toast.show {
+      display: block;
+    }
+
+    #toast.ok {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: #0c2617;
+      color: #86efac;
+    }
+
+    #toast.bad {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: #2b0f12;
+      color: #fca5a5;
+    }
+
     .kit-box {
-      background: #0b0615; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px; margin-bottom: 10px;
+      background: rgba(9, 5, 18, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 10px;
     }
-    .kit-title { font-weight: 700; font-size: 13px; margin-bottom: 4px; color: #e9d5ff; }
-    .kit-cmd { font-family: monospace; font-size: 11px; color: #c4b5fd; word-break: break-all; margin-bottom: 8px; }
+
+    .kit-title {
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #f3e8ff;
+    }
+
+    .kit-cmd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #c4b5fd;
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
   <div id="toast"></div>
 
   <header>
-    <div class="hdr-top">
-      <div class="brand">
-        <div class="logo">S</div>
-        <div>
-          <div class="title" id="hdrTitle">Senpai's Dev Menu</div>
-          <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/--</div>
+    <div class="hdr-inner">
+      <div class="hdr-top">
+        <div class="brand">
+          <div class="logo">S</div>
+          <div class="brand-text">
+            <div class="title" id="hdrTitle">Senpai's Dev Menu</div>
+            <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/--</div>
+          </div>
         </div>
+        <div class="badge warn" id="statusBadge">Ready</div>
       </div>
-      <div class="badge warn" id="statusBadge">Ready</div>
-    </div>
-    <div class="hdr-actions">
-      <button class="btn-primary btn-sm" onclick="syncAll()">↻ Sync Live</button>
-      <button class="btn-ok btn-sm" onclick="pushAllSettings()">↑ Push All</button>
-      <button class="btn-sm" onclick="switchTab('sync')">⚙ Token</button>
+      <div class="hdr-actions">
+        <button class="btn-primary btn-sm" onclick="syncAll()">↻ Sync Live</button>
+        <button class="btn-ok btn-sm" onclick="pushAllSettings()">↑ Push All</button>
+        <button class="btn-sm" onclick="switchTab('sync')">⚙ Token</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. BASIC SETTINGS -->
+    <!-- 1. BASIC, SECURITY & SESSION -->
     <section id="tab-basic" class="tab active">
       <div class="card">
-        <h2>1. Basic Server Settings</h2>
+        <h2><span>1. Live Server & Session</span><span class="cat-tag">GameUserSettings / config</span></h2>
         <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> to load live server name, slot count, map, and status from Nitrado.</div>
 
         <label>Server Name (SessionName)</label>
         <input type="text" id="SessionName" placeholder="Enter server name" />
 
+        <label>Session Description (SessionDescription)</label>
+        <textarea id="SessionDescription" style="min-height:64px" placeholder="Server description / wipe notes"></textarea>
+
         <div class="row">
           <div>
-            <label>Server Mode</label>
+            <label>Server Mode / Rules</label>
             <select id="ServerMode">
               <option value="PvX_Clock">PVXC (Clock)</option>
               <option value="PvX">PVX</option>
@@ -250,22 +577,8 @@
           </div>
         </div>
 
-        <div class="row">
-          <div>
-            <label>Server Password</label>
-            <input type="text" id="ServerPassword" placeholder="Optional" />
-          </div>
-          <div>
-            <label>Admin Password</label>
-            <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
-          </div>
-        </div>
-        <button type="button" class="btn-warn btn-sm" style="margin-top:8px" onclick="pushPasswordsOnly()">
-          Push Passwords Only (Safe)
-        </button>
-
-        <label>MOTD / Welcome Message</label>
-        <textarea id="MessageOfTheDay" style="min-height:70px" placeholder="Optional welcome message"></textarea>
+        <label>MOTD / Welcome Message (MessageOfTheDay)</label>
+        <textarea id="MessageOfTheDay" style="min-height:64px" placeholder="Optional welcome message"></textarea>
 
         <div class="row">
           <div>
@@ -291,7 +604,27 @@
       </div>
 
       <div class="card">
-        <h2>Server Rules & Toggles</h2>
+        <h2><span>Passwords & Cluster Secret</span><span class="cat-tag">GameUserSettings</span></h2>
+        <p class="hint">Updates only passwords and cluster transfer secret without pushing all other settings.</p>
+        <div class="row">
+          <div>
+            <label>Server Password (ServerPassword)</label>
+            <input type="text" id="ServerPassword" placeholder="Optional" />
+          </div>
+          <div>
+            <label>Admin Password (ServerAdminPassword)</label>
+            <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
+          </div>
+        </div>
+        <label>Server Transfer Secret (ServerTransferSecret)</label>
+        <input type="text" id="ServerTransferSecret" placeholder="Cluster transfer secret" />
+        <button type="button" class="btn-warn btn-sm" style="margin-top:11px" onclick="pushSecurityOnly()">
+          Push Security Only (Safe)
+        </button>
+      </div>
+
+      <div class="card">
+        <h2><span>Server Rules & Toggles</span><span class="cat-tag">GameUserSettings / config</span></h2>
         <div class="toggle-item"><span>Enable Friendly Fire</span><input type="checkbox" id="bDisableFriendlyFire" /></div>
         <div class="toggle-item"><span>Allow Crosshair</span><input type="checkbox" id="ServerCrosshair" /></div>
         <div class="toggle-item"><span>Show Map Player Location</span><input type="checkbox" id="ShowMapPlayerLocation" /></div>
@@ -299,22 +632,24 @@
         <div class="toggle-item"><span>Global Voice Chat</span><input type="checkbox" id="GlobalVoiceChat" /></div>
         <div class="toggle-item"><span>Floating Damage Text</span><input type="checkbox" id="ShowFloatingDamageText" /></div>
         <div class="toggle-item"><span>Admin Logging</span><input type="checkbox" id="AdminLogging" /></div>
+        <div class="toggle-item"><span>PvP Structure Decay</span><input type="checkbox" id="PvPStructureDecay" /></div>
         <div style="margin-top:12px">
           <button class="btn-primary" onclick="pushAllSettings()">Save & Push Basic Settings</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>All Live Settings (Auto-Synced)</h2>
-        <p class="hint">Every setting key returned by Nitrado is synced here automatically—including extra/hidden keys not listed above. Tap <b>Push</b> next to any single key to update only that one.</p>
+        <h2><span>All Live Keys (Auto-Synced)</span><span class="cat-tag" id="autoKeyCount">0 keys</span></h2>
+        <p class="hint">Every setting key returned by Nitrado across all categories is synced here automatically. Tap <b>Push Key</b> on any item to update only that setting.</p>
+        <input type="text" id="keyFilter" placeholder="Filter keys (e.g. Password, Secret, Multiplier, Rift)..." oninput="filterAutoKeys(this.value)" style="margin-bottom:10px" />
         <div id="autoSyncedSettings"><p class="hint">Tap Sync Live to load all setting keys from Nitrado.</p></div>
       </div>
     </section>
 
-    <!-- 2. PLAYER & DINO STATS -->
+    <!-- 2. PLAYER, DINO & WORLD RATES -->
     <section id="tab-stats" class="tab">
       <div class="card">
-        <h2>2. Server Rates (GameUserSettings)</h2>
+        <h2><span>2. Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
         <div class="row">
           <div>
             <label>XP Multiplier</label>
@@ -355,10 +690,20 @@
             <input type="number" step="0.1" id="StructureResistanceMultiplier" value="1" />
           </div>
         </div>
+        <div class="row">
+          <div>
+            <label>Poop Interval Multiplier</label>
+            <input type="number" step="0.1" id="PoopIntervalMultiplier" value="1.0" />
+          </div>
+          <div>
+            <label>Resource Respawn Period</label>
+            <input type="number" step="0.1" id="ResourcesRespawnPeriodMultiplier" value="1.0" />
+          </div>
+        </div>
       </div>
 
       <div class="card">
-        <h2>Breeding & Dino Rates</h2>
+        <h2><span>Breeding & Dino Rates</span><span class="cat-tag">GameUserSettings</span></h2>
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
@@ -393,11 +738,11 @@
       </div>
     </section>
 
-    <!-- 3. COMMANDS -->
+    <!-- 3. COMMANDS & SERVICE TOOLS -->
     <section id="tab-cmds" class="tab">
       <div class="card">
-        <h2>3. Quick Global Commands</h2>
-        <p class="hint">Sends live admin commands directly through Nitrado API.</p>
+        <h2><span>3. Quick Global Commands</span><span class="cat-tag">Admin RCON / API</span></h2>
+        <p class="hint">Sends live admin commands directly through Nitrado API. Destructive actions prompt for confirmation first.</p>
         <div class="cmd-grid">
           <button class="btn-warn" onclick="runCmd('DestroyWildDinos')">Kill All Wild Dinos</button>
           <button class="btn-ok" onclick="runCmd('SaveWorld')">Save World Now</button>
@@ -411,11 +756,12 @@
           <button onclick="runCmd('Slomo 2')">Speed Fast (2x)</button>
           <button onclick="runCmd('DestroyWildStructures')">Clear Wild Structures</button>
           <button onclick="runCmd('ForcePoop')">Force Dino Poop</button>
+          <button class="btn-bad" style="grid-column: 1 / -1" onclick="wipeAllStructures()">⚡ Wipe All Structures (World Wipe)</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>Broadcast & Custom Command</h2>
+        <h2><span>Broadcast & Custom Command</span><span class="cat-tag">Live Server</span></h2>
         <label>Server Broadcast Message (ServerChat)</label>
         <input type="text" id="chatMsg" placeholder="Example: Server restart in 5 minutes!" />
         <button class="btn-primary" style="margin-top:8px" onclick="sendBroadcast()">Send Server Broadcast</button>
@@ -426,19 +772,35 @@
       </div>
 
       <div class="card">
-        <h2>Server Power Controls</h2>
+        <h2><span>Server Power Controls</span><span class="cat-tag">Lifecycle</span></h2>
         <div class="row3">
           <button class="btn-ok" onclick="powerAction('start')">Start</button>
           <button class="btn-warn" onclick="powerAction('restart')">Restart</button>
           <button class="btn-bad" onclick="powerAction('stop')">Stop</button>
         </div>
       </div>
+
+      <div class="card">
+        <h2><span>Service Tools (Backup, Tasks & Reinstall)</span><span class="cat-tag">Service API</span></h2>
+        <p class="hint">Inspect backups, automated tasks, or trigger a full reinstall for the active Server ID.</p>
+
+        <div class="row" style="margin-bottom:8px">
+          <button type="button" class="btn-sm" onclick="loadBackups()">Load Backups</button>
+          <button type="button" class="btn-sm" onclick="loadTasks()">Load Auto Tasks</button>
+        </div>
+        <div id="backupsBox" class="live-box">Tap <b>Load Backups</b> to inspect server backups.</div>
+        <div id="tasksBox" class="live-box">Tap <b>Load Auto Tasks</b> to inspect scheduled tasks.</div>
+
+        <button type="button" class="btn-bad btn-sm" style="margin-top:4px" onclick="reinstallServer()">
+          ⚠ Reinstall Server (Wipes Data)
+        </button>
+      </div>
     </section>
 
     <!-- 4. SYNC & TOKEN -->
     <section id="tab-sync" class="tab">
       <div class="card">
-        <h2>4. Saved Servers & Token</h2>
+        <h2><span>4. Saved Servers & Token</span><span class="cat-tag">Nitrado API</span></h2>
         <p class="hint">Tap a server to select its ID, then tap <b>Save & Sync Live</b>.</p>
 
         <div class="preset-grid" id="presetServers">
@@ -475,7 +837,7 @@
       </div>
 
       <div class="card">
-        <h2>Raw Nitrado Data (Actual API Output)</h2>
+        <h2><span>Raw Nitrado Data</span><span class="cat-tag">JSON Inspector</span></h2>
         <p class="hint">Shows the exact settings, query slots, and server fields Nitrado returns for your server ID.</p>
         <textarea id="rawApiDump" readonly placeholder="Tap Sync Live to see the exact JSON Nitrado returns..."></textarea>
       </div>
@@ -484,11 +846,11 @@
     <!-- 5. KITS -->
     <section id="tab-kits" class="tab">
       <div class="card">
-        <h2>5. Working Kits (Copy & Paste In-Game)</h2>
+        <h2><span>5. Working Kits</span><span class="cat-tag">Clipboard</span></h2>
         <p class="hint">Tap <b>Copy Command</b> to copy in-game admin commands.</p>
         <div id="kitsList"></div>
 
-        <h2 style="margin-top:16px">Add Custom Kit</h2>
+        <h2 style="margin-top:16px"><span>Add Custom Kit</span><span class="cat-tag">Local Storage</span></h2>
         <label>Kit Name</label>
         <input type="text" id="newKitName" placeholder="e.g. Boss Raid Kit" />
         <label>Kit Command String</label>
@@ -509,7 +871,7 @@
       </div>
 
       <div class="card">
-        <h2>Manual Player Action (By ID)</h2>
+        <h2><span>Manual Player Action (By ID)</span><span class="cat-tag">Moderation</span></h2>
         <input type="text" id="manualPlayerId" placeholder="Paste Player ID / Name" />
         <div class="row3" style="margin-top:8px">
           <button class="btn-bad btn-sm" onclick="playerListAction('ban', document.getElementById('manualPlayerId').value)">Ban</button>
@@ -545,7 +907,10 @@
         cmd: "admincheat gfi MetalWall 100 1 0 | admincheat gfi MetalFloor 50 1 0 | admincheat gfi MetalCeiling 50 1 0 | admincheat gfi MetalDoorframe 10 1 0 | admincheat gfi MetalDoor 10 1 0 | admincheat gfi IndustrialForge 1 1 0"
       }
     ];
+
     let latestConfigMap = {};
+    let keyCategoryMap = {};
+    let autoEntriesCache = [];
 
     function showToast(msg, type = "ok") {
       const t = document.getElementById("toast");
@@ -638,72 +1003,104 @@
       syncAll();
     }
 
-    function renderAutoSyncedKeys(cfg) {
+    function renderAutoSyncedKeys(entries, filterText = "") {
       const container = document.getElementById("autoSyncedSettings");
-      const entries = Object.entries(cfg || {}).sort((a, b) => a[0].localeCompare(b[0]));
-      if (!entries.length) {
-        container.innerHTML = `<p class="hint">No config keys returned under settings.config for this server.</p>`;
+      const q = (filterText || "").trim().toLowerCase();
+      const filtered = q
+        ? entries.filter(item => item.key.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))
+        : entries;
+
+      document.getElementById("autoKeyCount").textContent = `${filtered.length} / ${entries.length} keys`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<p class="hint">No matching setting keys found.</p>`;
         return;
       }
-      container.innerHTML = entries.map(([key, val], idx) => {
-        const safeVal = val === undefined || val === null ? "" : String(val);
+
+      container.innerHTML = filtered.map(item => {
+        const safeVal = item.value === undefined || item.value === null ? "" : String(item.value);
         const isMulti = safeVal.includes("\n") || safeVal.length > 90;
         const inputHtml = isMulti
-          ? `<textarea id="auto_key_${idx}" style="min-height:66px">${safeVal.replace(/</g, "&lt;")}</textarea>`
-          : `<input type="text" id="auto_key_${idx}" value="${safeVal.replace(/"/g, "&quot;")}" />`;
+          ? `<textarea id="${item.elId}" style="min-height:66px">${safeVal.replace(/</g, "&lt;")}</textarea>`
+          : `<input type="text" id="${item.elId}" value="${safeVal.replace(/"/g, "&quot;")}" />`;
         return `
           <div class="extra-row">
-            <div class="extra-key">${key}</div>
+            <div class="extra-top">
+              <span class="extra-key">${item.key}</span>
+              <span class="cat-tag">${item.category}</span>
+            </div>
             ${inputHtml}
-            <button type="button" class="btn-sm btn-primary" style="margin-top:6px" onclick="pushSingleKey('${encodeURIComponent(key)}', 'auto_key_${idx}')">
-              Push Only ${key}
+            <button type="button" class="btn-sm btn-primary" style="margin-top:7px" onclick="pushSingleKey('${encodeURIComponent(item.key)}', '${item.elId}', '${encodeURIComponent(item.category)}')">
+              Push Key (${item.key})
             </button>
           </div>
         `;
       }).join("");
     }
 
-    async function pushSingleKey(encodedKey, elId) {
+    function filterAutoKeys(val) {
+      renderAutoSyncedKeys(autoEntriesCache, val);
+    }
+
+    async function pushSingleKey(encodedKey, elId, encodedCategory) {
       persistCreds();
       const { id } = getCreds();
       const key = decodeURIComponent(encodedKey);
+      const category = decodeURIComponent(encodedCategory || keyCategoryMap[key] || "config");
       const el = document.getElementById(elId);
       if (!el) return;
       setBadge("Saving...", "warn");
       try {
         await nitradoFetch(`/services/${id}/gameservers/settings`, {
           method: "POST",
-          body: JSON.stringify({ category: "config", key, value: String(el.value) })
+          body: JSON.stringify({ category, key, value: String(el.value) })
         });
         latestConfigMap[key] = el.value;
         setBadge("Live", "ok");
-        showToast(`Pushed ${key}`, "ok");
+        showToast(`Pushed ${key} (${category})`, "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || `Failed to push ${key}`, "bad");
       }
     }
 
-    async function pushPasswordsOnly() {
+    async function pushSecurityOnly() {
       persistCreds();
       const { id } = getCreds();
       const srvPass = document.getElementById("ServerPassword").value;
       const admPass = document.getElementById("ServerAdminPassword").value;
-      setBadge("Saving Pass...", "warn");
+      const transferSecret = document.getElementById("ServerTransferSecret").value;
+      setBadge("Saving Sec...", "warn");
       try {
-        await nitradoFetch(`/services/${id}/gameservers/settings`, {
-          method: "POST",
-          body: JSON.stringify({ category: "config", key: "ServerPassword", value: String(srvPass) })
-        });
-        await nitradoFetch(`/services/${id}/gameservers/settings`, {
-          method: "POST",
-          body: JSON.stringify({ category: "config", key: "ServerAdminPassword", value: String(admPass) })
-        });
+        const updates = [
+          {
+            category: keyCategoryMap["ServerPassword"] || "GameUserSettings",
+            key: "ServerPassword",
+            value: String(srvPass)
+          },
+          {
+            category: keyCategoryMap["ServerAdminPassword"] || "GameUserSettings",
+            key: "ServerAdminPassword",
+            value: String(admPass)
+          },
+          {
+            category: keyCategoryMap["ServerTransferSecret"] || "GameUserSettings",
+            key: "ServerTransferSecret",
+            value: String(transferSecret)
+          }
+        ];
+        for (const u of updates) {
+          await nitradoFetch(`/services/${id}/gameservers/settings`, {
+            method: "POST",
+            body: JSON.stringify(u)
+          });
+          latestConfigMap[u.key] = u.value;
+        }
         setBadge("Live", "ok");
-        showToast("Passwords updated without touching other settings!", "ok");
+        showToast("Security settings pushed without touching other keys!", "ok");
       } catch (e) {
         setBadge("Error", "bad");
-        showToast(e.message || "Password update failed", "bad");
+        showToast(e.message || "Security update failed", "bad");
       }
     }
 
@@ -716,10 +1113,36 @@
         const serverObj = (gs && gs.data && gs.data.gameserver) || {};
         const queryObj = serverObj.query || {};
         const settingsObj = serverObj.settings || {};
-        const cfg = Object.assign({}, settingsObj.general || {}, settingsObj.config || {});
-        latestConfigMap = cfg;
 
-        const liveName = queryObj.server_name || cfg.server_name || cfg.SessionName || "Senpai's Dev Menu";
+        const merged = {};
+        const catMap = {};
+        const categoryOrder = ["general", "config", "GameUserSettings", "gameusersettings"];
+
+        categoryOrder.forEach(catName => {
+          const group = settingsObj[catName];
+          if (group && typeof group === "object" && !Array.isArray(group)) {
+            Object.entries(group).forEach(([k, v]) => {
+              merged[k] = v;
+              catMap[k] = catName;
+            });
+          }
+        });
+
+        Object.entries(settingsObj).forEach(([catName, group]) => {
+          if (!categoryOrder.includes(catName) && group && typeof group === "object" && !Array.isArray(group)) {
+            Object.entries(group).forEach(([k, v]) => {
+              if (!Object.prototype.hasOwnProperty.call(merged, k)) {
+                merged[k] = v;
+                catMap[k] = catName;
+              }
+            });
+          }
+        });
+
+        latestConfigMap = merged;
+        keyCategoryMap = catMap;
+
+        const liveName = queryObj.server_name || merged.server_name || merged.SessionName || "Senpai's Dev Menu";
         const curPlayers = queryObj.player_current ?? serverObj.slots ?? "--";
         const maxPlayers = queryObj.player_max ?? serverObj.slots ?? "--";
         const mapName = queryObj.map || "--";
@@ -734,17 +1157,10 @@
         document.getElementById("slotStatusBox").innerHTML =
           `<b>Live Slots:</b> ${curPlayers}/${maxPlayers} • <b>Map:</b> ${mapName}`;
 
-        if (cfg.ServerPassword !== undefined && cfg.ServerPassword !== null) {
-          document.getElementById("ServerPassword").value = String(cfg.ServerPassword);
-        }
-        if (cfg.ServerAdminPassword !== undefined && cfg.ServerAdminPassword !== null) {
-          document.getElementById("ServerAdminPassword").value = String(cfg.ServerAdminPassword);
-        }
-
-        const setVal = (key) => {
+        const setVal = (key, fallbackVal) => {
           const el = document.getElementById(key);
           if (!el) return;
-          const v = cfg[key];
+          const v = merged[key] !== undefined ? merged[key] : fallbackVal;
           if (v === undefined || v === null) return;
           if (el.type === "checkbox") {
             el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
@@ -754,25 +1170,39 @@
         };
 
         [
-          "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
-          "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
-          "DifficultyOffset", "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
-          "AllowThirdPersonPlayer", "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
-          "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
-          "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
-          "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
-          "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
-          "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
-        ].forEach(setVal);
+          "SessionName", "SessionDescription", "ServerMode", "MaxPlayers",
+          "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
+          "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale",
+          "DayTimeSpeedScale", "DifficultyOffset", "bDisableFriendlyFire",
+          "ServerCrosshair", "ShowMapPlayerLocation", "AllowThirdPersonPlayer",
+          "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
+          "PvPStructureDecay", "XPMultiplier", "HarvestAmountMultiplier",
+          "TamingSpeedMultiplier", "HarvestHealthMultiplier",
+          "PlayerCharacterFoodDrainMultiplier", "PlayerCharacterWaterDrainMultiplier",
+          "PlayerCharacterStaminaDrainMultiplier", "StructureResistanceMultiplier",
+          "PoopIntervalMultiplier", "ResourcesRespawnPeriodMultiplier",
+          "BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier",
+          "MatingIntervalMultiplier", "DinoWeightMult", "PlayerWeightMult",
+          "PlayerSpeedMult"
+        ].forEach(k => setVal(k));
 
-        if (!cfg.SessionName && liveName) {
+        if (!merged.SessionName && liveName) {
           document.getElementById("SessionName").value = liveName;
         }
-        if (!cfg.MaxPlayers && maxPlayers !== "--") {
+        if (!merged.MaxPlayers && maxPlayers !== "--") {
           document.getElementById("MaxPlayers").value = maxPlayers;
         }
 
-        renderAutoSyncedKeys(cfg);
+        autoEntriesCache = Object.entries(merged)
+          .sort((a, b) => a[0].localeCompare(b[0]))
+          .map(([key, value], idx) => ({
+            key,
+            value,
+            category: catMap[key] || "config",
+            elId: `auto_key_${idx}`
+          }));
+
+        renderAutoSyncedKeys(autoEntriesCache, document.getElementById("keyFilter").value);
 
         document.getElementById("rawApiDump").value = JSON.stringify({
           status,
@@ -782,7 +1212,7 @@
 
         await loadPlayers();
         setBadge("Live", "ok");
-        showToast("Synced all live settings with Nitrado!", "ok");
+        showToast(`Synced ${autoEntriesCache.length} live settings!`, "ok");
       } catch (e) {
         setBadge("Error", "bad");
         showToast(e.message || "Sync failed", "bad");
@@ -799,24 +1229,35 @@
         return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
       };
       const formKeys = [
-        "SessionName", "ServerMode", "MaxPlayers", "ServerPassword", "ServerAdminPassword",
-        "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
-        "DifficultyOffset", "bDisableFriendlyFire", "ServerCrosshair", "ShowMapPlayerLocation",
-        "AllowThirdPersonPlayer", "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
-        "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
-        "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
-        "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
-        "StructureResistanceMultiplier", "BabyMatureSpeedMultiplier",
-        "EggHatchSpeedMultiplier", "MatingIntervalMultiplier"
+        "SessionName", "SessionDescription", "ServerMode", "MaxPlayers",
+        "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
+        "MessageOfTheDay", "DayCycleSpeedScale", "NightTimeSpeedScale",
+        "DayTimeSpeedScale", "DifficultyOffset", "bDisableFriendlyFire",
+        "ServerCrosshair", "ShowMapPlayerLocation", "AllowThirdPersonPlayer",
+        "GlobalVoiceChat", "ShowFloatingDamageText", "AdminLogging",
+        "PvPStructureDecay", "XPMultiplier", "HarvestAmountMultiplier",
+        "TamingSpeedMultiplier", "HarvestHealthMultiplier",
+        "PlayerCharacterFoodDrainMultiplier", "PlayerCharacterWaterDrainMultiplier",
+        "PlayerCharacterStaminaDrainMultiplier", "StructureResistanceMultiplier",
+        "PoopIntervalMultiplier", "ResourcesRespawnPeriodMultiplier",
+        "BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier",
+        "MatingIntervalMultiplier", "DinoWeightMult", "PlayerWeightMult",
+        "PlayerSpeedMult"
       ];
       const allKeys = Array.from(new Set([...formKeys, ...Object.keys(latestConfigMap || {})]));
       try {
         for (const k of allKeys) {
-          const v = getVal(k);
+          let v = getVal(k);
+          if (v === undefined) {
+            const match = autoEntriesCache.find(item => item.key === k);
+            const autoEl = match ? document.getElementById(match.elId) : null;
+            if (autoEl) v = autoEl.value;
+          }
           if (v === undefined) continue;
+          const category = keyCategoryMap[k] || "config";
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
-            body: JSON.stringify({ category: "config", key: k, value: String(v) })
+            body: JSON.stringify({ category, key: k, value: String(v) })
           });
         }
         setBadge("Saved", "ok");
@@ -841,6 +1282,11 @@
       }
     }
 
+    async function wipeAllStructures() {
+      if (!confirm("WIPE ALL STRUCTURES? This can permanently delete structures across the server.")) return;
+      await runCmd("DestroyAll Structures");
+    }
+
     function sendBroadcast() {
       const m = document.getElementById("chatMsg").value.trim();
       if (!m) return;
@@ -854,6 +1300,68 @@
         showToast(`Server ${act} sent!`, "ok");
       } catch (e) {
         showToast(e.message || `Failed to ${act}`, "bad");
+      }
+    }
+
+    async function loadBackups() {
+      const { id } = getCreds();
+      const box = document.getElementById("backupsBox");
+      try {
+        const res = await nitradoFetch(`/services/${id}/gameservers/backups`);
+        const list = (res && res.data && res.data.backups) || [];
+        if (!list.length) {
+          box.innerHTML = "No backups returned by Nitrado API for this server.";
+          return;
+        }
+        box.innerHTML = list.map(b => {
+          const name = b.name || b.id || "Backup";
+          const date = b.date || b.created_at || "";
+          return `<div style="margin-bottom:6px"><b>${name}</b> ${date}<br><button type="button" class="btn-warn btn-sm" style="margin-top:4px" onclick="restoreBackup('${String(name).replace(/'/g, "")}')">Restore ${name}</button></div>`;
+        }).join("");
+      } catch (e) {
+        box.innerHTML = `Backups lookup: ${e.message}`;
+      }
+    }
+
+    async function restoreBackup(backupName) {
+      const { id } = getCreds();
+      if (!confirm(`Restore backup "${backupName}" on server ${id}?`)) return;
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/backups/${encodeURIComponent(backupName)}/restore`, {
+          method: "POST"
+        });
+        showToast(`Restore started for ${backupName}`, "ok");
+      } catch (e) {
+        showToast(e.message || "Backup restore failed", "bad");
+      }
+    }
+
+    async function loadTasks() {
+      const { id } = getCreds();
+      const box = document.getElementById("tasksBox");
+      try {
+        const res = await nitradoFetch(`/services/${id}/tasks`);
+        const tasks = (res && res.data && res.data.tasks) || [];
+        if (!tasks.length) {
+          box.innerHTML = "No automated tasks found for this service.";
+          return;
+        }
+        box.innerHTML = tasks.map(t =>
+          `<div>• <b>${t.action || t.type || "Task"}</b> — ${t.cron || t.schedule || JSON.stringify(t)}</div>`
+        ).join("");
+      } catch (e) {
+        box.innerHTML = `Tasks lookup: ${e.message}`;
+      }
+    }
+
+    async function reinstallServer() {
+      const { id } = getCreds();
+      if (!confirm(`DANGER: Reinstall server ${id}? This can wipe current server data.`)) return;
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/install_game`, { method: "POST" });
+        showToast("Server reinstall triggered!", "ok");
+      } catch (e) {
+        showToast(e.message || "Reinstall failed", "bad");
       }
     }
 
