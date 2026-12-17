@@ -285,8 +285,8 @@
             </select>
           </div>
           <div>
-            <label>Max Players / Slots (MaxPlayers)</label>
-            <input type="number" step="1" id="MaxPlayers" placeholder="32" />
+            <label>Max Players (MaxPlayers - Display Only)</label>
+            <input type="number" step="1" id="MaxPlayers" placeholder="6" />
           </div>
         </div>
 
@@ -404,10 +404,11 @@
       </div>
     </section>
 
-    <!-- 2. PLAYER, DINO & WORLD RATES -->
+    <!-- 2. SEPARATED SERVICE RATES, PLAYER STATS, DINO STATS & BREEDING -->
     <section id="tab-stats" class="tab">
       <div class="card">
-        <h2><span>2. Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
+        <h2><span>2A. Service / Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
+        <p class="hint">Global server rates separated cleanly from individual Player and Dino stat multipliers.</p>
         <div class="row">
           <div>
             <label>XP Multiplier</label>
@@ -458,10 +459,117 @@
             <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="1.0" />
           </div>
         </div>
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushServiceRatesOnly()">Push Service Rates Only (Safe)</button>
       </div>
 
       <div class="card">
-        <h2><span>Breeding & Dino Rates</span><span class="cat-tag">GameUserSettings / Gameini</span></h2>
+        <h2><span>2B. Player Stat Multipliers</span><span class="cat-tag">Gameini</span></h2>
+        <p class="hint">Per-level stat multipliers specifically for Players.</p>
+        <div class="row">
+          <div>
+            <label>Player Health (HP)</label>
+            <input type="number" step="any" id="PlayerHealthMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Player Stamina</label>
+            <input type="number" step="any" id="PlayerStaminaMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Torpidity</label>
+            <input type="number" step="any" id="PlayerTorpidityMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Player Oxygen</label>
+            <input type="number" step="any" id="PlayerOxygenMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Food</label>
+            <input type="number" step="any" id="PlayerFoodMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Player Water</label>
+            <input type="number" step="any" id="PlayerWaterMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Weight</label>
+            <input type="number" step="any" id="PlayerWeightMult" placeholder="10" />
+          </div>
+          <div>
+            <label>Player Melee Damage</label>
+            <input type="number" step="any" id="PlayerDamageMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Player Movement Speed</label>
+            <input type="number" step="any" id="PlayerSpeedMult" placeholder="1.5" />
+          </div>
+          <div>
+            <label>Player Fortitude</label>
+            <input type="number" step="any" id="PlayerFortitudeMult" placeholder="1.0" />
+          </div>
+        </div>
+        <label>Player Crafting Skill</label>
+        <input type="number" step="any" id="PlayerCraftingMult" placeholder="1.0" />
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushPlayerStatsOnly()">Push Player Stats Only (Safe)</button>
+      </div>
+
+      <div class="card">
+        <h2><span>2C. Tamed Dino Stat Multipliers</span><span class="cat-tag">Gameini</span></h2>
+        <p class="hint">Per-level stat multipliers specifically for Tamed Dinos.</p>
+        <div class="row">
+          <div>
+            <label>Dino Health (HP)</label>
+            <input type="number" step="any" id="DinoHealthMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Dino Stamina</label>
+            <input type="number" step="any" id="DinoStaminaMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Dino Torpidity</label>
+            <input type="number" step="any" id="DinoTorpidityMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Dino Oxygen</label>
+            <input type="number" step="any" id="DinoOxygenMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Dino Food</label>
+            <input type="number" step="any" id="DinoFoodMult" placeholder="1.0" />
+          </div>
+          <div>
+            <label>Dino Water</label>
+            <input type="number" step="any" id="DinoWaterMult" placeholder="1.0" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Dino Weight</label>
+            <input type="number" step="any" id="DinoWeightMult" placeholder="10" />
+          </div>
+          <div>
+            <label>Dino Melee Damage</label>
+            <input type="number" step="any" id="DinoDamageMult" placeholder="1.0" />
+          </div>
+        </div>
+        <label>Dino Movement Speed</label>
+        <input type="number" step="any" id="DinoSpeedMult" placeholder="1.0" />
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushDinoStatsOnly()">Push Dino Stats Only (Safe)</button>
+      </div>
+
+      <div class="card">
+        <h2><span>2D. Breeding & Supply Rates</span><span class="cat-tag">GameUserSettings / Gameini</span></h2>
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
@@ -482,27 +590,9 @@
             <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="20" />
           </div>
         </div>
-        <div class="row">
-          <div>
-            <label>Tamed Dino Weight Mult</label>
-            <input type="number" step="any" id="DinoWeightMult" placeholder="10" />
-          </div>
-          <div>
-            <label>Player Weight Mult</label>
-            <input type="number" step="any" id="PlayerWeightMult" placeholder="10" />
-          </div>
-        </div>
-        <div class="row">
-          <div>
-            <label>Player Speed Mult</label>
-            <input type="number" step="any" id="PlayerSpeedMult" placeholder="1.5" />
-          </div>
-          <div>
-            <label>Tek Supply Drop Weight</label>
-            <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="1.0" />
-          </div>
-        </div>
-        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushRatesOnly()">Push Rates Only (Safe)</button>
+        <label>Tek Supply Drop Weight</label>
+        <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="1.0" />
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushBreedingOnly()">Push Breeding Rates Only (Safe)</button>
       </div>
     </section>
 
@@ -697,15 +787,28 @@
       "DayCycleSpeedScale", "NightTimeSpeedScale", "DayTimeSpeedScale",
       "DifficultyOffset"
     ];
-    const RATE_KEYS = [
+    const SERVICE_RATE_KEYS = [
       "XPMultiplier", "HarvestAmountMultiplier", "TamingSpeedMultiplier",
       "HarvestHealthMultiplier", "PlayerCharacterFoodDrainMultiplier",
       "PlayerCharacterWaterDrainMultiplier", "PlayerCharacterStaminaDrainMultiplier",
       "StructureResistanceMultiplier", "PoopIntervalMultiplier",
-      "ResourcesRespawnPeriodMultiplier", "BabyMatureSpeedMultiplier",
-      "EggHatchSpeedMultiplier", "MatingIntervalMultiplier",
-      "BabyImprintingSpeedScale", "DinoWeightMult", "PlayerWeightMult",
-      "PlayerSpeedMult", "TekSupplyDropWeightMultiplier"
+      "ResourcesRespawnPeriodMultiplier"
+    ];
+    const PLAYER_STAT_KEYS = [
+      "PlayerHealthMult", "PlayerStaminaMult", "PlayerTorpidityMult",
+      "PlayerOxygenMult", "PlayerFoodMult", "PlayerWaterMult",
+      "PlayerWeightMult", "PlayerDamageMult", "PlayerSpeedMult",
+      "PlayerFortitudeMult", "PlayerCraftingMult"
+    ];
+    const DINO_STAT_KEYS = [
+      "DinoHealthMult", "DinoStaminaMult", "DinoTorpidityMult",
+      "DinoOxygenMult", "DinoFoodMult", "DinoWaterMult",
+      "DinoWeightMult", "DinoDamageMult", "DinoSpeedMult"
+    ];
+    const BREEDING_KEYS = [
+      "BabyMatureSpeedMultiplier", "EggHatchSpeedMultiplier",
+      "MatingIntervalMultiplier", "BabyImprintingSpeedScale",
+      "TekSupplyDropWeightMultiplier"
     ];
 
     let latestConfigMap = {};
@@ -938,7 +1041,10 @@
     function pushSessionOnly() { pushKeyList(SESSION_KEYS, "Session & time settings", "GameUserSettings"); }
     function pushSecurityOnly() { pushKeyList(["ServerPassword", "ServerAdminPassword", "ServerTransferSecret"], "Security settings", "GameUserSettings"); }
     function pushTogglesOnly() { pushKeyList(TOGGLE_KEYS, "Toggles", "GameUserSettings"); }
-    function pushRatesOnly() { pushKeyList(RATE_KEYS, "Rates", "GameUserSettings"); }
+    function pushServiceRatesOnly() { pushKeyList(SERVICE_RATE_KEYS, "Service rates", "GameUserSettings"); }
+    function pushPlayerStatsOnly() { pushKeyList(PLAYER_STAT_KEYS, "Player stat multipliers", "Gameini"); }
+    function pushDinoStatsOnly() { pushKeyList(DINO_STAT_KEYS, "Dino stat multipliers", "Gameini"); }
+    function pushBreedingOnly() { pushKeyList(BREEDING_KEYS, "Breeding rates", "GameUserSettings"); }
 
     function ensureSelectOption(selectEl, valStr) {
       if (!selectEl || selectEl.tagName !== "SELECT") return;
@@ -1014,7 +1120,10 @@
           }
         };
 
-        [...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret", ...TOGGLE_KEYS, ...RATE_KEYS].forEach(setVal);
+        [
+          ...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
+          ...TOGGLE_KEYS, ...SERVICE_RATE_KEYS, ...PLAYER_STAT_KEYS, ...DINO_STAT_KEYS, ...BREEDING_KEYS
+        ].forEach(setVal);
 
         TOGGLE_KEYS.forEach(k => {
           const badgeEl = document.getElementById("st_" + k);
@@ -1056,7 +1165,10 @@
         if (!el) return undefined;
         return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
       };
-      const formKeys = [...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret", ...TOGGLE_KEYS, ...RATE_KEYS];
+      const formKeys = [
+        ...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
+        ...TOGGLE_KEYS, ...SERVICE_RATE_KEYS, ...PLAYER_STAT_KEYS, ...DINO_STAT_KEYS, ...BREEDING_KEYS
+      ];
       const allKeys = Array.from(new Set([...formKeys, ...Object.keys(latestConfigMap || {})]));
       try {
         for (const k of allKeys) {
