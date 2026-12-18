@@ -1079,16 +1079,30 @@
       }
     }
 
+    function parseNumberValue(raw) {
+      if (raw === undefined || raw === null) return "";
+      if (typeof raw === "number") return Number.isFinite(raw) ? String(raw) : "";
+      if (typeof raw === "object") {
+        if ("value" in raw) return parseNumberValue(raw.value);
+        return "";
+      }
+      const cleaned = String(raw).trim().replace(/['"]/g, "").replace(",", ".");
+      if (!cleaned) return "";
+      if (/^[+-]?\d+(\.\d+)?$/.test(cleaned)) return cleaned;
+      const m = cleaned.match(/[+-]?\d+(?:\.\d+)?/);
+      return m ? m[0] : "";
+    }
+
     function findConfigMatch(candidates) {
       for (const cand of candidates) {
         if (Object.prototype.hasOwnProperty.call(latestConfigMap, cand)) {
           const v = latestConfigMap[cand];
-          if (v !== undefined && v !== null && String(v) !== "") return { key: cand, value: v };
+          if (v !== undefined && v !== null && String(v).trim() !== "") return { key: cand, value: v };
         }
         const low = cand.toLowerCase();
         if (Object.prototype.hasOwnProperty.call(lowerConfigMap, low)) {
           const v = lowerConfigMap[low];
-          if (v !== undefined && v !== null && String(v) !== "") return { key: low, value: v };
+          if (v !== undefined && v !== null && String(v).trim() !== "") return { key: low, value: v };
         }
       }
       return null;
@@ -1109,7 +1123,7 @@
         const canonical = `PerLevelStatsMultiplier_${prefix}[${def.idx}]`;
         const match = findConfigMatch([canonical, ...def.aliases]);
         if (match) {
-          el.value = String(match.value);
+          el.value = parseNumberValue(match.value) || String(match.value);
           if (subEl) subEl.textContent = `${match.key} • live API`;
         } else {
           const backup = snapStatsSection?.[def.elId];
@@ -1274,16 +1288,34 @@
           const el = document.getElementById(key);
           if (!el) return;
           const match = findConfigMatch(KEY_ALIASES[key] || [key]);
+          let usedBackup = false;
           if (match) {
-            if (el.type === "checkbox") el.checked = String(match.value).toLowerCase() === "true" || match.value === "1" || match.value === true;
-            else if (el.type === "number") el.value = String(match.value).trim().replace(/['"]/g, "").replace(",", ".");
-            else el.value = String(match.value);
+            if (el.type === "checkbox") {
+              el.checked = String(match.value).toLowerCase() === "true" || match.value === "1" || match.value === true;
+            } else if (el.type === "number") {
+              const parsed = parseNumberValue(match.value);
+              if (parsed !== "") {
+                el.value = parsed;
+              } else if (snapForm[key] !== undefined && snapForm[key] !== "") {
+                el.value = String(snapForm[key]);
+                usedBackup = true;
+              } else {
+                el.value = "";
+              }
+            } else {
+              el.value = String(match.value);
+            }
           } else if (snapForm[key] !== undefined && snapForm[key] !== "") {
             if (el.type === "checkbox") el.checked = !!snapForm[key];
             else el.value = String(snapForm[key]);
+            usedBackup = true;
           }
           const sub = document.getElementById("sk_" + key);
-          if (sub) sub.textContent = match ? `${match.key} • live API` : (snapForm[key] ? `${key} • from local backup` : `${key} • absent in API payload`);
+          if (sub) {
+            if (match && !usedBackup) sub.textContent = `${match.key} • live API`;
+            else if (usedBackup || snapForm[key]) sub.textContent = `${key} • from local backup`;
+            else sub.textContent = `${key} • absent in API payload`;
+          }
         });
 
         syncStatDefs("Player", PLAYER_STAT_DEFS, snap?.stats?.player || {});
