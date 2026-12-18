@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Sen Staff Menu" />
+  <meta name="apple-mobile-web-app-title" content="scen dev menu" />
   <meta name="theme-color" content="#06050b" />
-  <title>Sen Staff Menu</title>
+  <title>scen dev menu</title>
   <style>
     :root {
       --bg: #06050b;
@@ -250,9 +250,9 @@
     <div class="hdr-inner">
       <div class="hdr-top">
         <div class="brand">
-          <div class="logo">SEN</div>
+          <div class="logo">SCEN</div>
           <div class="brand-text">
-            <div class="title" id="hdrTitle">Sen Staff Menu</div>
+            <div class="title" id="hdrTitle">scen dev menu</div>
             <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/-- • Local Cache Ready</div>
           </div>
         </div>
@@ -270,7 +270,7 @@
     <!-- 1. SERVER INFO & RULES -->
     <section id="tab-basic" class="tab active">
       <div class="sync-banner">
-        <b>Sen Staff Sync:</b> Pulls live Nitrado settings first, preserves any custom typed values (no locked dropdowns), and auto-saves a per-server backup snapshot for offline fallback.
+        <b>scen dev menu Sync:</b> Pulls live Nitrado settings first, parses nested/INI strings, preserves custom typed values, and fills missing API keys from your local backup when available.
       </div>
 
       <div class="card">
@@ -448,50 +448,60 @@
           <div>
             <label>XP Multiplier</label>
             <input type="number" step="any" id="XPMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_XPMultiplier">XPMultiplier</div>
           </div>
           <div>
             <label>Harvest Amount</label>
             <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_HarvestAmountMultiplier">HarvestAmountMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Taming Speed</label>
             <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_TamingSpeedMultiplier">TamingSpeedMultiplier</div>
           </div>
           <div>
             <label>Harvest Health (Lag Fix)</label>
             <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_HarvestHealthMultiplier">HarvestHealthMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Food Drain</label>
             <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_PlayerCharacterFoodDrainMultiplier">PlayerCharacterFoodDrainMultiplier</div>
           </div>
           <div>
             <label>Player Water Drain</label>
             <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_PlayerCharacterWaterDrainMultiplier">PlayerCharacterWaterDrainMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Stamina Drain</label>
             <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_PlayerCharacterStaminaDrainMultiplier">PlayerCharacterStaminaDrainMultiplier</div>
           </div>
           <div>
             <label>Structure Resistance</label>
             <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_StructureResistanceMultiplier">StructureResistanceMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Poop Interval Multiplier</label>
             <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_PoopIntervalMultiplier">PoopIntervalMultiplier</div>
           </div>
           <div>
             <label>Resource Respawn Period</label>
             <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_ResourcesRespawnPeriodMultiplier">ResourcesRespawnPeriodMultiplier</div>
           </div>
         </div>
         <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushServiceRatesOnly()">Push Service Rates Only (Safe)</button>
@@ -759,6 +769,7 @@
     ];
 
     let latestConfigMap = {};
+    let lowerConfigMap = {};
     let keyCategoryMap = {};
     let autoEntriesCache = [];
     let activeCategoryFilter = "ALL";
@@ -863,6 +874,14 @@
       return json || text;
     }
 
+    function loadSnapshotObject() {
+      const { id } = getCreds();
+      try {
+        const raw = localStorage.getItem(`sen_snapshot_${id}`);
+        return raw ? JSON.parse(raw) : null;
+      } catch { return null; }
+    }
+
     function saveSnapshotManual() {
       const { id } = getCreds();
       const formValues = {};
@@ -889,33 +908,27 @@
     }
 
     function restoreSnapshotToForm() {
-      const { id } = getCreds();
-      try {
-        const raw = localStorage.getItem(`sen_snapshot_${id}`);
-        if (!raw) return showToast("No local backup saved for this server yet.", "bad");
-        const snap = JSON.parse(raw);
-        Object.entries(snap.formValues || {}).forEach(([k, v]) => {
-          const el = document.getElementById(k);
-          if (!el) return;
-          if (el.type === "checkbox") el.checked = !!v;
-          else if (v !== "") el.value = v;
-        });
-        Object.entries(snap.stats?.player || {}).forEach(([elId, obj]) => {
-          const en = document.getElementById("en_" + elId);
-          const inp = document.getElementById(elId);
-          if (en) en.checked = !!obj.enabled;
-          if (inp && obj.value !== "") inp.value = obj.value;
-        });
-        Object.entries(snap.stats?.dino || {}).forEach(([elId, obj]) => {
-          const en = document.getElementById("en_" + elId);
-          const inp = document.getElementById(elId);
-          if (en) en.checked = !!obj.enabled;
-          if (inp && obj.value !== "") inp.value = obj.value;
-        });
-        showToast("Restored local backup snapshot!");
-      } catch {
-        showToast("Failed to read local backup.", "bad");
-      }
+      const snap = loadSnapshotObject();
+      if (!snap) return showToast("No local backup saved for this server yet.", "bad");
+      Object.entries(snap.formValues || {}).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (!el) return;
+        if (el.type === "checkbox") el.checked = !!v;
+        else if (v !== "") el.value = v;
+      });
+      Object.entries(snap.stats?.player || {}).forEach(([elId, obj]) => {
+        const en = document.getElementById("en_" + elId);
+        const inp = document.getElementById(elId);
+        if (en) en.checked = !!obj.enabled;
+        if (inp && obj.value !== "") inp.value = obj.value;
+      });
+      Object.entries(snap.stats?.dino || {}).forEach(([elId, obj]) => {
+        const en = document.getElementById("en_" + elId);
+        const inp = document.getElementById(elId);
+        if (en) en.checked = !!obj.enabled;
+        if (inp && obj.value !== "") inp.value = obj.value;
+      });
+      showToast("Restored local backup snapshot!");
     }
 
     function saveCredsAndSync() { persistCreds(); syncAll(); }
@@ -994,6 +1007,8 @@
           body: JSON.stringify({ category, key, value: String(el.value) })
         });
         latestConfigMap[key] = el.value;
+        lowerConfigMap[key.toLowerCase()] = el.value;
+        saveSnapshotManual();
         setBadge("Live", "ok");
         showToast(`Pushed ${key} (${category})`);
       } catch (e) {
@@ -1012,12 +1027,13 @@
           if (!el) continue;
           if (el.type !== "checkbox" && el.value === "") continue;
           const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
-          const category = keyCategoryMap[k] || defaultCat;
+          const category = keyCategoryMap[k] || keyCategoryMap[k.toLowerCase()] || defaultCat;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
             body: JSON.stringify({ category, key: k, value: String(v) })
           });
           latestConfigMap[k] = v;
+          lowerConfigMap[k.toLowerCase()] = v;
         }
         saveSnapshotManual();
         setBadge("Live", "ok");
@@ -1028,32 +1044,47 @@
       }
     }
 
-    function resolveStatKey(prefix, def) {
-      const canonical = `PerLevelStatsMultiplier_${prefix}[${def.idx}]`;
-      const foundAlias = def.aliases.find(k => Object.prototype.hasOwnProperty.call(latestConfigMap, k));
-      return foundAlias || canonical;
+    function findConfigMatch(candidates) {
+      for (const cand of candidates) {
+        if (Object.prototype.hasOwnProperty.call(latestConfigMap, cand)) {
+          const v = latestConfigMap[cand];
+          if (v !== undefined && v !== null && String(v) !== "") return { key: cand, value: v };
+        }
+        const low = cand.toLowerCase();
+        if (Object.prototype.hasOwnProperty.call(lowerConfigMap, low)) {
+          const v = lowerConfigMap[low];
+          if (v !== undefined && v !== null && String(v) !== "") return { key: low, value: v };
+        }
+      }
+      return null;
     }
 
-    function syncStatDefs(prefix, defs, merged, catMap) {
+    function resolveStatKey(prefix, def) {
+      const canonical = `PerLevelStatsMultiplier_${prefix}[${def.idx}]`;
+      const found = findConfigMatch([canonical, ...def.aliases]);
+      return found ? found.key : canonical;
+    }
+
+    function syncStatDefs(prefix, defs, snapStatsSection) {
       defs.forEach(def => {
         const el = document.getElementById(def.elId);
         const subEl = document.getElementById("sk_" + def.elId);
+        const enEl = document.getElementById("en_" + def.elId);
         if (!el) return;
         const canonical = `PerLevelStatsMultiplier_${prefix}[${def.idx}]`;
-        let matchedKey = null;
-        let matchedVal = undefined;
-        for (const candidate of [canonical, ...def.aliases]) {
-          if (Object.prototype.hasOwnProperty.call(merged, candidate) && merged[candidate] !== undefined && merged[candidate] !== null && merged[candidate] !== "") {
-            matchedKey = candidate;
-            matchedVal = merged[candidate];
-            break;
+        const match = findConfigMatch([canonical, ...def.aliases]);
+        if (match) {
+          el.value = String(match.value);
+          if (subEl) subEl.textContent = `${match.key} • live API`;
+        } else {
+          const backup = snapStatsSection?.[def.elId];
+          if (backup && backup.value !== "") {
+            el.value = String(backup.value);
+            if (enEl) enEl.checked = !!backup.enabled;
+            if (subEl) subEl.textContent = `${canonical} • from local backup`;
+          } else if (subEl) {
+            subEl.textContent = `${canonical} • absent in API payload`;
           }
-        }
-        if (matchedKey !== null) {
-          el.value = String(matchedVal);
-          if (subEl) subEl.textContent = `${matchedKey} (${catMap[matchedKey] || "synced"})`;
-        } else if (subEl) {
-          subEl.textContent = `${canonical} • not in API`;
         }
       });
     }
@@ -1069,12 +1100,13 @@
           const el = document.getElementById(def.elId);
           if (!en?.checked || !el || el.value === "") continue;
           const key = resolveStatKey(prefix, def);
-          const category = keyCategoryMap[key] || defaultCat;
+          const category = keyCategoryMap[key] || keyCategoryMap[key.toLowerCase()] || defaultCat;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
             body: JSON.stringify({ category, key, value: String(el.value) })
           });
           latestConfigMap[key] = el.value;
+          lowerConfigMap[key.toLowerCase()] = el.value;
           pushedCount++;
         }
         saveSnapshotManual();
@@ -1094,6 +1126,68 @@
     function pushDinoStatsOnly() { pushStatDefs("DinoTamed", DINO_STAT_DEFS, "Dino stat multipliers", "Gameini"); }
     function pushBreedingOnly() { pushKeyList(BREEDING_KEYS, "Breeding rates", "GameUserSettings"); }
 
+    function parseIniLinesInto(text, catName, merged, lowerMerged, catMap, entries) {
+      if (typeof text !== "string" || !text.includes("=")) return;
+      text.split(/\r?\n/).forEach(line => {
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith(";") || trimmed.startsWith("[")) return;
+        const eq = trimmed.indexOf("=");
+        if (eq <= 0) return;
+        const k = trimmed.slice(0, eq).trim();
+        const v = trimmed.slice(eq + 1).trim();
+        merged[k] = v;
+        lowerMerged[k.toLowerCase()] = v;
+        catMap[k] = catName;
+        catMap[k.toLowerCase()] = catName;
+        entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
+      });
+    }
+
+    function collectDeep(catName, node, prefix, merged, lowerMerged, catMap, entries) {
+      if (node === null || node === undefined) return;
+      if (typeof node === "string") {
+        if (prefix) {
+          merged[prefix] = node;
+          lowerMerged[prefix.toLowerCase()] = node;
+          catMap[prefix] = catName;
+          catMap[prefix.toLowerCase()] = catName;
+          entries.push({ key: prefix, value: node, category: catName, elId: `auto_key_${entries.length}` });
+        }
+        parseIniLinesInto(node, catName, merged, lowerMerged, catMap, entries);
+        return;
+      }
+      if (typeof node !== "object") {
+        if (prefix) {
+          merged[prefix] = node;
+          lowerMerged[prefix.toLowerCase()] = node;
+          catMap[prefix] = catName;
+          catMap[prefix.toLowerCase()] = catName;
+          entries.push({ key: prefix, value: node, category: catName, elId: `auto_key_${entries.length}` });
+        }
+        return;
+      }
+      if (Array.isArray(node)) {
+        node.forEach((item, idx) => {
+          const nextKey = prefix ? `${prefix}[${idx}]` : `[${idx}]`;
+          collectDeep(catName, item, nextKey, merged, lowerMerged, catMap, entries);
+        });
+        return;
+      }
+      Object.entries(node).forEach(([k, v]) => {
+        const nextKey = prefix ? `${prefix}.${k}` : k;
+        if (v !== null && typeof v === "object") {
+          collectDeep(catName, v, nextKey, merged, lowerMerged, catMap, entries);
+        } else {
+          merged[k] = v;
+          lowerMerged[k.toLowerCase()] = v;
+          catMap[k] = catName;
+          catMap[k.toLowerCase()] = catName;
+          entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
+          if (typeof v === "string") parseIniLinesInto(v, catName, merged, lowerMerged, catMap, entries);
+        }
+      });
+    }
+
     async function syncAll() {
       persistCreds();
       const { id } = getCreds();
@@ -1105,26 +1199,26 @@
         const settingsObj = serverObj.settings || {};
 
         const merged = {};
+        const lowerMerged = {};
         const catMap = {};
         const entries = [];
         const categoryOrder = ["general", "config", "GameUserSettings", "gameusersettings", "Gameini", "gameini"];
 
-        const collectCategory = (catName, group) => {
-          if (!group || typeof group !== "object" || Array.isArray(group)) return;
-          Object.entries(group).forEach(([k, v]) => {
-            merged[k] = v;
-            catMap[k] = catName;
-            entries.push({ key: k, value: v, category: catName, elId: `auto_key_${entries.length}` });
-          });
-        };
-
-        categoryOrder.forEach(catName => { if (settingsObj[catName]) collectCategory(catName, settingsObj[catName]); });
-        Object.entries(settingsObj).forEach(([catName, group]) => { if (!categoryOrder.includes(catName)) collectCategory(catName, group); });
+        categoryOrder.forEach(catName => {
+          if (settingsObj[catName]) collectDeep(catName, settingsObj[catName], "", merged, lowerMerged, catMap, entries);
+        });
+        Object.entries(settingsObj).forEach(([catName, group]) => {
+          if (!categoryOrder.includes(catName)) collectDeep(catName, group, "", merged, lowerMerged, catMap, entries);
+        });
 
         latestConfigMap = merged;
+        lowerConfigMap = lowerMerged;
         keyCategoryMap = catMap;
 
-        const liveName = queryObj.server_name || merged.server_name || merged.SessionName || "Sen Staff Menu";
+        const snap = loadSnapshotObject();
+        const snapForm = snap?.formValues || {};
+
+        const liveName = queryObj.server_name || merged.server_name || merged.SessionName || "scen dev menu";
         const curPlayers = queryObj.player_current ?? serverObj.slots ?? "--";
         const maxPlayers = queryObj.player_max ?? serverObj.slots ?? "--";
         const mapName = queryObj.map || "--";
@@ -1144,18 +1238,26 @@
         ].forEach(key => {
           const el = document.getElementById(key);
           if (!el) return;
-          const v = merged[key];
-          if (v === undefined || v === null) return;
-          if (el.type === "checkbox") el.checked = String(v).toLowerCase() === "true" || v === "1" || v === true;
-          else el.value = String(v);
+          const match = findConfigMatch([key]);
+          if (match) {
+            if (el.type === "checkbox") el.checked = String(match.value).toLowerCase() === "true" || match.value === "1" || match.value === true;
+            else el.value = String(match.value);
+          } else if (snapForm[key] !== undefined && snapForm[key] !== "") {
+            if (el.type === "checkbox") el.checked = !!snapForm[key];
+            else el.value = String(snapForm[key]);
+          }
+          const sub = document.getElementById("sk_" + key);
+          if (sub) sub.textContent = match ? `${key} • live API` : (snapForm[key] ? `${key} • from local backup` : `${key} • absent in API payload`);
         });
 
-        syncStatDefs("Player", PLAYER_STAT_DEFS, merged, catMap);
-        syncStatDefs("DinoTamed", DINO_STAT_DEFS, merged, catMap);
+        syncStatDefs("Player", PLAYER_STAT_DEFS, snap?.stats?.player || {});
+        syncStatDefs("DinoTamed", DINO_STAT_DEFS, snap?.stats?.dino || {});
 
         TOGGLE_KEYS.forEach(k => {
           const badgeEl = document.getElementById("st_" + k);
-          if (badgeEl) badgeEl.textContent = Object.prototype.hasOwnProperty.call(merged, k) ? `${k} • ${catMap[k]}` : `${k} • not in API`;
+          if (!badgeEl) return;
+          const m = findConfigMatch([k]);
+          badgeEl.textContent = m ? `${k} • ${catMap[m.key] || "API"}` : `${k} • absent in API payload`;
         });
 
         if (!merged.SessionName && liveName) document.getElementById("SessionName").value = liveName;
@@ -1193,7 +1295,7 @@
           const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
-            body: JSON.stringify({ category: keyCategoryMap[k] || "GameUserSettings", key: k, value: String(v) })
+            body: JSON.stringify({ category: keyCategoryMap[k] || keyCategoryMap[k.toLowerCase()] || "GameUserSettings", key: k, value: String(v) })
           });
         }
         for (const def of PLAYER_STAT_DEFS) {
