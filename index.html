@@ -122,19 +122,23 @@
     }
 
     label { display: block; font-size: 11.5px; color: var(--muted); margin: 10px 0 5px; font-weight: 700; }
-    input[type="text"], input[type="password"], input[type="number"], textarea {
+    input[type="text"], input[type="password"], input[type="number"], select, textarea {
       width: 100%; background: rgba(6, 4, 13, 0.94); color: var(--text);
       border: 1px solid rgba(155, 92, 255, 0.28); border-radius: var(--radius-sm);
       padding: 10.5px 12px; font-size: 14px; outline: none;
     }
     textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; min-height: 130px; }
-    input:focus, textarea:focus { border-color: var(--teal-bright); box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.15); }
+    input:focus, select:focus, textarea:focus { border-color: var(--teal-bright); box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.15); }
+
+    .select-custom-wrap { display: flex; flex-direction: column; gap: 6px; }
+    .select-custom-wrap input.custom-override { display: none; }
+    .select-custom-wrap.is-custom input.custom-override { display: block; }
 
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
     .field-save-row { display: flex; align-items: stretch; gap: 6px; }
-    .field-save-row > input, .field-save-row > textarea { flex: 1; min-width: 0; }
+    .field-save-row > input, .field-save-row > textarea, .field-save-row > .select-custom-wrap { flex: 1; min-width: 0; }
     .btn-key-save {
       width: auto !important;
       flex-shrink: 0;
@@ -307,46 +311,55 @@
 
         <div class="row">
           <div>
-            <label>Server Mode / Rules (Custom Text)</label>
+            <label>Server Mode / Rules</label>
             <div class="field-save-row">
-              <input type="text" id="ServerRules" list="rulesSuggestions" placeholder="PvX_Clock, PvP, PvE..." />
+              <div class="select-custom-wrap" id="wrap_ServerRules">
+                <select id="ServerRules_select" onchange="onSelectChange('ServerRules')">
+                  <option value="PvP">PvP</option>
+                  <option value="PvX_Clock">PvX_Clock</option>
+                  <option value="PvX">PvX</option>
+                  <option value="PvE">PvE</option>
+                  <option value="__custom__">Custom...</option>
+                </select>
+                <input type="text" id="ServerRules" class="custom-override" placeholder="Enter custom rules" />
+              </div>
               <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerRules', 'GameUserSettings')">Save</button>
             </div>
-            <datalist id="rulesSuggestions">
-              <option value="PvX_Clock"></option>
-              <option value="PvX"></option>
-              <option value="PvP"></option>
-              <option value="PvE"></option>
-            </datalist>
           </div>
           <div>
-            <label>Survival Mode Override (Custom Text)</label>
+            <label>Survival Mode Override</label>
             <div class="field-save-row">
-              <input type="text" id="SurviveModeOverride" list="modeSuggestions" placeholder="Casual, Survivor, Hardcore..." />
+              <div class="select-custom-wrap" id="wrap_SurviveModeOverride">
+                <select id="SurviveModeOverride_select" onchange="onSelectChange('SurviveModeOverride')">
+                  <option value="Survivor">Survivor</option>
+                  <option value="Casual">Casual</option>
+                  <option value="Hardcore">Hardcore</option>
+                  <option value="__custom__">Custom...</option>
+                </select>
+                <input type="text" id="SurviveModeOverride" class="custom-override" placeholder="Enter custom mode" />
+              </div>
               <button type="button" class="btn-key-save" onclick="pushOneFormKey('SurviveModeOverride', 'GameUserSettings')">Save</button>
             </div>
-            <datalist id="modeSuggestions">
-              <option value="Casual"></option>
-              <option value="Survivor"></option>
-              <option value="Hardcore"></option>
-            </datalist>
           </div>
         </div>
 
         <div class="row">
           <div>
-            <label>Server Region (Custom Text)</label>
+            <label>Server Region</label>
             <div class="field-save-row">
-              <input type="text" id="ServerRegion" list="regionSuggestions" placeholder="NA, EU, AS, ANZ, SA..." />
+              <div class="select-custom-wrap" id="wrap_ServerRegion">
+                <select id="ServerRegion_select" onchange="onSelectChange('ServerRegion')">
+                  <option value="NA">NA</option>
+                  <option value="EU">EU</option>
+                  <option value="AS">AS</option>
+                  <option value="ANZ">ANZ</option>
+                  <option value="SA">SA</option>
+                  <option value="__custom__">Custom...</option>
+                </select>
+                <input type="text" id="ServerRegion" class="custom-override" placeholder="Enter custom region" />
+              </div>
               <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerRegion', 'GameUserSettings')">Save</button>
             </div>
-            <datalist id="regionSuggestions">
-              <option value="NA"></option>
-              <option value="EU"></option>
-              <option value="AS"></option>
-              <option value="ANZ"></option>
-              <option value="SA"></option>
-            </datalist>
           </div>
           <div>
             <label>Server URL / Discord Link</label>
@@ -809,6 +822,7 @@
 
   <script>
     const DEFAULT_PROXY = "https://senpaiproxy.ayaanasif2788.workers.dev/?url=";
+    const SELECT_FIELDS = ["ServerRules", "SurviveModeOverride", "ServerRegion"];
     const DEFAULT_KITS = [
       {
         name: "5x Artifact Tek Kit",
@@ -916,6 +930,54 @@
     let keyCategoryMap = {};
     let autoEntriesCache = [];
     let activeCategoryFilter = "ALL";
+
+    function onSelectChange(key) {
+      const sel = document.getElementById(key + "_select");
+      const inp = document.getElementById(key);
+      const wrap = document.getElementById("wrap_" + key);
+      if (!sel || !inp || !wrap) return;
+      if (sel.value === "__custom__") {
+        wrap.classList.add("is-custom");
+        inp.focus();
+      } else {
+        wrap.classList.remove("is-custom");
+        inp.value = sel.value;
+      }
+    }
+
+    function setSelectFieldValue(key, rawValue) {
+      const sel = document.getElementById(key + "_select");
+      const inp = document.getElementById(key);
+      const wrap = document.getElementById("wrap_" + key);
+      if (!sel || !inp || !wrap) return;
+      const val = String(rawValue ?? "").trim();
+      inp.value = val;
+      if (!val) {
+        wrap.classList.remove("is-custom");
+        sel.selectedIndex = 0;
+        return;
+      }
+      const hasOption = Array.from(sel.options).some(opt => opt.value !== "__custom__" && opt.value === val);
+      if (hasOption) {
+        sel.value = val;
+        wrap.classList.remove("is-custom");
+      } else {
+        sel.value = "__custom__";
+        wrap.classList.add("is-custom");
+      }
+    }
+
+    function getFieldValue(key) {
+      if (SELECT_FIELDS.includes(key)) {
+        const sel = document.getElementById(key + "_select");
+        const inp = document.getElementById(key);
+        if (sel && sel.value === "__custom__") return (inp?.value || "").trim();
+        return (sel?.value || inp?.value || "").trim();
+      }
+      const el = document.getElementById(key);
+      if (!el) return "";
+      return el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value.trim();
+    }
 
     function renderStatCards(containerId, prefix, defs) {
       const box = document.getElementById(containerId);
@@ -1035,6 +1097,10 @@
         ...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
         ...SERVICE_RATE_KEYS, ...BREEDING_KEYS
       ].forEach(k => {
+        if (SELECT_FIELDS.includes(k)) {
+          formValues[k] = getFieldValue(k);
+          return;
+        }
         const el = document.getElementById(k);
         if (el) formValues[k] = el.value;
       });
@@ -1057,6 +1123,10 @@
       const snap = loadSnapshotObject();
       if (!snap) return showToast("No local backup saved for this server yet.", "bad");
       Object.entries(snap.formValues || {}).forEach(([k, v]) => {
+        if (SELECT_FIELDS.includes(k)) {
+          if (v !== "") setSelectFieldValue(k, v);
+          return;
+        }
         const el = document.getElementById(k);
         if (!el) return;
         if (el.type === "checkbox") el.checked = !!v;
@@ -1164,14 +1234,14 @@
     }
 
     async function pushOneFormKey(k, defaultCat = "GameUserSettings") {
+      const v = getFieldValue(k);
       const el = document.getElementById(k);
-      if (!el) return;
-      if (el.type !== "checkbox" && el.value.trim() === "") {
+      if (!SELECT_FIELDS.includes(k) && !el) return;
+      if (el && el.type !== "checkbox" && v === "") {
         return showToast(`Enter a value for ${k} first.`, "bad");
       }
       persistCreds();
       const { id } = getCreds();
-      const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value.trim();
       const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
       const targetKey = resolvedMatch ? resolvedMatch.key : k;
       const category = keyCategoryMap[targetKey] || keyCategoryMap[targetKey.toLowerCase()] || defaultCat;
@@ -1233,9 +1303,9 @@
       try {
         for (const k of keys) {
           const el = document.getElementById(k);
-          if (!el) continue;
-          if (el.type !== "checkbox" && el.value === "") continue;
-          const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+          if (!SELECT_FIELDS.includes(k) && !el) continue;
+          const v = getFieldValue(k);
+          if (el && el.type !== "checkbox" && v === "") continue;
           const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
           const targetKey = resolvedMatch ? resolvedMatch.key : k;
           const category = keyCategoryMap[targetKey] || keyCategoryMap[targetKey.toLowerCase()] || defaultCat;
@@ -1306,9 +1376,9 @@
           if (backup && backup.value !== "") {
             el.value = String(backup.value);
             if (enEl) enEl.checked = !!backup.enabled;
-            if (subEl) subEl.textContent = `${canonical} • from local backup`;
+            if (subEl) subEl.textContent = `${canonical} • local cache (tap Save to sync)`;
           } else if (subEl) {
-            subEl.textContent = `${canonical} • absent in API payload`;
+            subEl.textContent = `${canonical} • not in API response`;
           }
         }
       });
@@ -1461,10 +1531,18 @@
           ...SESSION_KEYS, "ServerPassword", "ServerAdminPassword", "ServerTransferSecret",
           ...TOGGLE_KEYS, ...SERVICE_RATE_KEYS, ...BREEDING_KEYS
         ].forEach(key => {
-          const el = document.getElementById(key);
-          if (!el) return;
           const match = findConfigMatch(KEY_ALIASES[key] || [key]);
           let usedBackup = false;
+          if (SELECT_FIELDS.includes(key)) {
+            if (match) setSelectFieldValue(key, match.value);
+            else if (snapForm[key] !== undefined && snapForm[key] !== "") {
+              setSelectFieldValue(key, snapForm[key]);
+              usedBackup = true;
+            }
+            return;
+          }
+          const el = document.getElementById(key);
+          if (!el) return;
           if (match) {
             if (el.type === "checkbox") {
               el.checked = String(match.value).toLowerCase() === "true" || match.value === "1" || match.value === true;
@@ -1489,8 +1567,8 @@
           const sub = document.getElementById("sk_" + key);
           if (sub) {
             if (match && !usedBackup) sub.textContent = `${match.key} • live API`;
-            else if (usedBackup || (snapForm[key] !== undefined && snapForm[key] !== "")) sub.textContent = `${key} • from local backup`;
-            else sub.textContent = `${key} • absent in API payload`;
+            else if (usedBackup || (snapForm[key] !== undefined && snapForm[key] !== "")) sub.textContent = `${key} • local cache`;
+            else sub.textContent = `${key} • not in API response`;
           }
         });
 
@@ -1501,7 +1579,7 @@
           const badgeEl = document.getElementById("st_" + k);
           if (!badgeEl) return;
           const m = findConfigMatch([k]);
-          badgeEl.textContent = m ? `${k} • ${catMap[m.key] || "API"}` : `${k} • absent in API payload`;
+          badgeEl.textContent = m ? `${k} • ${catMap[m.key] || "API"}` : `${k} • not in API response`;
         });
 
         if (!merged.SessionName && liveName) document.getElementById("SessionName").value = liveName;
@@ -1534,9 +1612,9 @@
       try {
         for (const k of formKeys) {
           const el = document.getElementById(k);
-          if (!el) continue;
-          if (el.type !== "checkbox" && el.value === "") continue;
-          const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+          if (!SELECT_FIELDS.includes(k) && !el) continue;
+          const v = getFieldValue(k);
+          if (el && el.type !== "checkbox" && v === "") continue;
           const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
           const targetKey = resolvedMatch ? resolvedMatch.key : k;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
