@@ -765,7 +765,7 @@
       ],
       HarvestHealthMultiplier: [
         "HarvestHealthMultiplier", "harvest_health_multiplier",
-        "HarvestHealth"
+        "HarvestHealth", "ResourcesHarvestHealthMultiplier"
       ],
       PlayerCharacterStaminaDrainMultiplier: [
         "PlayerCharacterStaminaDrainMultiplier",
@@ -1313,7 +1313,7 @@
           const sub = document.getElementById("sk_" + key);
           if (sub) {
             if (match && !usedBackup) sub.textContent = `${match.key} • live API`;
-            else if (usedBackup || snapForm[key]) sub.textContent = `${key} • from local backup`;
+            else if (usedBackup || (snapForm[key] !== undefined && snapForm[key] !== "")) sub.textContent = `${key} • from local backup`;
             else sub.textContent = `${key} • absent in API payload`;
           }
         });
