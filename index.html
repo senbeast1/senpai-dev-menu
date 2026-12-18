@@ -525,20 +525,24 @@
           <div>
             <label>Baby Mature Speed</label>
             <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_BabyMatureSpeedMultiplier">BabyMatureSpeedMultiplier</div>
           </div>
           <div>
             <label>Egg Hatch Speed</label>
             <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_EggHatchSpeedMultiplier">EggHatchSpeedMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Mating Interval</label>
             <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_MatingIntervalMultiplier">MatingIntervalMultiplier</div>
           </div>
           <div>
             <label>Baby Imprinting Speed</label>
             <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="Type value" />
+            <div class="stat-key-sub" id="sk_BabyImprintingSpeedScale">BabyImprintingSpeedScale</div>
           </div>
         </div>
         <label>Tek Supply Drop Weight</label>
@@ -735,6 +739,41 @@
       "MatingIntervalMultiplier", "BabyImprintingSpeedScale",
       "TekSupplyDropWeightMultiplier"
     ];
+    const KEY_ALIASES = {
+      BabyMatureSpeedMultiplier: [
+        "BabyMatureSpeedMultiplier", "baby_mature_speed_multiplier",
+        "MatureSpeedMultiplier", "BabyMatureSpeed"
+      ],
+      MatingIntervalMultiplier: [
+        "MatingIntervalMultiplier", "mating_interval_multiplier",
+        "MatingInterval", "MatingSpeedMultiplier"
+      ],
+      EggHatchSpeedMultiplier: [
+        "EggHatchSpeedMultiplier", "egg_hatch_speed_multiplier",
+        "EggHatchSpeed", "HatchSpeedMultiplier", "EggHatchMultiplier"
+      ],
+      BabyImprintingSpeedScale: [
+        "BabyImprintingSpeedScale", "baby_imprinting_speed_scale",
+        "BabyCuddleIntervalMultiplier", "ImprintSpeedMultiplier"
+      ],
+      TamingSpeedMultiplier: [
+        "TamingSpeedMultiplier", "taming_speed_multiplier", "TamingSpeed"
+      ],
+      HarvestAmountMultiplier: [
+        "HarvestAmountMultiplier", "harvest_amount_multiplier",
+        "HarvestAmount", "HarvestMultiplier", "ResourcesHarvestAmountMultiplier"
+      ],
+      HarvestHealthMultiplier: [
+        "HarvestHealthMultiplier", "harvest_health_multiplier",
+        "HarvestHealth"
+      ],
+      PlayerCharacterStaminaDrainMultiplier: [
+        "PlayerCharacterStaminaDrainMultiplier",
+        "player_character_stamina_drain_multiplier",
+        "PlayerStaminaDrainMultiplier", "StaminaDrainMultiplier",
+        "PlayerCharacterStaminaDrain"
+      ]
+    };
 
     const PLAYER_STAT_DEFS = [
       { elId: "stat_p_0", idx: 0, label: "Health", aliases: ["PlayerHealthMult", "PerLevelStatsMultiplier_Player[0]"] },
@@ -1021,13 +1060,15 @@
           if (!el) continue;
           if (el.type !== "checkbox" && el.value === "") continue;
           const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
-          const category = keyCategoryMap[k] || keyCategoryMap[k.toLowerCase()] || defaultCat;
+          const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
+          const targetKey = resolvedMatch ? resolvedMatch.key : k;
+          const category = keyCategoryMap[targetKey] || keyCategoryMap[targetKey.toLowerCase()] || defaultCat;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
-            body: JSON.stringify({ category, key: k, value: String(v) })
+            body: JSON.stringify({ category, key: targetKey, value: String(v) })
           });
-          latestConfigMap[k] = v;
-          lowerConfigMap[k.toLowerCase()] = v;
+          latestConfigMap[targetKey] = v;
+          lowerConfigMap[targetKey.toLowerCase()] = v;
         }
         saveSnapshotManual();
         setBadge("Live", "ok");
@@ -1232,16 +1273,17 @@
         ].forEach(key => {
           const el = document.getElementById(key);
           if (!el) return;
-          const match = findConfigMatch([key]);
+          const match = findConfigMatch(KEY_ALIASES[key] || [key]);
           if (match) {
             if (el.type === "checkbox") el.checked = String(match.value).toLowerCase() === "true" || match.value === "1" || match.value === true;
+            else if (el.type === "number") el.value = String(match.value).trim().replace(/['"]/g, "").replace(",", ".");
             else el.value = String(match.value);
           } else if (snapForm[key] !== undefined && snapForm[key] !== "") {
             if (el.type === "checkbox") el.checked = !!snapForm[key];
             else el.value = String(snapForm[key]);
           }
           const sub = document.getElementById("sk_" + key);
-          if (sub) sub.textContent = match ? `${key} • live API` : (snapForm[key] ? `${key} • from local backup` : `${key} • absent in API payload`);
+          if (sub) sub.textContent = match ? `${match.key} • live API` : (snapForm[key] ? `${key} • from local backup` : `${key} • absent in API payload`);
         });
 
         syncStatDefs("Player", PLAYER_STAT_DEFS, snap?.stats?.player || {});
@@ -1287,9 +1329,11 @@
           if (!el) continue;
           if (el.type !== "checkbox" && el.value === "") continue;
           const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value;
+          const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
+          const targetKey = resolvedMatch ? resolvedMatch.key : k;
           await nitradoFetch(`/services/${id}/gameservers/settings`, {
             method: "POST",
-            body: JSON.stringify({ category: keyCategoryMap[k] || keyCategoryMap[k.toLowerCase()] || "GameUserSettings", key: k, value: String(v) })
+            body: JSON.stringify({ category: keyCategoryMap[targetKey] || keyCategoryMap[targetKey.toLowerCase()] || "GameUserSettings", key: targetKey, value: String(v) })
           });
         }
         for (const def of PLAYER_STAT_DEFS) {
