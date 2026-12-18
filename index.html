@@ -133,6 +133,22 @@
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
+    .field-save-row { display: flex; align-items: stretch; gap: 6px; }
+    .field-save-row > input, .field-save-row > textarea { flex: 1; min-width: 0; }
+    .btn-key-save {
+      width: auto !important;
+      flex-shrink: 0;
+      padding: 0 11px !important;
+      font-size: 11px !important;
+      font-weight: 800;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #5eead4;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .btn-key-save:active { background: rgba(20, 184, 166, 0.32); }
+
     button {
       width: 100%; border: 1px solid rgba(155, 92, 255, 0.34); background: var(--card-elev); color: var(--text);
       border-radius: var(--radius-sm); padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
@@ -167,6 +183,7 @@
     }
     .toggle-item:last-child { border-bottom: none; }
     .toggle-meta { display: flex; flex-direction: column; min-width: 0; }
+    .toggle-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .toggle-sub { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--teal); flex-shrink: 0; }
 
@@ -269,7 +286,7 @@
   <main>
     <section id="tab-basic" class="tab active">
       <div class="sync-banner">
-        <b>Sen’s Admin console:</b> Auto-syncs live Nitrado settings on load when a token is saved, parses nested objects &amp; INI lines, allows free-form custom typing on all fields, and keeps a per-server local backup snapshot.
+        <b>Sen’s Admin console:</b> Every setting has its own <b>Save</b> button so you can push one key safely without changing anything else.
       </div>
 
       <div class="card">
@@ -277,15 +294,24 @@
         <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> (or add your token in <b>Token</b>) to load live server name, slot count, map, IP/Port, and status.</div>
 
         <label>Server Name (SessionName)</label>
-        <input type="text" id="SessionName" placeholder="Type server name" />
+        <div class="field-save-row">
+          <input type="text" id="SessionName" placeholder="Type server name" />
+          <button type="button" class="btn-key-save" onclick="pushOneFormKey('SessionName', 'GameUserSettings')">Save</button>
+        </div>
 
         <label>Session Description (SessionDescription)</label>
-        <textarea id="SessionDescription" style="min-height:64px" placeholder="Type server description / wipe notes"></textarea>
+        <div class="field-save-row">
+          <textarea id="SessionDescription" style="min-height:64px" placeholder="Type server description / wipe notes"></textarea>
+          <button type="button" class="btn-key-save" onclick="pushOneFormKey('SessionDescription', 'GameUserSettings')">Save</button>
+        </div>
 
         <div class="row">
           <div>
             <label>Server Mode / Rules (Custom Text)</label>
-            <input type="text" id="ServerRules" list="rulesSuggestions" placeholder="PvX_Clock, PvP, PvE..." />
+            <div class="field-save-row">
+              <input type="text" id="ServerRules" list="rulesSuggestions" placeholder="PvX_Clock, PvP, PvE..." />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerRules', 'GameUserSettings')">Save</button>
+            </div>
             <datalist id="rulesSuggestions">
               <option value="PvX_Clock"></option>
               <option value="PvX"></option>
@@ -295,7 +321,10 @@
           </div>
           <div>
             <label>Survival Mode Override (Custom Text)</label>
-            <input type="text" id="SurviveModeOverride" list="modeSuggestions" placeholder="Casual, Survivor, Hardcore..." />
+            <div class="field-save-row">
+              <input type="text" id="SurviveModeOverride" list="modeSuggestions" placeholder="Casual, Survivor, Hardcore..." />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('SurviveModeOverride', 'GameUserSettings')">Save</button>
+            </div>
             <datalist id="modeSuggestions">
               <option value="Casual"></option>
               <option value="Survivor"></option>
@@ -307,7 +336,10 @@
         <div class="row">
           <div>
             <label>Server Region (Custom Text)</label>
-            <input type="text" id="ServerRegion" list="regionSuggestions" placeholder="NA, EU, AS, ANZ, SA..." />
+            <div class="field-save-row">
+              <input type="text" id="ServerRegion" list="regionSuggestions" placeholder="NA, EU, AS, ANZ, SA..." />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerRegion', 'GameUserSettings')">Save</button>
+            </div>
             <datalist id="regionSuggestions">
               <option value="NA"></option>
               <option value="EU"></option>
@@ -318,48 +350,72 @@
           </div>
           <div>
             <label>Server URL / Discord Link</label>
-            <input type="text" id="ServerURL" placeholder="Optional invite / URL" />
+            <div class="field-save-row">
+              <input type="text" id="ServerURL" placeholder="Optional invite / URL" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerURL', 'GameUserSettings')">Save</button>
+            </div>
           </div>
         </div>
 
         <div class="row">
           <div>
             <label>Max Players (Display Only)</label>
-            <input type="number" step="1" id="MaxPlayers" placeholder="Type slot display" />
+            <div class="field-save-row">
+              <input type="number" step="1" id="MaxPlayers" placeholder="Type slot display" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('MaxPlayers', 'GameUserSettings')">Save</button>
+            </div>
           </div>
           <div>
             <label>Restart Countdown (Seconds)</label>
-            <input type="number" step="1" id="restart-countdown-seconds" placeholder="Type seconds" />
+            <div class="field-save-row">
+              <input type="number" step="1" id="restart-countdown-seconds" placeholder="Type seconds" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('restart-countdown-seconds', 'GameUserSettings')">Save</button>
+            </div>
           </div>
         </div>
 
         <label>MOTD / Welcome Message (MessageOfTheDay)</label>
-        <textarea id="MessageOfTheDay" style="min-height:64px" placeholder="Optional welcome message"></textarea>
+        <div class="field-save-row">
+          <textarea id="MessageOfTheDay" style="min-height:64px" placeholder="Optional welcome message"></textarea>
+          <button type="button" class="btn-key-save" onclick="pushOneFormKey('MessageOfTheDay', 'GameUserSettings')">Save</button>
+        </div>
 
         <div class="row">
           <div>
             <label>Day Cycle Speed Scale</label>
-            <input type="number" step="any" id="DayCycleSpeedScale" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="DayCycleSpeedScale" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('DayCycleSpeedScale', 'GameUserSettings')">Save</button>
+            </div>
           </div>
           <div>
             <label>Night Time Speed Scale</label>
-            <input type="number" step="any" id="NightTimeSpeedScale" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="NightTimeSpeedScale" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('NightTimeSpeedScale', 'GameUserSettings')">Save</button>
+            </div>
           </div>
         </div>
 
         <div class="row">
           <div>
             <label>Day Time Speed Scale</label>
-            <input type="number" step="any" id="DayTimeSpeedScale" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="DayTimeSpeedScale" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('DayTimeSpeedScale', 'GameUserSettings')">Save</button>
+            </div>
           </div>
           <div>
             <label>Difficulty Offset</label>
-            <input type="number" step="any" id="DifficultyOffset" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="DifficultyOffset" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('DifficultyOffset', 'GameUserSettings')">Save</button>
+            </div>
           </div>
         </div>
 
         <div class="row" style="margin-top:11px">
-          <button type="button" class="btn-warn btn-sm" onclick="pushSessionOnly()">Push Session &amp; Time (Safe)</button>
+          <button type="button" class="btn-warn btn-sm" onclick="pushSessionOnly()">Push All Session &amp; Time</button>
           <button type="button" class="btn-ok btn-sm" onclick="restoreSnapshotToForm()">Load Local Backup</button>
         </div>
       </div>
@@ -369,65 +425,74 @@
         <div class="row">
           <div>
             <label>Server Password</label>
-            <input type="text" id="ServerPassword" placeholder="Optional" />
+            <div class="field-save-row">
+              <input type="text" id="ServerPassword" placeholder="Optional" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerPassword', 'GameUserSettings')">Save</button>
+            </div>
           </div>
           <div>
             <label>Admin Password</label>
-            <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
+            <div class="field-save-row">
+              <input type="text" id="ServerAdminPassword" placeholder="Admin Pass" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerAdminPassword', 'GameUserSettings')">Save</button>
+            </div>
           </div>
         </div>
         <label>Server Transfer Secret</label>
-        <input type="text" id="ServerTransferSecret" placeholder="Cluster transfer secret" />
-        <button type="button" class="btn-warn btn-sm" style="margin-top:11px" onclick="pushSecurityOnly()">Push Security Only (Safe)</button>
+        <div class="field-save-row">
+          <input type="text" id="ServerTransferSecret" placeholder="Cluster transfer secret" />
+          <button type="button" class="btn-key-save" onclick="pushOneFormKey('ServerTransferSecret', 'GameUserSettings')">Save</button>
+        </div>
+        <button type="button" class="btn-warn btn-sm" style="margin-top:11px" onclick="pushSecurityOnly()">Push All Security</button>
       </div>
 
       <div class="card">
         <h2><span>Server Rules &amp; Toggles</span><span class="cat-tag">ON / OFF</span></h2>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Disable Friendly Fire</span><span class="toggle-sub" id="st_bDisableFriendlyFire">bDisableFriendlyFire</span></div>
-          <input type="checkbox" id="bDisableFriendlyFire" />
+          <div class="toggle-controls"><input type="checkbox" id="bDisableFriendlyFire" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('bDisableFriendlyFire', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Allow Crosshair</span><span class="toggle-sub" id="st_ServerCrosshair">ServerCrosshair</span></div>
-          <input type="checkbox" id="ServerCrosshair" />
+          <div class="toggle-controls"><input type="checkbox" id="ServerCrosshair" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('ServerCrosshair', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Show Map Player Location</span><span class="toggle-sub" id="st_ShowMapPlayerLocation">ShowMapPlayerLocation</span></div>
-          <input type="checkbox" id="ShowMapPlayerLocation" />
+          <div class="toggle-controls"><input type="checkbox" id="ShowMapPlayerLocation" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('ShowMapPlayerLocation', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Allow Third Person</span><span class="toggle-sub" id="st_AllowThirdPersonPlayer">AllowThirdPersonPlayer</span></div>
-          <input type="checkbox" id="AllowThirdPersonPlayer" />
+          <div class="toggle-controls"><input type="checkbox" id="AllowThirdPersonPlayer" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('AllowThirdPersonPlayer', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Global Voice Chat</span><span class="toggle-sub" id="st_GlobalVoiceChat">GlobalVoiceChat</span></div>
-          <input type="checkbox" id="GlobalVoiceChat" />
+          <div class="toggle-controls"><input type="checkbox" id="GlobalVoiceChat" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('GlobalVoiceChat', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Floating Damage Text</span><span class="toggle-sub" id="st_ShowFloatingDamageText">ShowFloatingDamageText</span></div>
-          <input type="checkbox" id="ShowFloatingDamageText" />
+          <div class="toggle-controls"><input type="checkbox" id="ShowFloatingDamageText" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('ShowFloatingDamageText', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Admin Logging</span><span class="toggle-sub" id="st_AdminLogging">AdminLogging</span></div>
-          <input type="checkbox" id="AdminLogging" />
+          <div class="toggle-controls"><input type="checkbox" id="AdminLogging" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('AdminLogging', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>PvP Structure Decay</span><span class="toggle-sub" id="st_PvPStructureDecay">PvPStructureDecay</span></div>
-          <input type="checkbox" id="PvPStructureDecay" />
+          <div class="toggle-controls"><input type="checkbox" id="PvPStructureDecay" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('PvPStructureDecay', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Prevent Weather</span><span class="toggle-sub" id="st_ServerPreventWeather">ServerPreventWeather</span></div>
-          <input type="checkbox" id="ServerPreventWeather" />
+          <div class="toggle-controls"><input type="checkbox" id="ServerPreventWeather" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('ServerPreventWeather', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Prevent Auto Dino Unclaim</span><span class="toggle-sub" id="st_ServerPreventAutoDinoUnclaim">ServerPreventAutoDinoUnclaim</span></div>
-          <input type="checkbox" id="ServerPreventAutoDinoUnclaim" />
+          <div class="toggle-controls"><input type="checkbox" id="ServerPreventAutoDinoUnclaim" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('ServerPreventAutoDinoUnclaim', 'GameUserSettings')">Save</button></div>
         </div>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Buff Only Store</span><span class="toggle-sub" id="st_bBuffOnlyStore">bBuffOnlyStore</span></div>
-          <input type="checkbox" id="bBuffOnlyStore" />
+          <div class="toggle-controls"><input type="checkbox" id="bBuffOnlyStore" /><button type="button" class="btn-key-save" style="padding:5px 9px !important" onclick="pushOneFormKey('bBuffOnlyStore', 'GameUserSettings')">Save</button></div>
         </div>
-        <button type="button" class="btn-warn btn-sm" style="margin-top:12px" onclick="pushTogglesOnly()">Push Toggles Only (Safe)</button>
+        <button type="button" class="btn-warn btn-sm" style="margin-top:12px" onclick="pushTogglesOnly()">Push All Toggles</button>
       </div>
 
       <div class="card">
@@ -441,82 +506,112 @@
     <section id="tab-stats" class="tab">
       <div class="card">
         <h2><span>2A. Service / Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
-        <p class="hint">Kept separate from Player &amp; Dino per-level stats. Type any value freely.</p>
+        <p class="hint">Tap <b>Save</b> next to any single rate to push only that key.</p>
         <div class="row">
           <div>
             <label>XP Multiplier</label>
-            <input type="number" step="any" id="XPMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="XPMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('XPMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_XPMultiplier">XPMultiplier</div>
           </div>
           <div>
             <label>Harvest Amount</label>
-            <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="HarvestAmountMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('HarvestAmountMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_HarvestAmountMultiplier">HarvestAmountMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Taming Speed</label>
-            <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="TamingSpeedMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('TamingSpeedMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_TamingSpeedMultiplier">TamingSpeedMultiplier</div>
           </div>
           <div>
             <label>Harvest Health (Lag Fix)</label>
-            <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="HarvestHealthMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('HarvestHealthMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_HarvestHealthMultiplier">HarvestHealthMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Food Drain</label>
-            <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="PlayerCharacterFoodDrainMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('PlayerCharacterFoodDrainMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_PlayerCharacterFoodDrainMultiplier">PlayerCharacterFoodDrainMultiplier</div>
           </div>
           <div>
             <label>Player Water Drain</label>
-            <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="PlayerCharacterWaterDrainMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('PlayerCharacterWaterDrainMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_PlayerCharacterWaterDrainMultiplier">PlayerCharacterWaterDrainMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Player Stamina Drain</label>
-            <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="PlayerCharacterStaminaDrainMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('PlayerCharacterStaminaDrainMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_PlayerCharacterStaminaDrainMultiplier">PlayerCharacterStaminaDrainMultiplier</div>
           </div>
           <div>
             <label>Structure Resistance</label>
-            <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="StructureResistanceMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('StructureResistanceMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_StructureResistanceMultiplier">StructureResistanceMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Poop Interval Multiplier</label>
-            <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="PoopIntervalMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('PoopIntervalMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_PoopIntervalMultiplier">PoopIntervalMultiplier</div>
           </div>
           <div>
             <label>Resource Respawn Period</label>
-            <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="ResourcesRespawnPeriodMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('ResourcesRespawnPeriodMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_ResourcesRespawnPeriodMultiplier">ResourcesRespawnPeriodMultiplier</div>
           </div>
         </div>
-        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushServiceRatesOnly()">Push Service Rates Only (Safe)</button>
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushServiceRatesOnly()">Push All Service Rates</button>
       </div>
 
       <div class="card">
-        <h2><span>2B. Player Per-Level Stats</span><span class="cat-tag purple">ON/OFF + Value</span></h2>
-        <p class="hint">Toggle <b>ON/OFF</b> per stat and type any exact multiplier. Checked stats are pushed to Nitrado.</p>
+        <h2><span>2B. Player Per-Level Stats</span><span class="cat-tag purple">Individual Save</span></h2>
+        <p class="hint">Tap <b>Save</b> next to any stat to push just that one stat, or use the bottom button for all checked stats.</p>
         <div id="playerStatsContainer"></div>
-        <button class="btn-warn btn-sm" style="margin-top:10px" onclick="pushPlayerStatsOnly()">Push Enabled Player Stats (Safe)</button>
+        <button class="btn-warn btn-sm" style="margin-top:10px" onclick="pushPlayerStatsOnly()">Push All Enabled Player Stats</button>
       </div>
 
       <div class="card">
-        <h2><span>2C. Tamed Dino Per-Level Stats</span><span class="cat-tag purple">ON/OFF + Value</span></h2>
-        <p class="hint">Toggle <b>ON/OFF</b> per dino stat and type any exact multiplier.</p>
+        <h2><span>2C. Tamed Dino Per-Level Stats</span><span class="cat-tag purple">Individual Save</span></h2>
+        <p class="hint">Tap <b>Save</b> next to any dino stat to push just that one stat.</p>
         <div id="dinoStatsContainer"></div>
-        <button class="btn-warn btn-sm" style="margin-top:10px" onclick="pushDinoStatsOnly()">Push Enabled Dino Stats (Safe)</button>
+        <button class="btn-warn btn-sm" style="margin-top:10px" onclick="pushDinoStatsOnly()">Push All Enabled Dino Stats</button>
       </div>
 
       <div class="card">
@@ -524,30 +619,45 @@
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
-            <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="BabyMatureSpeedMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('BabyMatureSpeedMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_BabyMatureSpeedMultiplier">BabyMatureSpeedMultiplier</div>
           </div>
           <div>
             <label>Egg Hatch Speed</label>
-            <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="EggHatchSpeedMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('EggHatchSpeedMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_EggHatchSpeedMultiplier">EggHatchSpeedMultiplier</div>
           </div>
         </div>
         <div class="row">
           <div>
             <label>Mating Interval</label>
-            <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="MatingIntervalMultiplier" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('MatingIntervalMultiplier', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_MatingIntervalMultiplier">MatingIntervalMultiplier</div>
           </div>
           <div>
             <label>Baby Imprinting Speed</label>
-            <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="Type value" />
+            <div class="field-save-row">
+              <input type="number" step="any" id="BabyImprintingSpeedScale" placeholder="Type value" />
+              <button type="button" class="btn-key-save" onclick="pushOneFormKey('BabyImprintingSpeedScale', 'GameUserSettings')">Save</button>
+            </div>
             <div class="stat-key-sub" id="sk_BabyImprintingSpeedScale">BabyImprintingSpeedScale</div>
           </div>
         </div>
         <label>Tek Supply Drop Weight</label>
-        <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="Type value" />
-        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushBreedingOnly()">Push Breeding Rates Only (Safe)</button>
+        <div class="field-save-row">
+          <input type="number" step="any" id="TekSupplyDropWeightMultiplier" placeholder="Type value" />
+          <button type="button" class="btn-key-save" onclick="pushOneFormKey('TekSupplyDropWeightMultiplier', 'GameUserSettings')">Save</button>
+        </div>
+        <button class="btn-warn btn-sm" style="margin-top:12px" onclick="pushBreedingOnly()">Push All Breeding Rates</button>
       </div>
     </section>
 
@@ -818,7 +928,10 @@
               <span>ON</span>
             </label>
           </div>
-          <input type="number" step="any" id="${d.elId}" placeholder="Type ${prefix} ${d.label} multiplier" />
+          <div class="field-save-row">
+            <input type="number" step="any" id="${d.elId}" placeholder="Type ${prefix} ${d.label} multiplier" />
+            <button type="button" class="btn-key-save" onclick="pushOneStat('${prefix}', ${d.idx})">Save</button>
+          </div>
           <div class="stat-key-sub" id="sk_${d.elId}">PerLevelStatsMultiplier_${prefix}[${d.idx}]</div>
         </div>
       `).join("");
@@ -1018,7 +1131,7 @@
               </div>
               ${inputHtml}
               <button type="button" class="btn-sm btn-primary" style="margin-top:7px" onclick="pushSingleKey('${encodeURIComponent(item.key)}', '${item.elId}', '${encodeURIComponent(item.category)}')">
-                Push Key (${item.key})
+                Save Key (${item.key})
               </button>
             </div>
           `;
@@ -1043,10 +1156,73 @@
         lowerConfigMap[key.toLowerCase()] = el.value;
         saveSnapshotManual();
         setBadge("Live", "ok");
-        showToast(`Pushed ${key} (${category})`);
+        showToast(`Saved ${key} (${category})`);
       } catch (e) {
         setBadge("Error", "bad");
-        showToast(e.message || `Failed to push ${key}`, "bad");
+        showToast(e.message || `Failed to save ${key}`, "bad");
+      }
+    }
+
+    async function pushOneFormKey(k, defaultCat = "GameUserSettings") {
+      const el = document.getElementById(k);
+      if (!el) return;
+      if (el.type !== "checkbox" && el.value.trim() === "") {
+        return showToast(`Enter a value for ${k} first.`, "bad");
+      }
+      persistCreds();
+      const { id } = getCreds();
+      const v = el.type === "checkbox" ? (el.checked ? "true" : "false") : el.value.trim();
+      const resolvedMatch = findConfigMatch(KEY_ALIASES[k] || [k]);
+      const targetKey = resolvedMatch ? resolvedMatch.key : k;
+      const category = keyCategoryMap[targetKey] || keyCategoryMap[targetKey.toLowerCase()] || defaultCat;
+      setBadge("Saving...", "warn");
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/settings`, {
+          method: "POST",
+          body: JSON.stringify({ category, key: targetKey, value: String(v) })
+        });
+        latestConfigMap[targetKey] = v;
+        lowerConfigMap[targetKey.toLowerCase()] = v;
+        const sub = document.getElementById("sk_" + k);
+        if (sub) sub.textContent = `${targetKey} • saved`;
+        saveSnapshotManual();
+        setBadge("Live", "ok");
+        showToast(`Saved ${targetKey} = ${v}`);
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || `Failed to save ${targetKey}`, "bad");
+      }
+    }
+
+    async function pushOneStat(prefix, idx) {
+      const defs = prefix === "Player" ? PLAYER_STAT_DEFS : DINO_STAT_DEFS;
+      const def = defs.find(d => d.idx === idx);
+      if (!def) return;
+      const el = document.getElementById(def.elId);
+      if (!el || el.value.trim() === "") {
+        return showToast(`Enter a value for ${prefix} ${def.label} first.`, "bad");
+      }
+      persistCreds();
+      const { id } = getCreds();
+      const key = resolveStatKey(prefix, def);
+      const category = keyCategoryMap[key] || keyCategoryMap[key.toLowerCase()] || "Gameini";
+      const v = el.value.trim();
+      setBadge("Saving...", "warn");
+      try {
+        await nitradoFetch(`/services/${id}/gameservers/settings`, {
+          method: "POST",
+          body: JSON.stringify({ category, key, value: String(v) })
+        });
+        latestConfigMap[key] = v;
+        lowerConfigMap[key.toLowerCase()] = v;
+        const sub = document.getElementById("sk_" + def.elId);
+        if (sub) sub.textContent = `${key} • saved`;
+        saveSnapshotManual();
+        setBadge("Live", "ok");
+        showToast(`Saved ${prefix} ${def.label} = ${v}`);
+      } catch (e) {
+        setBadge("Error", "bad");
+        showToast(e.message || `Failed to save ${key}`, "bad");
       }
     }
 
