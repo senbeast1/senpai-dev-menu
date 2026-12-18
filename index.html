@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="scen dev menu" />
+  <meta name="apple-mobile-web-app-title" content="Sen’s Admin console" />
   <meta name="theme-color" content="#06050b" />
-  <title>scen dev menu</title>
+  <title>Sen’s Admin console</title>
   <style>
     :root {
       --bg: #06050b;
@@ -61,7 +61,7 @@
     .logo {
       width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
       background: linear-gradient(135deg, var(--teal-bright), var(--purple-deep));
-      display: grid; place-items: center; font-weight: 900; font-size: 16px; color: #050509;
+      display: grid; place-items: center; font-weight: 900; font-size: 13px; letter-spacing: 0.02em; color: #050509;
       box-shadow: 0 0 22px rgba(45, 212, 191, 0.28), 0 6px 18px rgba(109, 40, 217, 0.35);
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
@@ -107,7 +107,7 @@
       background: rgba(155, 92, 255, 0.16); border-color: var(--border-purple); color: #d8b4fe;
     }
     .hint { font-size: 12px; color: var(--muted); margin: 0 0 11px 0; line-height: 1.45; }
-    .stat-key-sub { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 3px; }
+    .stat-key-sub { font-size: 10.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-top: 3px; word-break: break-all; }
 
     .live-box {
       background: rgba(6, 5, 12, 0.88); border: 1px solid rgba(155, 92, 255, 0.25);
@@ -250,10 +250,10 @@
     <div class="hdr-inner">
       <div class="hdr-top">
         <div class="brand">
-          <div class="logo">SCEN</div>
+          <div class="logo">SEN</div>
           <div class="brand-text">
-            <div class="title" id="hdrTitle">scen dev menu</div>
-            <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/-- • Local Cache Ready</div>
+            <div class="title" id="hdrTitle">Sen’s Admin console</div>
+            <div class="sub" id="hdrSub">ID: 17009590 • Slots: --/-- • Ready</div>
           </div>
         </div>
         <div class="badge warn" id="statusBadge">Ready</div>
@@ -267,15 +267,14 @@
   </header>
 
   <main>
-    <!-- 1. SERVER INFO & RULES -->
     <section id="tab-basic" class="tab active">
       <div class="sync-banner">
-        <b>scen dev menu Sync:</b> Pulls live Nitrado settings first, parses nested/INI strings, preserves custom typed values, and fills missing API keys from your local backup when available.
+        <b>Sen’s Admin console:</b> Auto-syncs live Nitrado settings on load when a token is saved, parses nested objects &amp; INI lines, allows free-form custom typing on all fields, and keeps a per-server local backup snapshot.
       </div>
 
       <div class="card">
-        <h2><span>1. Live Server & Session</span><span class="cat-tag">GameUserSettings</span></h2>
-        <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> to load live server name, slot count, map, IP/Port, and status.</div>
+        <h2><span>1. Live Server &amp; Session</span><span class="cat-tag">GameUserSettings</span></h2>
+        <div class="live-box" id="liveSummaryBox">Tap <b>Sync Live</b> (or add your token in <b>Token</b>) to load live server name, slot count, map, IP/Port, and status.</div>
 
         <label>Server Name (SessionName)</label>
         <input type="text" id="SessionName" placeholder="Type server name" />
@@ -360,13 +359,13 @@
         </div>
 
         <div class="row" style="margin-top:11px">
-          <button type="button" class="btn-warn btn-sm" onclick="pushSessionOnly()">Push Session & Time (Safe)</button>
+          <button type="button" class="btn-warn btn-sm" onclick="pushSessionOnly()">Push Session &amp; Time (Safe)</button>
           <button type="button" class="btn-ok btn-sm" onclick="restoreSnapshotToForm()">Load Local Backup</button>
         </div>
       </div>
 
       <div class="card">
-        <h2><span>Passwords & Cluster Secret</span><span class="cat-tag purple">Security</span></h2>
+        <h2><span>Passwords &amp; Cluster Secret</span><span class="cat-tag purple">Security</span></h2>
         <div class="row">
           <div>
             <label>Server Password</label>
@@ -383,7 +382,7 @@
       </div>
 
       <div class="card">
-        <h2><span>Server Rules & Toggles</span><span class="cat-tag">ON / OFF</span></h2>
+        <h2><span>Server Rules &amp; Toggles</span><span class="cat-tag">ON / OFF</span></h2>
         <div class="toggle-item">
           <div class="toggle-meta"><span>Disable Friendly Fire</span><span class="toggle-sub" id="st_bDisableFriendlyFire">bDisableFriendlyFire</span></div>
           <input type="checkbox" id="bDisableFriendlyFire" />
@@ -439,11 +438,10 @@
       </div>
     </section>
 
-    <!-- 2. SEPARATED SERVICE RATES, PLAYER STATS, DINO STATS & BREEDING -->
     <section id="tab-stats" class="tab">
       <div class="card">
         <h2><span>2A. Service / Server Rates</span><span class="cat-tag">GameUserSettings</span></h2>
-        <p class="hint">Kept separate from Player & Dino per-level stats. Type any value freely.</p>
+        <p class="hint">Kept separate from Player &amp; Dino per-level stats. Type any value freely.</p>
         <div class="row">
           <div>
             <label>XP Multiplier</label>
@@ -522,7 +520,7 @@
       </div>
 
       <div class="card">
-        <h2><span>2D. Breeding & Supply Rates</span><span class="cat-tag">GameUserSettings</span></h2>
+        <h2><span>2D. Breeding &amp; Supply Rates</span><span class="cat-tag">GameUserSettings</span></h2>
         <div class="row">
           <div>
             <label>Baby Mature Speed</label>
@@ -549,7 +547,6 @@
       </div>
     </section>
 
-    <!-- 3. COMMANDS & SERVICE TOOLS -->
     <section id="tab-cmds" class="tab">
       <div class="card">
         <h2><span>3. Quick Global Commands</span><span class="cat-tag">API + Auto-Copy</span></h2>
@@ -571,7 +568,7 @@
       </div>
 
       <div class="card">
-        <h2><span>Broadcast & Custom Command</span><span class="cat-tag purple">Live Server</span></h2>
+        <h2><span>Broadcast &amp; Custom Command</span><span class="cat-tag purple">Live Server</span></h2>
         <label>Server Broadcast Message (ServerChat)</label>
         <input type="text" id="chatMsg" placeholder="Type broadcast message" />
         <button class="btn-primary" style="margin-top:8px" onclick="sendBroadcast()">Send Server Broadcast</button>
@@ -594,7 +591,7 @@
       </div>
 
       <div class="card">
-        <h2><span>Service Tools (Backups, Tasks & Reinstall)</span><span class="cat-tag purple">Service API</span></h2>
+        <h2><span>Service Tools (Backups, Tasks &amp; Reinstall)</span><span class="cat-tag purple">Service API</span></h2>
         <div class="row" style="margin-bottom:8px">
           <button type="button" class="btn-sm" onclick="loadBackups()">Load Backups</button>
           <button type="button" class="btn-sm" onclick="loadTasks()">Load Auto Tasks</button>
@@ -605,10 +602,9 @@
       </div>
     </section>
 
-    <!-- 4. SYNC & TOKEN -->
     <section id="tab-sync" class="tab">
       <div class="card">
-        <h2><span>4. Saved Servers & Token</span><span class="cat-tag">Nitrado API</span></h2>
+        <h2><span>4. Saved Servers &amp; Token</span><span class="cat-tag">Nitrado API</span></h2>
         <div class="preset-grid" id="presetServers">
           <button type="button" class="preset-btn" data-id="20186557" onclick="selectServer('20186557')">
             <span class="preset-name">Macs World</span>
@@ -637,7 +633,7 @@
         <input type="text" id="proxyUrl" value="https://senpaiproxy.ayaanasif2788.workers.dev/?url=" />
 
         <div class="row" style="margin-top:12px">
-          <button class="btn-primary" onclick="saveCredsAndSync()">Save & Sync Live</button>
+          <button class="btn-primary" onclick="saveCredsAndSync()">Save &amp; Sync Live</button>
           <button class="btn-ok" onclick="pushAllSettings()">Push All to Nitrado</button>
         </div>
         <div class="row" style="margin-top:8px">
@@ -652,7 +648,6 @@
       </div>
     </section>
 
-    <!-- 5. KITS -->
     <section id="tab-kits" class="tab">
       <div class="card">
         <h2><span>5. Working Kits</span><span class="cat-tag">Clipboard</span></h2>
@@ -667,11 +662,10 @@
       </div>
     </section>
 
-    <!-- 6. PLAYERS -->
     <section id="tab-players" class="tab">
       <div class="card">
         <h2>
-          <span>6. Online Players & Slots</span>
+          <span>6. Online Players &amp; Slots</span>
           <button class="btn-sm" style="width:auto" onclick="syncAll()">↻ Refresh</button>
         </h2>
         <div class="live-box" id="slotStatusBox">Slot count: --/--</div>
@@ -1218,7 +1212,7 @@
         const snap = loadSnapshotObject();
         const snapForm = snap?.formValues || {};
 
-        const liveName = queryObj.server_name || merged.server_name || merged.SessionName || "scen dev menu";
+        const liveName = queryObj.server_name || merged.server_name || merged.SessionName || "Sen’s Admin console";
         const curPlayers = queryObj.player_current ?? serverObj.slots ?? "--";
         const maxPlayers = queryObj.player_max ?? serverObj.slots ?? "--";
         const mapName = queryObj.map || "--";
@@ -1483,6 +1477,9 @@
     renderStatCards("dinoStatsContainer", "DinoTamed", DINO_STAT_DEFS);
     loadCreds();
     renderKits();
+    if (document.getElementById("apiToken").value.trim()) {
+      syncAll();
+    }
   </script>
 </body>
 </html>
